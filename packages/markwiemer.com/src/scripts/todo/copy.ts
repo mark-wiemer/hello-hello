@@ -1,4 +1,5 @@
 export const todoCopy = {
+  errorPrefix: "Something went wrong: ",
   pageTitle: "Todo",
   description: "Recurring tasks, stored in this browser on this device.",
   sandboxNotice: {

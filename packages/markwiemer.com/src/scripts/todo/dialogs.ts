@@ -84,7 +84,7 @@ export function createTodoDialogs(
 
   function showIntervalError(): void {
     intervalInput.setAttribute("aria-invalid", "true");
-    intervalError.textContent = todoCopy.validation.interval;
+    intervalError.textContent = `${todoCopy.errorPrefix}${todoCopy.validation.interval}`;
     intervalError.hidden = false;
   }
 
@@ -101,7 +101,9 @@ export function createTodoDialogs(
   function handleTaskSubmit(event: SubmitEvent): void {
     event.preventDefault();
     titleInput.setCustomValidity(
-      titleInput.value.trim().length > 0 ? "" : todoCopy.validation.title,
+      titleInput.value.trim().length > 0
+        ? ""
+        : `${todoCopy.errorPrefix}${todoCopy.validation.title}`,
     );
     if (!taskForm.reportValidity()) return;
 
@@ -111,7 +113,7 @@ export function createTodoDialogs(
       !isRecurrenceUnit(recurrenceUnit) ||
       !isValidRecurrence({ interval: recurrenceInterval, unit: recurrenceUnit })
     ) {
-      formError.textContent = todoCopy.validation.recurrence;
+      formError.textContent = `${todoCopy.errorPrefix}${todoCopy.validation.recurrence}`;
       formError.hidden = false;
       return;
     }

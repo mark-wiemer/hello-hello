@@ -2,8 +2,6 @@
 
 Start each response with `markwiemer.com:` and any other required prefixes.
 
-Before changing this site:
-
 - Read [site guidelines](docs/guidelines.md) and follow their content and style
   conventions.
 - Read the [test checklist](docs/tests.md) when changing pages, layout, styling,
@@ -21,6 +19,7 @@ Before changing this site:
 - Write or update a failing test before changing production behavior. Update this
   file when user feedback establishes a recurring site-specific instruction.
 - Don't use repeat empty HTML elements to reserve space, instead, style a single element.
+- Order object keys alphabetically.
 
 ## Copy (user-facing text)
 
@@ -31,3 +30,4 @@ Before changing this site:
 - Prefer wrapping copy in backticks instead of double quotes or single quotes
 - Avoid passive voice
 - Avoid overspecifying things like "for this tab" or "for this browser."
+- Prefix every displayed error with `Something went wrong: `

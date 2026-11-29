@@ -138,6 +138,18 @@ test.describe("todo app", () => {
     await expect(page.locator("#todo-backup-status")).toHaveText("Imported 2 tasks.");
   });
 
+  test("prefixes backup import errors", async ({ page }) => {
+    await page.locator("#todo-import-file").setInputFiles({
+      name: "invalid-todo-backup.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{"),
+    });
+
+    await expect(page.locator("#todo-backup-status")).toHaveText(
+      "Something went wrong: This file is not a valid or supported todo task backup.",
+    );
+  });
+
   test("places backup actions on separate lines and styles the file picker globally", async ({
     page,
   }) => {
@@ -533,14 +545,18 @@ test.describe("todo app", () => {
     await interval.fill("100");
     await page.getByRole("button", { name: "Save task" }).click();
 
-    await expect(error).toHaveText("Enter a whole number from 1 to 99.");
+    await expect(error).toHaveText(
+      "Something went wrong: Enter a whole number from 1 to 99.",
+    );
     await expect(interval).toBeFocused();
     await expect(interval).toHaveAttribute("aria-invalid", "true");
     await expect(interval).toHaveAttribute("aria-describedby", "todo-interval-error");
-    await expect(interval).toHaveAccessibleDescription("Enter a whole number from 1 to 99.");
+    await expect(interval).toHaveAccessibleDescription(
+      "Something went wrong: Enter a whole number from 1 to 99.",
+    );
     await error.selectText();
     expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
-      "Enter a whole number from 1 to 99.",
+      "Something went wrong: Enter a whole number from 1 to 99.",
     );
 
     await interval.fill("99");

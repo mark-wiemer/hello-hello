@@ -143,7 +143,7 @@ const dialogs = createTodoDialogs(
     onDeleteTask(taskId) {
       const deletedTask = tasks.find((task) => task.id === taskId);
       if (!deletedTask) {
-        setStatus(todoCopy.status.deletedTaskDne);
+        setStatus(todoCopy.status.deletedTaskDne, true);
         return;
       }
       tasks = tasks.filter((task) => task.id !== taskId);
@@ -164,7 +164,7 @@ function updateStatusMessage(
   message: string,
   isError: boolean,
 ): void {
-  element.textContent = message;
+  element.textContent = isError ? `${todoCopy.errorPrefix}${message}` : message;
   element.setAttribute("role", isError ? "alert" : "status");
   element.setAttribute("aria-live", isError ? "assertive" : "polite");
   console.debug(`[todo] ${message}`);
