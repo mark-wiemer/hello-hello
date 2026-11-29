@@ -1,7 +1,7 @@
 export const todoCopy = {
   errorPrefix: "Something went wrong: ",
   pageTitle: "Todo",
-  description: "Recurring tasks, stored in this browser on this device.",
+  description: "A straightforward app designed for recurring tasks. Enjoy!",
   sandboxNotice: {
     label: "In sandbox mode",
     exitButton: "Exit sandbox mode",
