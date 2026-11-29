@@ -2,8 +2,6 @@
 
 Start each response with `markwiemer.com:` and any other required prefixes.
 
-Before changing this site:
-
 - Read [site guidelines](docs/guidelines.md) and follow their content and style
   conventions.
 - Read the [test checklist](docs/tests.md) when changing pages, layout, styling,
@@ -18,6 +16,17 @@ Before changing this site:
   controls and lower-page content hidden until the initial render finishes.
   Delay any loading indicator by 100 ms so instant loads do not flash it;
   reserve the loading area's height.
+- Write or update a failing test before changing production behavior. Update this
+  file when user feedback establishes a recurring site-specific instruction.
+- Don't use repeat empty HTML elements to reserve space, instead, style a single element.
 
-Write or update a failing test before changing production behavior. Update this
-file when user feedback establishes a recurring site-specific instruction.
+## Copy (user-facing text)
+
+- When copy refers to an element of the page
+  (button, column heading, table, section, dialog, etc), wrap the element name
+  in quotes and use sentence case, don't capitalize the first letter of the element name unless it comes at the beginning of a sentence.
+- Focus on the user as the actor, not the page. e.g. `Use "edit" to change contents`, not `"Edit" changes contents`
+- Prefer wrapping copy in backticks instead of double quotes or single quotes
+- Avoid passive voice
+- Avoid overspecifying things like "for this tab" or "for this browser."
+- Prefix every displayed error with `Something went wrong: `

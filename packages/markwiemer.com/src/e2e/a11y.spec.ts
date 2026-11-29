@@ -14,6 +14,7 @@ const pages: { name: string; path: string; disableRules?: string[] }[] = [
   { name: "Miscellaneous", path: "/misc/" },
   { name: "Resume", path: "/resume/" },
   { name: "Software", path: "/software/" },
+  { name: "Todo", path: "/todo/" },
 ];
 
 for (const { name, path, disableRules } of pages) {

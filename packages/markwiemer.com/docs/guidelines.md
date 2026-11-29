@@ -7,7 +7,7 @@ or an issue to add enforcement.
 Link the issue to the guideline for tracking.
 If the guideline cannot be enforced, add `(cannot be enforced)` for clarity.
 
-Do not rename this file: it's linked from ai-instructions.
+Do not rename this file: it's linked from markwiemer.com/ai-instructions.
 -->
 
 Items are in no particular order.
@@ -31,9 +31,6 @@ Template instructions to AI should include the following, in no particular order
   - Reduces agent's learning time at the start of each session
   - You can populate this with bootstrapping:
     ask AI once to "read the project and update its instructions file"
-- **Self-auditing**
-  - > Save only major decisions to a tracked docs/ai/decisions.md file
-  - Provides long-term audit summary for humans. Humans should also audit chat logs.
 - **Self-modification of repo instructions**
   - > Eagerly modify this file based on your experience and user request
   - Streamlines improvements
@@ -45,16 +42,18 @@ Template instructions to AI should include the following, in no particular order
 
 - Avoid explaining why, just ask and expect AI to follow.
   - This saves tokens and a bit of time
+- Whenever possible, write a CI check instead of using AI instructions.
+  - This is much more reliable and auditable.
 
 ## Citations
 
-- cite articles as `date - title - author for publication`
+- Cite articles as `date - title - author for publication`
   [#135](https://github.com/mark-wiemer/hello-hello/issues/135)
-  - date is optional, see style for date format,
+  - Date is optional, see style for date format,
     can include timestamp in format `2026-01-12 15:45 Pacific`
     (or Mountain, Central, Eastern).
-  - author is optional if not likely relevant, esp. if there are multiple authors
-- order articles in lists:
+  - Author is optional if not likely relevant, esp. if there are multiple authors
+- Order articles in lists:
   undated, dated with timestamp, dated without timestamp
   [#139](https://github.com/mark-wiemer/hello-hello/issues/139)
 
@@ -111,6 +110,7 @@ Template instructions to AI should include the following, in no particular order
   This applies to bold, italics, and underlines,
   with the exception of links as above.
   [#138](https://github.com/mark-wiemer/hello-hello/issues/138)
+- **Alphabetize object keys.** [#172](https://github.com/mark-wiemer/hello-hello/issues/172)
 
 ## Style
 
