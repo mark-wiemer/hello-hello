@@ -99,12 +99,12 @@ export const todoCopy = {
     },
   },
   manual: {
-    summary: "Todo app manual",
+    summary: "Manual",
     tasksHeading: "Tasks and recurrence",
     tasksIntro:
       'Choose "new task", enter a title, and set how often the task should recur: every 1-99 days, weeks, or months. Use "edit" to change a task\'s title or recurrence. Use "delete" to remove the task permanently after confirmation.',
     tasksCompletion:
-      'Check the box in the "complete" column when you finish a task. It moves to "hidden" until its recurrence is due again, calculated from the date you completed it. It returns at midnight on its due date. Snoozing does not change that schedule. For a monthly recurrence completed on the 29th, 30th, or 31st, the task returns on the 28th of the target month.',
+      'Check the box in the "complete" column left of the task title to finish a task. It moves to "hidden" until its recurrence is due again, calculated from the date you completed it. It returns at midnight on its due date. Snoozing does not change that schedule. For a monthly recurrence completed on the 29th, 30th, or 31st, the task returns on the 28th of the target month.',
     organizingHeading: "Organizing tasks",
     organizingIntro:
       'The tasks table shows items that are ready to work on. Use "snooze" to hide a task until tomorrow. Use "show hidden tasks" to see completed or snoozed items and when they will return. A completed task has the "mark incomplete" action, and a snoozed task has the "unsnooze" action to bring it back right away.',
@@ -115,7 +115,7 @@ export const todoCopy = {
       'Sandbox mode uses a separate task list, so you can experiment without changing your tasks. Use "simulate next day" to advance the sandbox date by one day. Use "reset sandbox" to return the sandbox date to today and mark every sandbox task incomplete. Use "exit sandbox mode" to return to your non-sandbox tasks.',
     savingHeading: "Saving your tasks",
     savingIntro:
-      'Tasks are saved in this browser on this device and do not sync to other devices. Clearing this site\'s browser data may remove your saved tasks. Use "export tasks" to download a backup of tasks as a file. You can share this file with yourself across devices. Then use "import tasks from file" on another device to copy the task list to that device. Importing replaces your tasks. Sandbox tasks are separate and are not exported or affected by import.',
+      'Tasks are saved in this browser on this device and do not sync to other devices. Clearing this site\'s browser data may remove your saved tasks. Use "export tasks" to download a backup of your tasks as a file. You can share this file with yourself across devices. Then use "import tasks from file" on another device to copy the task list to that device. Importing replaces your tasks. Sandbox tasks are separate and are not exported or affected by import.',
   },
   glossary: {
     summary: "Glossary",
