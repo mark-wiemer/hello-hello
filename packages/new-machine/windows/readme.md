@@ -94,3 +94,13 @@ Some important settings might not get updated:
 1. Install WinDirStat (todo add to above `winget` command)
 
 - Lua is preferred over LuaJIT as performance is not a high priority but ease of setup is. `luajit chess.lua` doesn't work out-of-the-box as of this writing, but `lua chess.lua` does.
+
+## Steam Start Menu shortcuts
+
+Run `sync-steam-start-menu.ps1` to synchronize shortcuts for installed Steam games:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\sync-steam-start-menu.ps1
+```
+
+The script creates shortcuts under `Start Menu > Programs > Steam Games`, updates their icons, and removes stale shortcuts previously created by the script.
