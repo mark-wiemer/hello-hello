@@ -19,7 +19,6 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Write or update a failing test before changing production behavior. Update this
   file when user feedback establishes a recurring site-specific instruction.
 - Don't use repeat empty HTML elements to reserve space, instead, style a single element.
-- Order object keys alphabetically.
 
 ## Copy (user-facing text)
 

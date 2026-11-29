@@ -110,6 +110,7 @@ Template instructions to AI should include the following, in no particular order
   This applies to bold, italics, and underlines,
   with the exception of links as above.
   [#138](https://github.com/mark-wiemer/hello-hello/issues/138)
+- **Alphabetize object keys.** [#172](https://github.com/mark-wiemer/hello-hello/issues/172)
 
 ## Style
 
