@@ -110,7 +110,7 @@ export const todoCopy = {
     tasksIntroDelete: " to remove the task permanently after confirmation.",
     tasksIntroSuffix: "",
     tasksCompletion:
-      "Check the box in the Complete column when you finish a task. It moves to Hidden until its recurrence is due again, calculated from the date you completed it. It returns at midnight on its due date. Snoozing does not change that schedule. For a monthly recurrence completed on the 29th, 30th, or 31st, the task returns on the 28th of the target month.",
+      'Check the box in the "complete" column when you finish a task. It moves to "hidden" until its recurrence is due again, calculated from the date you completed it. It returns at midnight on its due date. Snoozing does not change that schedule. For a monthly recurrence completed on the 29th, 30th, or 31st, the task returns on the 28th of the target month.',
     organizingHeading: "Organizing tasks",
     organizingIntroPrefix:
       'The Tasks table shows items that are ready to work on. Use the "snooze" button',

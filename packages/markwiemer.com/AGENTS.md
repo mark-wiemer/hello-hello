@@ -24,5 +24,6 @@ file when user feedback establishes a recurring site-specific instruction.
 
 - Keep todo app copy in `src/scripts/todo/copy.ts`, including static, status,
   validation, and error text.
-- When user-facing text refers to a button, wrap the button name in quotes and
-  use sentence case, e.g. Use the "move up" and "move down" buttons or drag.
+- When user-facing text refers to an element of the page
+  (button, column heading, etc.), wrap the element name in quotes
+  and use sentence case, e.g. Use the "move up" and "move down" buttons or drag.

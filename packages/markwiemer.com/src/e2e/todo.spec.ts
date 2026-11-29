@@ -53,6 +53,13 @@ test.describe("todo app", () => {
     );
   });
 
+  test("formats column heading names as quoted sentence case in guidance", async ({ page }) => {
+    await page.locator("#todo-manual > summary").click();
+    await expect(page.locator("#todo-manual-tasks").locator("..").locator("p").nth(1)).toContainText(
+      'the "complete" column',
+    );
+  });
+
   test("orders the page from its heading through the sandbox and manual", async ({ page }) => {
     const orderIsCorrect = await page.evaluate(() => {
       const selectors = [
