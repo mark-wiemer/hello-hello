@@ -56,11 +56,18 @@ cd ~/.config/microsoft-edge
    > View current version at Menu > Help > About Firefox
 
 ## Cinnamenu
-
 1. Install from Applets
 2. Set to search with Bing
 3. Disable sidebar
 4. Right click panel > Panel settings > Panel edit mode > Drag Cinnamenu to the left, replacing Menu
+5. Run `./refresh-steam-cinnamenu.sh` to add `.desktop` entries for every installed Steam game
+
+Steam does not add newly installed games to the Linux application menu automatically.
+Its desktop-shortcut option is per game (`right-click game > Manage > Add desktop shortcut`);
+it does not provide a menu-wide refresh setting. The refresh script is the reliable option:
+it only includes Steam app manifests for currently installed games, excludes Steam runtimes/tools,
+uses Steam's existing Hicolor shortcut/app icon directly, preferring 256x256, and removes entries
+whose app manifests disappear. Run it again after installing or uninstalling games.
 
 ## Flameshot (for screenshots, like Snipaste)
 
