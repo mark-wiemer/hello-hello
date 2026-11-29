@@ -21,6 +21,38 @@ async function createTask(
 test.describe("todo app", () => {
   test.describe.configure({ timeout: 10000 });
 
+  test("links to the todo app from the homepage misc widgets item", async ({ page }) => {
+    await page.goto("/");
+    const miscWidgetsItem = page
+      .locator("#main-content li")
+      .filter({ hasText: "Making" })
+      .filter({ hasText: "miscellaneous" });
+    await expect(miscWidgetsItem).toContainText("widgets");
+    await expect(miscWidgetsItem.getByRole("link", { name: "a todo app" })).toHaveAttribute(
+      "href",
+      "/todo",
+    );
+  });
+
+  test("describes local browser storage without a loss disclaimer", async ({ page }) => {
+    await expect(page.locator("#todo-description")).toHaveText(
+      "Recurring tasks, stored in this browser on this device.",
+    );
+  });
+
+  test("formats button names as quoted sentence case in guidance", async ({ page }) => {
+    await expect(page.locator("#todo-reorder-help")).toHaveText(
+      'Use the "move up" and "move down" buttons or drag a task row to reorder it.',
+    );
+
+    await page.locator("#todo-manual > summary").click();
+    await expect(
+      page.getByRole("heading", { name: "Organizing tasks" }).locator("..").locator("p").first(),
+    ).toContainText(
+      'Use the "snooze" button to hide a task',
+    );
+  });
+
   test("orders the page from its heading through the sandbox and manual", async ({ page }) => {
     const orderIsCorrect = await page.evaluate(() => {
       const selectors = [

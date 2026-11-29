@@ -3,6 +3,7 @@ import {
   type Recurrence,
   type RecurrenceUnit,
 } from "../../utils/todo";
+import { fillTodoCopy, todoCopy } from "./copy";
 import type { TodoTask } from "./types";
 
 interface TodoDialogElements {
@@ -62,7 +63,9 @@ export function createTodoDialogs(
     formError.hidden = true;
     clearIntervalError();
     titleInput.setCustomValidity("");
-    taskDialogHeading.textContent = task ? "Edit task" : "New task";
+    taskDialogHeading.textContent = task
+      ? todoCopy.form.editTaskHeading
+      : todoCopy.form.newTaskHeading;
     if (task) {
       titleInput.value = task.title;
       intervalInput.value = String(task.recurrence.interval);
@@ -81,13 +84,16 @@ export function createTodoDialogs(
 
   function showIntervalError(): void {
     intervalInput.setAttribute("aria-invalid", "true");
-    intervalError.textContent = "Enter a whole number from 1 to 99.";
+    intervalError.textContent = todoCopy.validation.interval;
     intervalError.hidden = false;
   }
 
   function openDelete(task: TodoTask): void {
     deletingTaskId = task.id;
-    deleteMessage.textContent = `Delete "${task.title}"? This cannot be undone.`;
+    deleteMessage.textContent = fillTodoCopy(
+      todoCopy.validation.deleteConfirmation,
+      { title: task.title },
+    );
     deleteDialog.showModal();
     cancelDeleteButton.focus();
   }
@@ -95,7 +101,7 @@ export function createTodoDialogs(
   function handleTaskSubmit(event: SubmitEvent): void {
     event.preventDefault();
     titleInput.setCustomValidity(
-      titleInput.value.trim().length > 0 ? "" : "Enter a task title.",
+      titleInput.value.trim().length > 0 ? "" : todoCopy.validation.title,
     );
     if (!taskForm.reportValidity()) return;
 
@@ -105,7 +111,7 @@ export function createTodoDialogs(
       !isRecurrenceUnit(recurrenceUnit) ||
       !isValidRecurrence({ interval: recurrenceInterval, unit: recurrenceUnit })
     ) {
-      formError.textContent = "Choose a whole number from 1 to 99 and a recurrence unit.";
+      formError.textContent = todoCopy.validation.recurrence;
       formError.hidden = false;
       return;
     }

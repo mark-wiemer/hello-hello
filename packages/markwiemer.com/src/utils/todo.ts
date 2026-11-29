@@ -1,3 +1,5 @@
+import { fillTodoCopy, todoCopy } from "../scripts/todo/copy";
+
 export type RecurrenceUnit = "days" | "weeks" | "months";
 
 export interface Recurrence {
@@ -17,18 +19,21 @@ export function isValidRecurrence(recurrence: Recurrence): boolean {
 export function formatRecurrence(recurrence: Recurrence): string {
   if (recurrence.interval === 1) {
     return {
-      days: "Daily",
-      weeks: "Weekly",
-      months: "Monthly",
+      days: todoCopy.recurrence.daily,
+      weeks: todoCopy.recurrence.weekly,
+      months: todoCopy.recurrence.monthly,
     }[recurrence.unit];
   }
 
-  return `Every ${recurrence.interval} ${recurrence.unit}`;
+  return fillTodoCopy(todoCopy.recurrence.every, {
+    interval: recurrence.interval,
+    unit: todoCopy.units[recurrence.unit],
+  });
 }
 
 export function getCompletionDueDate(completedAt: Date, recurrence: Recurrence): Date {
   if (!isValidRecurrence(recurrence)) {
-    throw new RangeError("Recurrence must be between 1 and 99 days, weeks, or months.");
+    throw new RangeError(todoCopy.recurrence.rangeError);
   }
 
   const dueDate = new Date(completedAt);

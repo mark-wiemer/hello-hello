@@ -1,4 +1,5 @@
 import { isValidRecurrence } from "../../utils/todo";
+import { todoCopy } from "./copy";
 import type { TodoTask } from "./types";
 
 export const storageKey = "markwiemer.todo.tasks.v1";
@@ -66,8 +67,7 @@ export function loadTasks(key: string): { tasks: TodoTask[]; error: string | nul
     console.error("[todo] Could not load saved tasks.", error);
     return {
       tasks: [],
-      error:
-        "Saved tasks could not be loaded. Browser storage may be unavailable or contain invalid data.",
+      error: todoCopy.storage.loadError,
     };
   }
 }
@@ -78,7 +78,7 @@ export function saveTasksToStorage(key: string, tasks: TodoTask[]): string | nul
     return null;
   } catch (error) {
     console.error("[todo] Could not save tasks.", error);
-    return "Changes could not be saved to this browser.";
+    return todoCopy.storage.saveError;
   }
 }
 
@@ -122,7 +122,7 @@ export function parseTaskExport(
     console.error("[todo] Could not import task backup.", error);
     return {
       tasks: [],
-      error: "This file is not a valid or supported todo task backup.",
+      error: todoCopy.storage.invalidBackup,
     };
   }
 }
@@ -134,7 +134,7 @@ export function readSandboxMode(): { enabled: boolean; error: string | null } {
     console.error("[todo] Could not read sandbox mode.", error);
     return {
       enabled: false,
-      error: "Sandbox mode could not be restored from this tab.",
+      error: todoCopy.storage.sandboxModeRestoreError,
     };
   }
 }
@@ -152,7 +152,7 @@ export function readSandboxDate(): { date: Date; error: string | null } {
     console.error("[todo] Could not read sandbox date.", error);
     return {
       date: new Date(),
-      error: "Sandbox date could not be restored; it is using the current date.",
+      error: todoCopy.storage.sandboxDateRestoreError,
     };
   }
 }
@@ -164,7 +164,7 @@ export function storeSandboxMode(enabled: boolean): string | null {
     return null;
   } catch (error) {
     console.error("[todo] Could not save sandbox mode.", error);
-    return "Sandbox mode could not be saved for this tab.";
+    return todoCopy.storage.sandboxModeSaveError;
   }
 }
 
@@ -174,6 +174,6 @@ export function storeSandboxDate(date: Date): string | null {
     return null;
   } catch (error) {
     console.error("[todo] Could not save sandbox date.", error);
-    return "The sandbox date could not be saved for this tab.";
+    return todoCopy.storage.sandboxDateSaveError;
   }
 }

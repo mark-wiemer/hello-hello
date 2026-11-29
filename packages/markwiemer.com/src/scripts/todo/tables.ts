@@ -1,4 +1,5 @@
 import { formatRecurrence } from "../../utils/todo";
+import { fillTodoCopy, todoCopy } from "./copy";
 import type { TodoTask } from "./types";
 
 interface TodoTableCallbacks {
@@ -47,7 +48,10 @@ export function createTodoTableRenderer({
     const cell = document.createElement("td");
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.setAttribute("aria-label", `Complete task: ${task.title}`);
+    checkbox.setAttribute(
+      "aria-label",
+      fillTodoCopy(todoCopy.aria.completeTask, { title: task.title }),
+    );
     checkbox.addEventListener("change", () => {
       if (checkbox.checked) onComplete(task);
     });
@@ -62,27 +66,37 @@ export function createTodoTableRenderer({
     if (!isHidden) {
       appendButton(
         actions,
-        "Snooze",
+        todoCopy.table.actions.snooze,
         () => onSnooze(task),
-        `Snooze until tomorrow: ${task.title}`,
+        fillTodoCopy(todoCopy.aria.snoozeTask, { title: task.title }),
       );
     } else if (task.hiddenReason === "completed") {
       appendButton(
         actions,
-        "Mark incomplete",
+        todoCopy.table.actions.markIncomplete,
         () => onMarkIncomplete(task),
-        `Mark incomplete: ${task.title}`,
+        fillTodoCopy(todoCopy.aria.markIncompleteTask, { title: task.title }),
       );
     } else if (task.hiddenReason === "snoozed") {
       appendButton(
         actions,
-        "Unsnooze",
+        todoCopy.table.actions.unsnooze,
         () => onUnsnooze(task),
-        `Unsnooze task: ${task.title}`,
+        fillTodoCopy(todoCopy.aria.unsnoozeTask, { title: task.title }),
       );
     }
-    appendButton(actions, "Edit", () => onEdit(task), `Edit task: ${task.title}`);
-    appendButton(actions, "Delete", () => onDelete(task), `Delete task: ${task.title}`);
+    appendButton(
+      actions,
+      todoCopy.table.actions.edit,
+      () => onEdit(task),
+      fillTodoCopy(todoCopy.aria.editTask, { title: task.title }),
+    );
+    appendButton(
+      actions,
+      todoCopy.table.actions.delete,
+      () => onDelete(task),
+      fillTodoCopy(todoCopy.aria.deleteTask, { title: task.title }),
+    );
     return actions;
   }
 
@@ -122,7 +136,10 @@ export function createTodoTableRenderer({
     const dueDateCell = row.insertCell();
     dueDateCell.textContent = task.hiddenUntil ? formatDueDate(task.hiddenUntil) : "";
     const statusCell = row.insertCell();
-    statusCell.textContent = task.hiddenReason === "completed" ? "Completed" : "Snoozed";
+    statusCell.textContent =
+      task.hiddenReason === "completed"
+        ? todoCopy.table.status.completed
+        : todoCopy.table.status.snoozed;
     const actionsCell = row.insertCell();
     actionsCell.append(createTaskActions(task, true));
     return row;
@@ -153,7 +170,16 @@ export function createTodoTableRenderer({
         icon.setAttribute("aria-hidden", "true");
         icon.textContent = direction === "up" ? "↑" : "↓";
         button.append(icon);
-        button.setAttribute("aria-label", `Move ${direction}: ${task.title}`);
+        button.setAttribute(
+          "aria-label",
+          fillTodoCopy(todoCopy.aria.moveTask, {
+            direction:
+              direction === "up"
+                ? todoCopy.aria.directionUp
+                : todoCopy.aria.directionDown,
+            title: task.title,
+          }),
+        );
         button.dataset.taskId = task.id;
         button.dataset.moveDirection = direction;
         button.disabled =

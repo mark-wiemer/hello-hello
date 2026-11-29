@@ -18,6 +18,7 @@ import {
 import { createTodoDialogs } from "./todo/dialogs";
 import { createTodoReordering } from "./todo/reordering";
 import { createTodoTableRenderer } from "./todo/tables";
+import { fillTodoCopy, todoCopy } from "./todo/copy";
 import type { TodoTask } from "./todo/types";
 
 function getRequiredElement<T extends Element>(selector: string): T {
@@ -91,7 +92,12 @@ function formatLocalDate(date: Date): string {
 }
 
 function formatTaskCount(count: number): string {
-  return `${count} task${count === 1 ? "" : "s"}`;
+  return fillTodoCopy(
+    count === 1
+      ? todoCopy.status.taskCountSingular
+      : todoCopy.status.taskCountPlural,
+    { count },
+  );
 }
 
 const initialSandboxMode = readSandboxMode();
@@ -129,7 +135,7 @@ const dialogs = createTodoDialogs(
         tasks = tasks.map((task) =>
           task.id === taskId ? { ...task, title, recurrence } : task,
         );
-        saveTasks(`Updated "${title}".`);
+        saveTasks(fillTodoCopy(todoCopy.status.updatedTask, { title }));
       } else {
         tasks.push({
           id: crypto.randomUUID(),
@@ -139,13 +145,17 @@ const dialogs = createTodoDialogs(
           hiddenUntil: null,
           hiddenReason: null,
         });
-        saveTasks(`Added "${title}".`);
+        saveTasks(fillTodoCopy(todoCopy.status.addedTask, { title }));
       }
     },
     onDeleteTask(taskId) {
       const deletedTask = tasks.find((task) => task.id === taskId);
       tasks = tasks.filter((task) => task.id !== taskId);
-      saveTasks(deletedTask ? `Deleted "${deletedTask.title}".` : "Task deleted.");
+      saveTasks(
+        deletedTask
+          ? fillTodoCopy(todoCopy.status.deletedTask, { title: deletedTask.title })
+          : todoCopy.status.taskDeleted,
+      );
     },
   },
 );
@@ -189,10 +199,16 @@ function exportRegularTasks(): void {
   const url = URL.createObjectURL(backup);
   const downloadLink = document.createElement("a");
   downloadLink.href = url;
-  downloadLink.download = `todo-tasks-${new Date().toISOString().slice(0, 10)}.json`;
+  downloadLink.download = fillTodoCopy(todoCopy.backup.filename, {
+    date: new Date().toISOString().slice(0, 10),
+  });
   downloadLink.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  setBackupStatus(`Exported ${formatTaskCount(taskLoadResult.tasks.length)}.`);
+  setBackupStatus(
+    fillTodoCopy(todoCopy.status.exported, {
+      taskCount: formatTaskCount(taskLoadResult.tasks.length),
+    }),
+  );
 }
 
 async function prepareTaskImport(): Promise<void> {
@@ -208,11 +224,13 @@ async function prepareTaskImport(): Promise<void> {
 
     pendingImportTasks = importResult.tasks;
     const taskCount = pendingImportTasks.length;
-    importMessage.textContent = `This file contains ${formatTaskCount(taskCount)} and will replace your current tasks.`;
+    importMessage.textContent = fillTodoCopy(todoCopy.status.importContains, {
+      taskCount: formatTaskCount(taskCount),
+    });
     importDialog.showModal();
   } catch (error) {
     console.error("[todo] Could not read selected task backup.", error);
-    setBackupStatus("The selected file could not be read.", true);
+    setBackupStatus(todoCopy.status.importFileUnreadable, true);
   } finally {
     importFileInput.value = "";
   }
@@ -220,7 +238,7 @@ async function prepareTaskImport(): Promise<void> {
 
 function confirmTaskImport(): void {
   if (!pendingImportTasks) {
-    setBackupStatus("Choose a valid task backup before importing.", true);
+    setBackupStatus(todoCopy.status.chooseValidImport, true);
     return;
   }
 
@@ -238,7 +256,9 @@ function confirmTaskImport(): void {
   importDialog.close();
   if (sandboxModeEnabled) {
     setBackupStatus(
-      `Imported ${formatTaskCount(importedTasks.length)}. Exit sandbox mode to view them.`,
+      fillTodoCopy(todoCopy.status.importedInSandbox, {
+        taskCount: formatTaskCount(importedTasks.length),
+      }),
     );
     return;
   }
@@ -248,25 +268,33 @@ function confirmTaskImport(): void {
   render();
   if (expiryResult.error) {
     setBackupStatus(
-      `Imported ${importedTasks.length} tasks, but a due task could not be updated.`,
+      fillTodoCopy(todoCopy.status.importedWithDueTaskError, {
+        taskCount: formatTaskCount(importedTasks.length),
+      }),
       true,
     );
   } else {
-    setBackupStatus(`Imported ${formatTaskCount(importedTasks.length)}.`);
+    setBackupStatus(
+      fillTodoCopy(todoCopy.status.imported, {
+        taskCount: formatTaskCount(importedTasks.length),
+      }),
+    );
   }
 }
 
 function updateSandboxControls(): void {
   sandboxNotice.hidden = !sandboxModeEnabled;
   sandboxToggleButton.textContent = sandboxModeEnabled
-    ? "Exit sandbox mode"
-    : "Enter sandbox mode";
+    ? todoCopy.sandboxNotice.exitButton
+    : todoCopy.sandbox.enterButton;
   sandboxToggleButton.setAttribute("aria-pressed", String(sandboxModeEnabled));
   simulateNextDayButton.hidden = !sandboxModeEnabled;
   sandboxResetButton.hidden = !sandboxModeEnabled;
   sandboxDateMessage.hidden = !sandboxModeEnabled;
   sandboxDateMessage.textContent = sandboxModeEnabled
-    ? `Sandbox date: ${dateTimeFormat.format(getCurrentDate())}`
+    ? fillTodoCopy(todoCopy.status.sandboxDate, {
+        date: dateTimeFormat.format(getCurrentDate()),
+      })
     : "";
 }
 
@@ -284,7 +312,7 @@ const todoReordering = createTodoReordering({
   isTaskVisible,
   onReordered(nextTasks) {
     tasks = nextTasks;
-    saveTasks("Task order updated.");
+    saveTasks(todoCopy.status.taskOrderUpdated);
   },
 });
 
@@ -349,11 +377,13 @@ function render(): void {
   activeEmptyMessage.removeAttribute("aria-busy");
   activeEmptyMessage.textContent =
     tasks.length > 0
-      ? "No tasks are ready right now."
-      : "No tasks yet. Add one to get started.";
+      ? todoCopy.status.noTasksReady
+      : todoCopy.status.noTasksYet;
   if (hiddenTasks.length === 0) hiddenTasksShown = false;
   hiddenTasksSection.hidden = hiddenTasks.length === 0;
-  toggleHiddenButton.textContent = hiddenTasksShown ? "Hide hidden tasks" : "Show hidden tasks";
+  toggleHiddenButton.textContent = hiddenTasksShown
+    ? todoCopy.hidden.hideButton
+    : todoCopy.hidden.showButton;
   toggleHiddenButton.setAttribute("aria-expanded", String(hiddenTasksShown));
   hiddenContent.hidden = !hiddenTasksShown;
   updateSandboxControls();
@@ -369,7 +399,10 @@ function completeTask(task: TodoTask): void {
   updateTaskVisibility(
     task,
     { hiddenUntil: hiddenUntil.toISOString(), hiddenReason: "completed" },
-    `Completed "${task.title}". It will return ${dateTimeFormat.format(hiddenUntil)}.`,
+    fillTodoCopy(todoCopy.status.completed, {
+      title: task.title,
+      date: dateTimeFormat.format(hiddenUntil),
+    }),
   );
 }
 
@@ -378,7 +411,10 @@ function snoozeTask(task: TodoTask): void {
   updateTaskVisibility(
     task,
     { hiddenUntil: hiddenUntil.toISOString(), hiddenReason: "snoozed" },
-    `Snoozed "${task.title}" until ${dateTimeFormat.format(hiddenUntil)}.`,
+    fillTodoCopy(todoCopy.status.snoozed, {
+      title: task.title,
+      date: dateTimeFormat.format(hiddenUntil),
+    }),
   );
 }
 
@@ -386,7 +422,7 @@ function markTaskIncomplete(task: TodoTask): void {
   updateTaskVisibility(
     task,
     { hiddenUntil: null, hiddenReason: null },
-    `Marked "${task.title}" incomplete.`,
+    fillTodoCopy(todoCopy.status.markedIncomplete, { title: task.title }),
   );
 }
 
@@ -394,7 +430,7 @@ function unsnoozeTask(task: TodoTask): void {
   updateTaskVisibility(
     task,
     { hiddenUntil: null, hiddenReason: null },
-    `Unsnoozed "${task.title}".`,
+    fillTodoCopy(todoCopy.status.unsnoozed, { title: task.title }),
   );
 }
 
@@ -424,13 +460,15 @@ function expireReadyTasks(announce = true): { count: number; error: string | nul
     readyIds.has(task.id) ? { ...task, hiddenUntil: null, hiddenReason: null } : task,
   );
   const saveError = saveTasksToStorage(getCurrentStorageKey(), tasks);
-  const expiryError = "A task is ready, but its updated state could not be saved.";
+  const expiryError = todoCopy.status.expirySaveError;
   render();
   if (saveError) {
     if (announce) setStatus(expiryError, true);
   } else if (announce) {
     setStatus(
-      `${readyTasks.length} task${readyTasks.length === 1 ? "" : "s"} ready to work on.`,
+      fillTodoCopy(todoCopy.status.readyCount, {
+        taskCount: formatTaskCount(readyTasks.length),
+      }),
     );
   }
   return {
@@ -486,8 +524,8 @@ function toggleSandboxMode(): void {
   } else {
     setStatus(
       sandboxModeEnabled
-        ? "Sandbox mode enabled. Your tasks are unchanged."
-        : "Sandbox mode disabled. Showing your tasks.",
+        ? todoCopy.status.sandboxEnabled
+        : todoCopy.status.sandboxDisabled,
     );
   }
 }
@@ -510,9 +548,16 @@ function simulateNextDay(): void {
 
   const readyMessage =
     expiryResult.count > 0
-      ? ` ${expiryResult.count} task${expiryResult.count === 1 ? "" : "s"} ready.`
+      ? fillTodoCopy(todoCopy.status.sandboxReadyCount, {
+          taskCount: formatTaskCount(expiryResult.count),
+        })
       : "";
-  setStatus(`Sandbox date advanced to ${dateTimeFormat.format(sandboxNow)}.${readyMessage}`);
+  setStatus(
+    fillTodoCopy(todoCopy.status.sandboxDateAdvanced, {
+      date: dateTimeFormat.format(sandboxNow),
+      readyCount: readyMessage,
+    }),
+  );
 }
 
 function resetSandbox(): void {
@@ -533,7 +578,7 @@ function resetSandbox(): void {
   if (errors.length > 0) {
     setStatus(errors.join(" "), true);
   } else {
-    setStatus("Sandbox reset. The date is back to today and all tasks are incomplete.");
+    setStatus(todoCopy.status.sandboxReset);
   }
 }
 
@@ -571,6 +616,8 @@ if (startupErrors.length > 0) {
   setStatus(initialExpiryResult.error, true);
 } else if (initialExpiryResult.count > 0) {
   setStatus(
-    `${initialExpiryResult.count} task${initialExpiryResult.count === 1 ? "" : "s"} ready to work on.`,
+    fillTodoCopy(todoCopy.status.readyCount, {
+      taskCount: formatTaskCount(initialExpiryResult.count),
+    }),
   );
 }
