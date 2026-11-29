@@ -20,10 +20,14 @@ Before changing this site:
   reserve the loading area's height.
 - Write or update a failing test before changing production behavior. Update this
   file when user feedback establishes a recurring site-specific instruction.
+- Don't use repeat empty HTML elements to reserve space, instead, style a single element.
 
-## Copy
+## Copy (user-facing text)
 
-- When user-facing text refers to an element of the page
+- When copy refers to an element of the page
   (button, column heading, table, section, dialog, etc), wrap the element name
   in quotes and use sentence case, don't capitalize the first letter of the element name unless it comes at the beginning of a sentence.
 - Focus on the user as the actor, not the page. e.g. `Use "edit" to change contents`, not `"Edit" changes contents`
+- Prefer wrapping copy in backticks instead of double quotes or single quotes
+- Avoid passive voice
+- Avoid overspecifying things like "for this tab" or "for this browser."

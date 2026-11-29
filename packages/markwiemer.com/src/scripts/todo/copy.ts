@@ -67,7 +67,6 @@ export const todoCopy = {
   },
   importDialog: {
     heading: "Import tasks?",
-    warning: "This will replace your current tasks. Sandbox tasks will not be changed.",
     cancelButton: "Cancel import",
     confirmButton: "Replace tasks",
   },
@@ -101,69 +100,40 @@ export const todoCopy = {
   manual: {
     summary: "Todo app manual",
     tasksHeading: "Tasks and recurrence",
-    tasksIntroPrefix: 'Choose "new task", ',
-    tasksIntroNewTask: "enter a title",
-    tasksIntroMiddle:
-      ', and set how often the task should return: every 1-99 days, weeks, or months. Use "edit"',
-    tasksIntroEdit: " to change a task's title or recurrence",
-    tasksIntroMiddleEdit: '. Use "delete"',
-    tasksIntroDelete: " to remove the task permanently after confirmation.",
-    tasksIntroSuffix: "",
+    tasksIntro:
+      'Choose "new task", enter a title, and set how often the task should recur: every 1-99 days, weeks, or months. Use "edit" to change a task\'s title or recurrence. Use "delete" to remove the task permanently after confirmation.',
     tasksCompletion:
       'Check the box in the "complete" column when you finish a task. It moves to "hidden" until its recurrence is due again, calculated from the date you completed it. It returns at midnight on its due date. Snoozing does not change that schedule. For a monthly recurrence completed on the 29th, 30th, or 31st, the task returns on the 28th of the target month.',
     organizingHeading: "Organizing tasks",
-    organizingIntroPrefix:
-      'The Tasks table shows items that are ready to work on. Use the "snooze" button',
-    organizingSnooze: "",
-    organizingIntroMiddle: " to hide a task until midnight at the start of tomorrow. Open ",
-    organizingShowHidden: '"show hidden tasks"',
-    organizingIntroMiddleHidden:
-      " to see completed or snoozed items and when they will return. A completed task has a ",
-    organizingMarkIncomplete: '"mark incomplete"',
-    organizingIntroMiddleIncomplete: " action, and a snoozed task has an ",
-    organizingUnsnooze: '"unsnooze"',
-    organizingIntroSuffix: " action to bring it back right away.",
+    organizingIntro:
+      'The tasks table shows items that are ready to work on. Use "snooze" to hide a task until tomorrow. Use "show hidden tasks" to see completed or snoozed items and when they will return. A completed task has the "mark incomplete" action, and a snoozed task has the "unsnooze" action to bring it back right away.',
     organizingReorder:
-      'Use the "move up" and "move down" buttons or drag a task row to reorder it; a line marks where it will land.',
+      'Use the "move up" or "move down" buttons to reorder tasks. Alternatively, drag a task row to reorder it; a line marks where it will land.',
     sandboxHeading: "Sandbox testing",
-    sandboxIntroPrefix:
-      'Sandbox mode uses a separate task list, so experiments do not change your tasks. "simulate next day"',
-    sandboxSimulate: "",
-    sandboxIntroMiddle:
-      " advances the sandbox date by one day, making tasks due by then ready again. ",
-    sandboxReset: '"reset sandbox"',
-    sandboxIntroMiddleReset:
-      " returns the date to today and marks every sandbox task incomplete. Choose ",
-    sandboxExit: '"exit sandbox mode"',
-    sandboxIntroSuffix: " to return to your tasks.",
+    sandboxIntro:
+      'Sandbox mode uses a separate task list, so you can experiment without changing your tasks. Use "simulate next day" to advance the sandbox date by one day. Use "reset sandbox" to return the sandbox date to today and mark every sandbox task incomplete. Use "exit sandbox mode" to return to your non-sandbox tasks.',
     savingHeading: "Saving your tasks",
-    savingIntroPrefix:
-      'Tasks are saved in this browser on this device and do not sync to other devices. Clearing this site\'s browser data may remove your saved tasks. Use "export tasks"',
-    savingExport: "",
-    savingIntroMiddle: " to download a JSON backup, then choose that file with ",
-    savingImport: '"import tasks from file"',
-    savingIntroSuffix:
-      " on another browser. Importing replaces your tasks. Sandbox tasks are separate and are not exported.",
+    savingIntro:
+      'Tasks are saved in this browser on this device and do not sync to other devices. Clearing this site\'s browser data may remove your saved tasks. Use "export tasks" to download a backup of tasks as a file. You can share this file with yourself across devices. Then use "import tasks from file" on another device to copy the task list to that device. Importing replaces your tasks. Sandbox tasks are separate and are not exported or affected by import.',
   },
   glossary: {
     summary: "Glossary",
     complete: "Complete",
     completeDefinition:
-      "Check the box near a task title to mark it complete. This hides the task until it's ready again, based on its recurrence.",
+      'Check the box in the "complete" column left of the task title to mark a task complete. This hides the task until it\'s ready again, based on its recurrence.',
     hidden: "Hidden",
-    hiddenDefinition:
-      "A hidden task is not shown by default, but can be viewed by opening the hidden tasks section.",
+    hiddenDefinition: `A hidden task is not shown by default, but can be viewed by using "show hidden tasks". That button appears just below the "new task" button if at least one task is hidden`,
     recurrence: "Recurrence",
     recurrenceDefinition:
       "Once a task is complete, hide it for this long. Can be set between 1-99 days, weeks, or months.",
     ready: "Ready",
-    readyDefinition: "A task is ready when it's due today and not yet complete.",
+    readyDefinition: "A task is ready when it's due today and not completed or snoozed.",
     snooze: "Snooze",
-    snoozeDefinition: "Hide a task until tomorrow morning.",
+    snoozeDefinition: "Hide a task until midnight.",
     task: "Task",
-    taskDefinition: "Item with a title and recurrence.",
+    taskDefinition: "A todo item with a title and recurrence.",
     title: "Title",
-    titleDefinition: "The name of a task, in plain text.",
+    titleDefinition: "The name of a task.",
   },
   footer: {
     seeAlso: "See also",
@@ -177,12 +147,13 @@ export const todoCopy = {
     updatedTask: 'Updated "{title}".',
     addedTask: 'Added "{title}".',
     deletedTask: 'Deleted "{title}".',
-    taskDeleted: "Task deleted.",
-    exported: "Exported {taskCount}.",
+    deletedTaskDne: "Task did not exist.",
+    exported: "Exported {taskCount}.", // taskCount == "1 task", "2 tasks", etc.
     imported: "Imported {taskCount}.",
     importedInSandbox: "Imported {taskCount}. Exit sandbox mode to view them.",
     importedWithDueTaskError: "Imported {taskCount}, but a due task could not be updated.",
-    importContains: "This file contains {taskCount} and will replace your current tasks.",
+    importContains:
+      "This file contains {taskCount} and will replace your current tasks. Sandbox tasks will not be changed. This cannot be undone.",
     importFileUnreadable: "The selected file could not be read.",
     chooseValidImport: "Choose a valid task backup before importing.",
     taskOrderUpdated: "Task order updated.",
@@ -207,8 +178,6 @@ export const todoCopy = {
     editTask: "Edit task: {title}",
     deleteTask: "Delete task: {title}",
     moveTask: "Move {direction}: {title}",
-    moveUp: "Move up",
-    moveDown: "Move down",
     directionUp: "up",
     directionDown: "down",
   },
@@ -223,17 +192,17 @@ export const todoCopy = {
     weekly: "Weekly",
     monthly: "Monthly",
     every: "Every {interval} {unit}",
-    rangeError: "Recurrence must be between 1 and 99 days, weeks, or months.",
+    rangeError: "Recurrence must be 1-99 days, weeks, or months.",
   },
   storage: {
     loadError:
-      "Saved tasks could not be loaded. Browser storage may be unavailable or contain invalid data.",
-    saveError: "Changes could not be saved to this browser.",
+      "Couldn't load saved tasks. Browser storage may be unavailable or contain invalid data.",
+    saveError: "Could not save changes.",
     invalidBackup: "This file is not a valid or supported todo task backup.",
-    sandboxModeRestoreError: "Sandbox mode could not be restored from this tab.",
-    sandboxDateRestoreError: "Sandbox date could not be restored; it is using the current date.",
-    sandboxModeSaveError: "Sandbox mode could not be saved for this tab.",
-    sandboxDateSaveError: "The sandbox date could not be saved for this tab.",
+    sandboxModeRestoreError: "Could not restore sandbox mode from this tab.",
+    sandboxDateRestoreError: "Could not restore sandbox date. It is using the current date.",
+    sandboxModeSaveError: "Could not save sandbox mode.",
+    sandboxDateSaveError: "Could not save sandbox date.",
   },
 };
 

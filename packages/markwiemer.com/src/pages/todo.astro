@@ -10,7 +10,9 @@ import { todoCopy } from "@/scripts/todo/copy";
   <p id="todo-description">{todoCopy.description}</p>
   <p id="todo-sandbox-notice" class="sandbox-notice" hidden>
     <strong>{todoCopy.sandboxNotice.label}</strong>
-    <button id="todo-sandbox-exit" type="button">{todoCopy.sandboxNotice.exitButton}</button>
+    <button id="todo-sandbox-exit" type="button">
+      {todoCopy.sandboxNotice.exitButton}
+    </button>
   </p>
 
   <div id="todo-app">
@@ -39,8 +41,12 @@ import { todoCopy } from "@/scripts/todo/copy";
           <caption class="visually-hidden">{todoCopy.ready.caption}</caption>
           <thead>
             <tr>
-              <th scope="col"><span class="visually-hidden">{todoCopy.table.activeHeaders.reorder}</span></th>
-              <th scope="col"><span class="visually-hidden">{todoCopy.table.activeHeaders.complete}</span></th>
+              <th scope="col">
+                <span class="visually-hidden">{todoCopy.table.activeHeaders.reorder}</span>
+              </th>
+              <th scope="col">
+                <span class="visually-hidden">{todoCopy.table.activeHeaders.complete}</span>
+              </th>
               <th scope="col">{todoCopy.table.activeHeaders.task}</th>
               <th scope="col">{todoCopy.table.activeHeaders.recurrence}</th>
               <th scope="col">{todoCopy.table.activeHeaders.actions}</th>
@@ -49,91 +55,94 @@ import { todoCopy } from "@/scripts/todo/copy";
           <tbody></tbody>
         </table>
       </div>
-      <p
-        id="todo-active-empty"
-        class="empty-message todo-loading"
-        role="status"
-        aria-busy="true"
-      >
+      <p id="todo-active-empty" class="empty-message todo-loading" role="status" aria-busy="true">
         <span class="todo-loading-indicator" aria-hidden="true" hidden>
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </span>
         <span class="visually-hidden">{todoCopy.loading}</span>
       </p>
     </section>
 
     <div id="todo-below-table" hidden>
-    <div class="todo-toolbar">
-      <button id="todo-new-task" type="button">{todoCopy.toolbar.newTask}</button>
-    </div>
-
-    <section
-      id="todo-hidden-section"
-      class="hidden-tasks-section"
-      aria-labelledby="todo-hidden-heading"
-      hidden
-    >
-      <button
-        id="todo-toggle-hidden"
-        type="button"
-        aria-expanded="false"
-        aria-controls="todo-hidden-content"
-      >
-        {todoCopy.hidden.showButton}
-      </button>
-      <div id="todo-hidden-content" hidden>
-        <h2 id="todo-hidden-heading">{todoCopy.hidden.heading}</h2>
-        <div
-          class="table-scroll wide-section"
-          role="region"
-          aria-label={todoCopy.hidden.regionLabel}
-          tabindex="0"
-        >
-          <table id="todo-hidden-table">
-            <caption class="visually-hidden">
-              {todoCopy.hidden.caption}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">{todoCopy.table.hiddenHeaders.task}</th>
-                <th scope="col">{todoCopy.table.hiddenHeaders.recurrence}</th>
-                <th scope="col">{todoCopy.table.hiddenHeaders.showsAgain}</th>
-                <th scope="col">{todoCopy.table.hiddenHeaders.status}</th>
-                <th scope="col">{todoCopy.table.hiddenHeaders.actions}</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="todo-backup-panel" aria-labelledby="todo-backup-heading">
-      <h2 id="todo-backup-heading">{todoCopy.backup.heading}</h2>
-      <p>{todoCopy.backup.description}</p>
-      <div class="todo-backup-controls">
-        <button id="todo-export-tasks" type="button">{todoCopy.backup.exportButton}</button>
-        <div class="todo-import-control">
-          <label for="todo-import-file">{todoCopy.backup.importLabel}</label>
-          <input id="todo-import-file" type="file" accept=".json,application/json" />
-        </div>
-      </div>
-      <p id="todo-backup-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    </section>
-
-    <section id="todo-sandbox-panel" aria-labelledby="todo-sandbox-heading">
-      <h2 id="todo-sandbox-heading">{todoCopy.sandbox.heading}</h2>
-      <p>{todoCopy.sandbox.description}</p>
-      <div class="sandbox-controls">
-        <button id="todo-sandbox-toggle" type="button" aria-pressed="false">
-          {todoCopy.sandbox.enterButton}
+      <div class="todo-toolbar">
+        <button id="todo-new-task" type="button">
+          {todoCopy.toolbar.newTask}
         </button>
-        <button id="todo-simulate-next-day" type="button" hidden>{todoCopy.sandbox.simulateNextDayButton}</button>
-        <button id="todo-sandbox-reset" type="button" hidden>{todoCopy.sandbox.resetButton}</button>
       </div>
-      <p id="todo-sandbox-date" aria-live="polite" hidden></p>
-    </section>
-    <hr />
+
+      <section
+        id="todo-hidden-section"
+        class="hidden-tasks-section"
+        aria-labelledby="todo-hidden-heading"
+        hidden
+      >
+        <button
+          id="todo-toggle-hidden"
+          type="button"
+          aria-expanded="false"
+          aria-controls="todo-hidden-content"
+        >
+          {todoCopy.hidden.showButton}
+        </button>
+        <div id="todo-hidden-content" hidden>
+          <h2 id="todo-hidden-heading">{todoCopy.hidden.heading}</h2>
+          <div
+            class="table-scroll wide-section"
+            role="region"
+            aria-label={todoCopy.hidden.regionLabel}
+            tabindex="0"
+          >
+            <table id="todo-hidden-table">
+              <caption class="visually-hidden">{todoCopy.hidden.caption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{todoCopy.table.hiddenHeaders.task}</th>
+                  <th scope="col">{todoCopy.table.hiddenHeaders.recurrence}</th>
+                  <th scope="col">{todoCopy.table.hiddenHeaders.showsAgain}</th>
+                  <th scope="col">{todoCopy.table.hiddenHeaders.status}</th>
+                  <th scope="col">{todoCopy.table.hiddenHeaders.actions}</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="todo-backup-panel" aria-labelledby="todo-backup-heading">
+        <h2 id="todo-backup-heading">{todoCopy.backup.heading}</h2>
+        <p>{todoCopy.backup.description}</p>
+        <div class="todo-backup-controls">
+          <button id="todo-export-tasks" type="button">
+            {todoCopy.backup.exportButton}
+          </button>
+          <div class="todo-import-control">
+            <label for="todo-import-file">{todoCopy.backup.importLabel}</label>
+            <input id="todo-import-file" type="file" accept=".json,application/json" />
+          </div>
+        </div>
+        <p id="todo-backup-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+
+      <section id="todo-sandbox-panel" aria-labelledby="todo-sandbox-heading">
+        <h2 id="todo-sandbox-heading">{todoCopy.sandbox.heading}</h2>
+        <p>{todoCopy.sandbox.description}</p>
+        <div class="sandbox-controls">
+          <button id="todo-sandbox-toggle" type="button" aria-pressed="false">
+            {todoCopy.sandbox.enterButton}
+          </button>
+          <button id="todo-simulate-next-day" type="button" hidden>
+            {todoCopy.sandbox.simulateNextDayButton}
+          </button>
+          <button id="todo-sandbox-reset" type="button" hidden>
+            {todoCopy.sandbox.resetButton}
+          </button>
+        </div>
+        <p id="todo-sandbox-date" aria-live="polite" hidden></p>
+      </section>
+      <hr />
     </div>
   </div>
 
@@ -141,11 +150,7 @@ import { todoCopy } from "@/scripts/todo/copy";
     <form id="todo-task-form">
       <div class="task-dialog-heading">
         <h2 id="todo-task-dialog-heading">{todoCopy.form.newTaskHeading}</h2>
-        <button
-          id="todo-close-task"
-          type="button"
-          aria-label={todoCopy.form.closeDialogAria}
-        >
+        <button id="todo-close-task" type="button" aria-label={todoCopy.form.closeDialogAria}>
           {todoCopy.form.closeButton}
         </button>
       </div>
@@ -176,12 +181,7 @@ import { todoCopy } from "@/scripts/todo/copy";
             decreaseLabel={todoCopy.form.intervalDecreaseAria}
             describedBy="todo-interval-error"
           />
-          <Dropdown
-            id="todo-unit"
-            name="unit"
-            label={todoCopy.form.unitLabel}
-            labelHidden
-          >
+          <Dropdown id="todo-unit" name="unit" label={todoCopy.form.unitLabel} labelHidden>
             <option value="days">{todoCopy.units.days}</option>
             <option value="weeks">{todoCopy.units.weeks}</option>
             <option value="months">{todoCopy.units.months}</option>
@@ -192,7 +192,9 @@ import { todoCopy } from "@/scripts/todo/copy";
 
       <p id="todo-form-error" class="form-error" role="alert" hidden></p>
       <div class="dialog-actions">
-        <button id="todo-cancel-task" type="button">{todoCopy.form.cancelButton}</button>
+        <button id="todo-cancel-task" type="button">
+          {todoCopy.form.cancelButton}
+        </button>
         <button type="submit">{todoCopy.form.saveButton}</button>
       </div>
     </form>
@@ -206,84 +208,83 @@ import { todoCopy } from "@/scripts/todo/copy";
     <h2 id="todo-delete-heading">{todoCopy.deleteDialog.heading}</h2>
     <p id="todo-delete-message"></p>
     <div class="dialog-actions">
-      <button id="todo-cancel-delete" type="button">{todoCopy.deleteDialog.cancelButton}</button>
-      <button id="todo-confirm-delete" type="button">{todoCopy.deleteDialog.confirmButton}</button>
+      <button id="todo-cancel-delete" type="button">
+        {todoCopy.deleteDialog.cancelButton}
+      </button>
+      <button id="todo-confirm-delete" type="button">
+        {todoCopy.deleteDialog.confirmButton}
+      </button>
     </div>
   </dialog>
 
   <dialog
     id="todo-import-dialog"
     aria-labelledby="todo-import-heading"
-    aria-describedby="todo-import-message todo-import-warning"
+    aria-describedby="todo-import-message"
   >
     <h2 id="todo-import-heading">{todoCopy.importDialog.heading}</h2>
     <p id="todo-import-message"></p>
-    <p id="todo-import-warning">
-      {todoCopy.importDialog.warning}
-    </p>
     <div class="dialog-actions">
-      <button id="todo-cancel-import" type="button">{todoCopy.importDialog.cancelButton}</button>
-      <button id="todo-confirm-import" type="button">{todoCopy.importDialog.confirmButton}</button>
+      <button id="todo-cancel-import" type="button">
+        {todoCopy.importDialog.cancelButton}
+      </button>
+      <button id="todo-confirm-import" type="button">
+        {todoCopy.importDialog.confirmButton}
+      </button>
     </div>
   </dialog>
 
   <div id="todo-below-table-footer" hidden>
-  <details id="todo-manual">
-    <summary>{todoCopy.manual.summary}</summary>
+    <details id="todo-manual">
+      <summary>{todoCopy.manual.summary}</summary>
 
-    <section aria-labelledby="todo-manual-tasks">
-      <h2 id="todo-manual-tasks">{todoCopy.manual.tasksHeading}</h2>
-      <p>
-        {todoCopy.manual.tasksIntroPrefix}{todoCopy.manual.tasksIntroNewTask}{todoCopy.manual.tasksIntroMiddle}{todoCopy.manual.tasksIntroEdit}{todoCopy.manual.tasksIntroMiddleEdit}{todoCopy.manual.tasksIntroDelete}{todoCopy.manual.tasksIntroSuffix}
-      </p>
-      <p>{todoCopy.manual.tasksCompletion}</p>
-    </section>
+      <section aria-labelledby="todo-manual-tasks">
+        <h2 id="todo-manual-tasks">{todoCopy.manual.tasksHeading}</h2>
+        <p>{todoCopy.manual.tasksIntro}</p>
+        <p>{todoCopy.manual.tasksCompletion}</p>
+      </section>
 
-    <section aria-labelledby="todo-manual-organizing">
-      <h2 id="todo-manual-organizing">{todoCopy.manual.organizingHeading}</h2>
-      <p>
-        {todoCopy.manual.organizingIntroPrefix}{todoCopy.manual.organizingSnooze}{todoCopy.manual.organizingIntroMiddle}{todoCopy.manual.organizingShowHidden}{todoCopy.manual.organizingIntroMiddleHidden}{todoCopy.manual.organizingMarkIncomplete}{todoCopy.manual.organizingIntroMiddleIncomplete}{todoCopy.manual.organizingUnsnooze}{todoCopy.manual.organizingIntroSuffix}
-      </p>
-      <p>{todoCopy.manual.organizingReorder}</p>
-    </section>
+      <section aria-labelledby="todo-manual-organizing">
+        <h2 id="todo-manual-organizing">{todoCopy.manual.organizingHeading}</h2>
+        <p>{todoCopy.manual.organizingIntro}</p>
+        <p>{todoCopy.manual.organizingReorder}</p>
+      </section>
 
-    <section aria-labelledby="todo-manual-sandbox">
-      <h2 id="todo-manual-sandbox">{todoCopy.manual.sandboxHeading}</h2>
-      <p>
-        {todoCopy.manual.sandboxIntroPrefix}{todoCopy.manual.sandboxSimulate}{todoCopy.manual.sandboxIntroMiddle}{todoCopy.manual.sandboxReset}{todoCopy.manual.sandboxIntroMiddleReset}{todoCopy.manual.sandboxExit}{todoCopy.manual.sandboxIntroSuffix}
-      </p>
-    </section>
+      <section aria-labelledby="todo-manual-sandbox">
+        <h2 id="todo-manual-sandbox">{todoCopy.manual.sandboxHeading}</h2>
+        <p>{todoCopy.manual.sandboxIntro}</p>
+      </section>
 
-    <section aria-labelledby="todo-manual-saving">
-      <h2 id="todo-manual-saving">{todoCopy.manual.savingHeading}</h2>
-      <p>
-        {todoCopy.manual.savingIntroPrefix}{todoCopy.manual.savingExport}{todoCopy.manual.savingIntroMiddle}{todoCopy.manual.savingImport}{todoCopy.manual.savingIntroSuffix}
-      </p>
-    </section>
+      <section aria-labelledby="todo-manual-saving">
+        <h2 id="todo-manual-saving">{todoCopy.manual.savingHeading}</h2>
+        <p>{todoCopy.manual.savingIntro}</p>
+      </section>
 
-    <details id="todo-glossary">
-      <summary>{todoCopy.glossary.summary}</summary>
-      <dl>
-        <dt>{todoCopy.glossary.complete}</dt>
-        <dd>{todoCopy.glossary.completeDefinition}</dd>
-        <dt>{todoCopy.glossary.hidden}</dt>
-        <dd>{todoCopy.glossary.hiddenDefinition}</dd>
-        <dt>{todoCopy.glossary.recurrence}</dt>
-        <dd>{todoCopy.glossary.recurrenceDefinition}</dd>
-        <dt>{todoCopy.glossary.ready}</dt>
-        <dd>{todoCopy.glossary.readyDefinition}</dd>
-        <dt>{todoCopy.glossary.snooze}</dt>
-        <dd>{todoCopy.glossary.snoozeDefinition}</dd>
-        <dt>{todoCopy.glossary.task}</dt>
-        <dd>{todoCopy.glossary.taskDefinition}</dd>
-        <dt>{todoCopy.glossary.title}</dt>
-        <dd>{todoCopy.glossary.titleDefinition}</dd>
-      </dl>
+      <details id="todo-glossary">
+        <summary>{todoCopy.glossary.summary}</summary>
+        <dl>
+          <dt>{todoCopy.glossary.complete}</dt>
+          <dd>{todoCopy.glossary.completeDefinition}</dd>
+          <dt>{todoCopy.glossary.hidden}</dt>
+          <dd>{todoCopy.glossary.hiddenDefinition}</dd>
+          <dt>{todoCopy.glossary.recurrence}</dt>
+          <dd>{todoCopy.glossary.recurrenceDefinition}</dd>
+          <dt>{todoCopy.glossary.ready}</dt>
+          <dd>{todoCopy.glossary.readyDefinition}</dd>
+          <dt>{todoCopy.glossary.snooze}</dt>
+          <dd>{todoCopy.glossary.snoozeDefinition}</dd>
+          <dt>{todoCopy.glossary.task}</dt>
+          <dd>{todoCopy.glossary.taskDefinition}</dd>
+          <dt>{todoCopy.glossary.title}</dt>
+          <dd>{todoCopy.glossary.titleDefinition}</dd>
+        </dl>
+      </details>
     </details>
-  </details>
 
-  <hr />
-  <p>{todoCopy.footer.seeAlso} <a href="/misc">{todoCopy.footer.linkText}</a></p>
+    <hr />
+    <p>
+      {todoCopy.footer.seeAlso} <a href="/misc">{todoCopy.footer.linkText}</a>
+    </p>
   </div>
 </Layout>
 

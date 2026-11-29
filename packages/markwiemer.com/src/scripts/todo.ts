@@ -1,8 +1,4 @@
-import {
-  getCompletionDueDate,
-  getNextLocalDay,
-  getSnoozeDueDate,
-} from "../utils/todo";
+import { getCompletionDueDate, getNextLocalDay, getSnoozeDueDate } from "../utils/todo";
 import {
   loadTasks,
   parseTaskExport,
@@ -93,9 +89,7 @@ function formatLocalDate(date: Date): string {
 
 function formatTaskCount(count: number): string {
   return fillTodoCopy(
-    count === 1
-      ? todoCopy.status.taskCountSingular
-      : todoCopy.status.taskCountPlural,
+    count === 1 ? todoCopy.status.taskCountSingular : todoCopy.status.taskCountPlural,
     { count },
   );
 }
@@ -132,9 +126,7 @@ const dialogs = createTodoDialogs(
   {
     onSaveTask(taskId, title, recurrence) {
       if (taskId) {
-        tasks = tasks.map((task) =>
-          task.id === taskId ? { ...task, title, recurrence } : task,
-        );
+        tasks = tasks.map((task) => (task.id === taskId ? { ...task, title, recurrence } : task));
         saveTasks(fillTodoCopy(todoCopy.status.updatedTask, { title }));
       } else {
         tasks.push({
@@ -150,12 +142,12 @@ const dialogs = createTodoDialogs(
     },
     onDeleteTask(taskId) {
       const deletedTask = tasks.find((task) => task.id === taskId);
+      if (!deletedTask) {
+        setStatus(todoCopy.status.deletedTaskDne);
+        return;
+      }
       tasks = tasks.filter((task) => task.id !== taskId);
-      saveTasks(
-        deletedTask
-          ? fillTodoCopy(todoCopy.status.deletedTask, { title: deletedTask.title })
-          : todoCopy.status.taskDeleted,
-      );
+      saveTasks(fillTodoCopy(todoCopy.status.deletedTask, { title: deletedTask.title }));
     },
   },
 );
@@ -334,8 +326,7 @@ function moveTask(task: TodoTask, direction: "up" | "down"): void {
 
   const taskControls = activeTable.querySelectorAll<HTMLButtonElement>(".reorder-button");
   const preferredControl = [...taskControls].find(
-    (button) =>
-      button.dataset.taskId === task.id && button.dataset.moveDirection === direction,
+    (button) => button.dataset.taskId === task.id && button.dataset.moveDirection === direction,
   );
   const alternateControl = [...taskControls].find(
     (button) =>
@@ -376,9 +367,7 @@ function render(): void {
   activeEmptyMessage.classList.remove("todo-loading");
   activeEmptyMessage.removeAttribute("aria-busy");
   activeEmptyMessage.textContent =
-    tasks.length > 0
-      ? todoCopy.status.noTasksReady
-      : todoCopy.status.noTasksYet;
+    tasks.length > 0 ? todoCopy.status.noTasksReady : todoCopy.status.noTasksYet;
   if (hiddenTasks.length === 0) hiddenTasksShown = false;
   hiddenTasksSection.hidden = hiddenTasks.length === 0;
   toggleHiddenButton.textContent = hiddenTasksShown
@@ -523,9 +512,7 @@ function toggleSandboxMode(): void {
     setStatus(errors.join(" "), true);
   } else {
     setStatus(
-      sandboxModeEnabled
-        ? todoCopy.status.sandboxEnabled
-        : todoCopy.status.sandboxDisabled,
+      sandboxModeEnabled ? todoCopy.status.sandboxEnabled : todoCopy.status.sandboxDisabled,
     );
   }
 }
@@ -538,9 +525,7 @@ function simulateNextDay(): void {
   const expiryResult = expireReadyTasks(false);
   render();
 
-  const errors = [dateError, expiryResult.error].filter(
-    (error): error is string => error !== null,
-  );
+  const errors = [dateError, expiryResult.error].filter((error): error is string => error !== null);
   if (errors.length > 0) {
     setStatus(errors.join(" "), true);
     return;
