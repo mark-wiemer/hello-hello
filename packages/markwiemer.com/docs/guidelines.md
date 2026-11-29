@@ -42,16 +42,18 @@ Template instructions to AI should include the following, in no particular order
 
 - Avoid explaining why, just ask and expect AI to follow.
   - This saves tokens and a bit of time
+- Whenever possible, write a CI check instead of using AI instructions.
+  - This is much more reliable and auditable.
 
 ## Citations
 
-- cite articles as `date - title - author for publication`
+- Cite articles as `date - title - author for publication`
   [#135](https://github.com/mark-wiemer/hello-hello/issues/135)
-  - date is optional, see style for date format,
+  - Date is optional, see style for date format,
     can include timestamp in format `2026-01-12 15:45 Pacific`
     (or Mountain, Central, Eastern).
-  - author is optional if not likely relevant, esp. if there are multiple authors
-- order articles in lists:
+  - Author is optional if not likely relevant, esp. if there are multiple authors
+- Order articles in lists:
   undated, dated with timestamp, dated without timestamp
   [#139](https://github.com/mark-wiemer/hello-hello/issues/139)
 
