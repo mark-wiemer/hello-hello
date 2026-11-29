@@ -18,12 +18,12 @@ Before changing this site:
   controls and lower-page content hidden until the initial render finishes.
   Delay any loading indicator by 100 ms so instant loads do not flash it;
   reserve the loading area's height.
+- Write or update a failing test before changing production behavior. Update this
+  file when user feedback establishes a recurring site-specific instruction.
 
-Write or update a failing test before changing production behavior. Update this
-file when user feedback establishes a recurring site-specific instruction.
+## Copy
 
-- Keep todo app copy in `src/scripts/todo/copy.ts`, including static, status,
-  validation, and error text.
 - When user-facing text refers to an element of the page
-  (button, column heading, etc.), wrap the element name in quotes
-  and use sentence case, e.g. Use the "move up" and "move down" buttons or drag.
+  (button, column heading, table, section, dialog, etc), wrap the element name
+  in quotes and use sentence case, don't capitalize the first letter of the element name unless it comes at the beginning of a sentence.
+- Focus on the user as the actor, not the page. e.g. `Use "edit" to change contents`, not `"Edit" changes contents`
