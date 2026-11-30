@@ -25,20 +25,6 @@ Linux Mint Cinnamon has been my main operating system since August 2025. It's ve
    - `amd64` is a common CPU architecture, compared to `arm` for very new CPUs
    - `deb` is for Debian-based distros
 
-## Microsoft Edge
-
-Troubleshooting:
-
-```sh
-microsoft-edge-stable
-```
-
-Config files:
-
-```sh
-cd ~/.config/microsoft-edge
-```
-
 ## Clipboard history: Diodon
 
 1. Install from Software Manager
@@ -47,8 +33,6 @@ cd ~/.config/microsoft-edge
 (Parcellite is not used because it just doesn't paste into this file in GitHub + Firefox, for instance)
 
 ## Firefox
-
-(I only use Firefox when working on RAM-intensive tasks like huge GitHub PRs)
 
 1. Vertical tabs: `about:config` > `sidebar.verticalTabs` > `true`
 2. Change default search engine
@@ -61,6 +45,7 @@ cd ~/.config/microsoft-edge
 2. Set to search with Bing
 3. Disable sidebar
 4. Right click panel > Panel settings > Panel edit mode > Drag Cinnamenu to the left, replacing Menu
+5. Run `dotnet run packages/new-machine/linux/refresh-steam-cinnamenu.cs` to add `.desktop` entries for every installed Steam game. Run it again after installing or uninstalling games.
 
 ## Flameshot (for screenshots, like Snipaste)
 
