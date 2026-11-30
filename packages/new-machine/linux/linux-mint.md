@@ -61,7 +61,7 @@ cd ~/.config/microsoft-edge
 2. Set to search with Bing
 3. Disable sidebar
 4. Right click panel > Panel settings > Panel edit mode > Drag Cinnamenu to the left, replacing Menu
-5. Run `./refresh-steam-cinnamenu.sh` to add `.desktop` entries for every installed Steam game. Run it again after installing or uninstalling games.
+5. Run `dotnet run packages/new-machine/linux/refresh-steam-cinnamenu.cs` to add `.desktop` entries for every installed Steam game. Run it again after installing or uninstalling games.
 
 ## Flameshot (for screenshots, like Snipaste)
 
