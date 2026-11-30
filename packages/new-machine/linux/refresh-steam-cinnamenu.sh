@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Test runs redirect Steam and desktop paths to an isolated temporary directory.
 if [[ -n "${STEAM_TEST_ROOT:-}" ]]; then
   home_dir="$STEAM_TEST_ROOT"
   application_dir="$STEAM_TEST_ROOT/applications"
@@ -28,6 +29,7 @@ fi
 
 mkdir -p "$application_dir"
 
+# Include Steam's default location and additional libraries registered in libraryfolders.vdf.
 declare -A roots_seen=()
 for steamapps in "${steamapps_roots[@]}"; do
   [[ -d "$steamapps" ]] && roots_seen["$steamapps"]=1
@@ -42,6 +44,7 @@ for steamapps in "${steamapps_roots[@]}"; do
   fi
 done
 
+# Remove only entries previously created by this script, identified by its custom key.
 declare -A managed_entries=()
 while IFS= read -r -d '' desktop_file; do
   if grep -q '^X-Steam-AppId=' "$desktop_file"; then
@@ -58,6 +61,7 @@ for steamapps in "${!roots_seen[@]}"; do
   for manifest in "$steamapps"/appmanifest_*.acf; do
     [[ -f "$manifest" ]] || continue
 
+    # Appmanifest fields identify the Steam app and whether its install is complete.
     appid="$(sed -n 's/^[[:space:]]*"appid"[[:space:]]*"\([^"]*\)".*/\1/p' "$manifest" | head -n 1)"
     [[ -n "$appid" ]] || appid="$(basename "$manifest" | sed 's/^appmanifest_//; s/\.acf$//')"
     name="$(sed -n 's/^[[:space:]]*"name"[[:space:]]*"\([^"]*\)".*/\1/p' "$manifest" | head -n 1)"
@@ -68,6 +72,7 @@ for steamapps in "${!roots_seen[@]}"; do
     [[ -z "$state_flags" || $((state_flags & 4)) -ne 0 ]] || continue
     [[ -z "$app_type" || "$app_type" == "game" || "$app_type" == "application" ]] || continue
 
+    # Exclude Steam clients and compatibility components that are not games.
     case "$name" in
       "Steam Linux Runtime"*|"Steamworks Common Redistributables"|"Proton "*|"Proton EasyAntiCheat Runtime"|*"Redistributables")
         continue
@@ -81,6 +86,7 @@ for steamapps in "${!roots_seen[@]}"; do
     safe_name="${safe_name//\"/}"
     desktop_file="$application_dir/$safe_name.desktop"
 
+    # Prefer the largest existing Steam shortcut icon; never generate or resize icons.
     icon=""
     for icon_size in 256 128 64 48 32 16; do
       candidate="$home_dir/.local/share/icons/hicolor/${icon_size}x${icon_size}/apps/steam_icon_${appid}.png"
