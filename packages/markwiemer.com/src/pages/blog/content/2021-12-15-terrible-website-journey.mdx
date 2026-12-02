@@ -25,7 +25,7 @@ As a web developer, this makes me sad.
 
 Unfortunately most websites are designed poorly. They're not accessible, they look rushed, things feel broken, and modals keep popping up to inform us about cookies. This is no secret. The real question is, "How can we make it better?" Let's walk through a disability claim and see where things go wrong.
 
-Prudential Financial is the Fortune 500 company that handles disability claims for Microsoft. Although it has the resources to create a smooth user experience, their development team (including engineers, designers, and program managers) has failed at nearly every turn.
+This site is maintained by the Fortune 500 company that handles disability claims for Microsoft, my employer. Although it has the resources to create a smooth user experience, their development team (including engineers, designers, and product managers) has failed at nearly every turn.
 
 Let's begin our journey where all online journeys begin: Account creation.
 
@@ -79,7 +79,7 @@ The first box wants us to update our contact info. We first entered (and reviewe
 
 The second box is where things get fun. They wanted to yell at us so much that they forgot to proofread. I count three missing spaces and one missing final punctuation.
 
-Don't forget the main issue here: The red box starts the same as the blue box above it, asking us to update our contact info. If we only read the first line, we might conclude the whole box is redundant, but it actually has another purpose: to inform us of e-Delivery! And what's the best way to get our attention? A big red box and an exclamation point! Of course! If only they had a calmer, blue-r style with an "i" icon instead of an exclamation point they could use for this information box that does not indicate any errors or warnings.
+Don't forget the main issue here: The red box starts the same as the blue box above it, asking us to update our contact info. If we only read the first line, we might conclude the whole box is redundant, but it actually has another purpose: to inform us of E-Delivery! And what's the best way to get our attention? A big red box and an exclamation point! Of course! If only they had a calmer, bluer style with an "i" icon instead of an exclamation point they could use for this information box that does not indicate any errors or warnings.
 
 Even better, they could have informed us of E-Delivery when we were first creating our account. Yes, that would've taken more development time. But it would've avoided this big red mess.
 
@@ -87,7 +87,7 @@ But we're not done yet! Do you see that "Save Changes" button? I did! There were
 
 <CaptionedImage
   src={LoginConfirmation}
-  alt={`Same first modal. Red box removed, replaced with green text: "Changes made to your personal information through this web site, are used only for purposes of your Prudential Group Insurance coverage"`}
+  alt={`Same first modal. Red box removed, replaced with green text: "Changes made to your personal information through this web site, are used only for purposes of your ... Insurance coverage"`}
   caption={`"Thank you for clicking the button here is some ambiguous green text"`}
 ></CaptionedImage>
 
@@ -125,15 +125,15 @@ At least they said please.
 
 <CaptionedImage
   src={ContactMessage}
-  alt={`Message shown by Prudential. Includes typos "we''''ve found" with four apostrophes, "quick response.br>" instead of the B-R HTML tag.`}
+  alt={`Message shown by insurance company. Includes typos "we''''ve found" with four apostrophes, "quick response.br>" instead of the B-R HTML tag.`}
   caption="Sounds like we''''ve got a lot of work to do.br> 😉"
 ></CaptionedImage>
 
-Through mistakes like these, Prudential's developers and program managers make it clear that they don't care about user experience. Although they're using modern technologies, they fail to put more than the bare minimum into their product. The result is an inaccessible mess for thousands of claimants every year. It also serves as an excellent case study in what often goes wrong with web development.
+Through mistakes like these, this company's developers and product managers make it clear that they don't care about user experience. Although they're using modern technologies, they fail to put more than the bare minimum into their product. The result is an inaccessible mess for thousands of claimants every year. It also serves as an excellent case study in what often goes wrong with web development.
 
-Unfortunately, Prudential is not alone here. Many password creation steps don't inform the user of any rules. Plenty of sites have a lot of typos. Heck, I didn't even get to complain about some annoying cookie notification, loud auto-playing videos, or ad-block pop-up. It's clear that our standards for the web aren't high enough.
+Unfortunately, this company is not alone here. Many password creation steps don't inform the user of any rules. Plenty of sites have a lot of typos. Heck, I didn't even get to complain about some annoying cookie notification, loud auto-playing videos, or ad-block pop-up. It's clear that our standards for the web aren't high enough.
 
-There is no easy answer here. I would plead with developers to challenge bad design, but I know they're under pressure to deliver a lot of features in a short amount of time. I would ask program managers to increase budget and extend timelines for projects, but that's obviously easier said than done.
+There is no easy answer here. I would plead with developers to challenge bad design, but I know they're under pressure to deliver a lot of features in a short amount of time. I would ask product managers to increase budget and extend timelines for projects, but that's obviously easier said than done.
 
 Ultimately, I recommend anyone with serious accountability for a project to look to [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/TR/WCAG22/). WCAG serve as a well-researched, clear, and comprehensive guide to creating web experiences that are accessible and easy-to-use for everyone. Understand that following this guide will take time, but it will result in a vastly superior user experience that will immediately set you apart from the competition.
 
@@ -145,4 +145,5 @@ It will take a lot of work to make this world wide web of ours more inclusive. I
 
 ---
 
-2026-05-12: Fix formatting issue with WCAG link
+- 2026-12-02: De-identify the company, change "program manager" to "product manager," clarify Microsoft as my employer, capitalize "E-Delivery," change "blue-r" to "bluer"
+- 2026-05-12: Fix formatting issue with WCAG link
