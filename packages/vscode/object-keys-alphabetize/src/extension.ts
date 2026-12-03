@@ -1,3 +1,7 @@
-export function activate(): void {}
+export function activate(): void {
+    return;
+}
 
-export function deactivate(): void {}
+export function deactivate(): void {
+    return;
+}
