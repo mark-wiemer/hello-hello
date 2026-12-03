@@ -14,6 +14,9 @@
     "publisher": "mark-wiemer",
     "exports": "./out/alphabetize.js",
     "main": "./out/extension.js",
+    "bin": {
+        "object-keys-alphabetize": "./out/cli.js"
+    },
     "scripts": {
         "clean:out": "del-cli out",
         "compile-ts": "tsc -b",
@@ -22,6 +25,7 @@
         "format:fix": "prettier --write .",
         "lint": "npm run format && npm run eslint && npm run sort-package-json",
         "lint:ci": "npm run eslint && npm run sort-package-json",
+        "prepare": "npm run compile-ts && chmod +x out/cli.js",
         "sort-package-json": "sort-package-json --check",
         "sort-package-json:fix": "sort-package-json",
         "test": "npm run test-pure",
