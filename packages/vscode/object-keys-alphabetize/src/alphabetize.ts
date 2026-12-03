@@ -155,7 +155,73 @@ function renderObjectLiteral(
     );
 }
 
+function getOuterObjectLiterals(
+    sourceFile: ts.SourceFile,
+): ts.ObjectLiteralExpression[] {
+    const objects: ts.ObjectLiteralExpression[] = [];
+
+    function visit(node: ts.Node): void {
+        if (ts.isObjectLiteralExpression(node)) {
+            objects.push(node);
+        }
+        ts.forEachChild(node, visit);
+    }
+
+    visit(sourceFile);
+
+    return objects.filter(
+        (candidate) =>
+            !objects.some(
+                (parent) =>
+                    parent !== candidate &&
+                    parent.getStart(sourceFile) <=
+                        candidate.getStart(sourceFile) &&
+                    candidate.end <= parent.end,
+            ),
+    );
+}
+
+function alphabetizeObjectLiteralAtOffset(
+    source: string,
+    offset: number,
+): string {
+    const sourceFile = createSourceFile(source);
+    const object = findObjectLiteralAtOffset(sourceFile, offset);
+
+    if (!object) {
+        return source;
+    }
+
+    return replaceRange(
+        source,
+        object.getStart(sourceFile),
+        object.end,
+        renderObjectLiteral(object, source, sourceFile),
+    );
+}
+
+function alphabetizeObjectLiterals(source: string): string {
+    const sourceFile = createSourceFile(source);
+    const objects = getOuterObjectLiterals(sourceFile);
+    let result = source;
+
+    objects
+        .sort((a, b) => b.getStart(sourceFile) - a.getStart(sourceFile))
+        .forEach((object) => {
+            result = replaceRange(
+                result,
+                object.getStart(sourceFile),
+                object.end,
+                renderObjectLiteral(object, source, sourceFile),
+            );
+        });
+
+    return result;
+}
+
 export {
+    alphabetizeObjectLiteralAtOffset,
+    alphabetizeObjectLiterals,
     createSourceFile,
     findObjectLiteralAtOffset,
     getPropertyName,
