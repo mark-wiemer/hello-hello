@@ -38,7 +38,17 @@
                 "command": "objectKeysAlphabetize.sort",
                 "title": "Alphabetize Object Keys"
             }
-        ]
+        ],
+        "configuration": {
+            "title": "Alphabetize Object Keys",
+            "properties": {
+                "objectKeysAlphabetize.sortOnSave": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Alphabetize object keys before saving JavaScript and TypeScript files."
+                }
+            }
+        }
     },
     "devDependencies": {
         "@types/mocha": "^10.0.10",

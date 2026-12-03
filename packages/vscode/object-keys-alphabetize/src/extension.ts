@@ -1,5 +1,8 @@
 import * as vscode from 'vscode';
-import { alphabetizeObjectLiteralAtOffset } from './alphabetize';
+import {
+    alphabetizeObjectLiteralAtOffset,
+    alphabetizeObjectLiterals,
+} from './alphabetize';
 
 function isSupportedDocument(document: vscode.TextDocument): boolean {
     return (
@@ -40,6 +43,37 @@ function sortObjectAtCursor(editor: vscode.TextEditor): void {
     });
 }
 
+function sortObjectLiteralsOnSave(
+    event: vscode.TextDocumentWillSaveEvent,
+): void {
+    const configuration =
+        vscode.workspace.getConfiguration('objectKeysAlphabetize');
+    if (!configuration.get<boolean>('sortOnSave', false)) {
+        return;
+    }
+    if (!isSupportedDocument(event.document)) {
+        return;
+    }
+
+    const source = event.document.getText();
+    const result = alphabetizeObjectLiterals(source);
+    if (result === source) {
+        return;
+    }
+
+    event.waitUntil(
+        Promise.resolve([
+            vscode.TextEdit.replace(
+                new vscode.Range(
+                    event.document.positionAt(0),
+                    event.document.positionAt(source.length),
+                ),
+                result,
+            ),
+        ]),
+    );
+}
+
 export function activate(
     context: vscode.ExtensionContext,
 ): void {
@@ -53,8 +87,10 @@ export function activate(
             sortObjectAtCursor(editor);
         },
     );
+    const sortOnSaveDisposable =
+        vscode.workspace.onWillSaveTextDocument(sortObjectLiteralsOnSave);
 
-    context.subscriptions.push(sortDisposable);
+    context.subscriptions.push(sortDisposable, sortOnSaveDisposable);
 }
 
 export function deactivate(): void {
