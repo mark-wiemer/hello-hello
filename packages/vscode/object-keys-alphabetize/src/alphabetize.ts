@@ -65,9 +65,100 @@ function getPropertyName(
     return property.getText(sourceFile);
 }
 
+function getNestedObjectLiterals(
+    property: ts.ObjectLiteralElementLike,
+    sourceFile: ts.SourceFile,
+): ts.ObjectLiteralExpression[] {
+    const result: ts.ObjectLiteralExpression[] = [];
+
+    function visit(node: ts.Node): void {
+        if (ts.isObjectLiteralExpression(node)) {
+            result.push(node);
+        }
+        ts.forEachChild(node, visit);
+    }
+
+    visit(property);
+    return result;
+}
+
+function renderObjectLiteral(
+    object: ts.ObjectLiteralExpression,
+    source: string,
+    sourceFile: ts.SourceFile,
+): string {
+    if (object.properties.length === 0) {
+        return source.slice(object.getStart(sourceFile), object.end);
+    }
+
+    const original = source.slice(object.getStart(sourceFile), object.end);
+    if (original.includes('//') || original.includes('/*')) {
+        return original;
+    }
+
+    const newline = source.includes('\r\n') ? '\r\n' : '\n';
+    const isMultiline = original.includes('\n') || original.includes('\r');
+    const properties = [...object.properties].sort((a, b) =>
+        getPropertyName(a, sourceFile).localeCompare(
+            getPropertyName(b, sourceFile),
+            undefined,
+            { sensitivity: 'base' },
+        ),
+    );
+
+    const renderedProperties = properties.map((property) => {
+        let text = source.slice(property.getStart(sourceFile), property.end);
+        const nestedObjects = getNestedObjectLiterals(property, sourceFile);
+
+        nestedObjects
+            .sort((a, b) => b.getStart(sourceFile) - a.getStart(sourceFile))
+            .forEach((nested) => {
+                text = replaceRange(
+                    text,
+                    nested.getStart(sourceFile) - property.getStart(sourceFile),
+                    nested.end - property.getStart(sourceFile),
+                    renderObjectLiteral(nested, source, sourceFile),
+                );
+            });
+
+        return text;
+    });
+
+    if (!isMultiline) {
+        return `{ ${renderedProperties.join(', ')} }`;
+    }
+
+    const firstPropertyStart = properties[0].getStart(sourceFile);
+    const lineStart = source.lastIndexOf('\n', firstPropertyStart - 1) + 1;
+    const indentation =
+        source.slice(lineStart, firstPropertyStart).match(/[ \t]*$/)?.[0] ??
+        '';
+
+    const closingStart = source.lastIndexOf('\n', object.end - 1) + 1;
+    const closingIndentation =
+        source.slice(closingStart, object.end).match(/^[ \t]*/)?.[0] ?? '';
+    const originalLastProperty =
+        object.properties[object.properties.length - 1];
+    const hasTrailingComma = source
+        .slice(originalLastProperty.end, object.end)
+        .includes(',');
+
+    return (
+        '{' +
+        newline +
+        indentation +
+        renderedProperties.join(',' + newline + indentation) +
+        (hasTrailingComma ? ',' : '') +
+        newline +
+        closingIndentation +
+        '}'
+    );
+}
+
 export {
     createSourceFile,
     findObjectLiteralAtOffset,
     getPropertyName,
+    renderObjectLiteral,
     replaceRange,
 };
