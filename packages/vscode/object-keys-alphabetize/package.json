@@ -30,7 +30,8 @@
         "sort-package-json:fix": "sort-package-json",
         "test": "npm run test-pure",
         "pretest-pure": "npm run compile-ts",
-        "test-pure": "mocha --ui bdd out/test/pure/**/*.test.js"
+        "test-pure": "mocha --ui bdd out/test/pure/**/*.test.js",
+        "validate:ci": "npm run lint:ci && npm run test-pure"
     },
     "contributes": {
         "commands": [
