@@ -12,6 +12,7 @@
     },
     "license": "MIT",
     "publisher": "mark-wiemer",
+    "exports": "./out/alphabetize.js",
     "main": "./out/extension.js",
     "scripts": {
         "clean:out": "del-cli out",
