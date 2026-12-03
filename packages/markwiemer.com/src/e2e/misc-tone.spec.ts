@@ -45,7 +45,7 @@ async function installAudioContextMock(page: Page): Promise<void> {
 
       set value(value: number) {
         this.currentValue = value;
-        events.push({ type: "value", parameter: this.name, value });
+        events.push({ parameter: this.name, type: "value", value });
       }
     }
 
@@ -66,7 +66,7 @@ async function installAudioContextMock(page: Page): Promise<void> {
       connect(): void {}
 
       start(): void {
-        events.push({ type: "start", frequency: this.frequency.value });
+        events.push({ frequency: this.frequency.value, type: "start" });
       }
     }
 
@@ -197,7 +197,7 @@ test("plays offline and stops or restarts the selected tone", async ({ page }) =
     (event) => event.type === "value" && event.parameter === "volume",
   );
   expect(volumeGain?.value).toBeCloseTo(0.1);
-  expect(events).toContainEqual({ type: "start", frequency: 14567 });
+  expect(events).toContainEqual({ frequency: 14567, type: "start" });
   expect(events.some((event) => event.type === "ramp")).toBe(false);
 
   await playStopButton.click();

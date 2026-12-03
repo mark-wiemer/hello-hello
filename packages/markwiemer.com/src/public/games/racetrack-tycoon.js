@@ -28,10 +28,10 @@ function main() {
    * @type {Directions}
    */
   const dirs = {
-    up: { x: 0, y: -1 },
     down: { x: 0, y: 1 },
     left: { x: -1, y: 0 },
     right: { x: 1, y: 0 },
+    up: { x: 0, y: -1 },
   };
 
   /** @type {GameState} */
@@ -97,11 +97,11 @@ function calcInitialState(boardSize, cellSize, ctx) {
   const boardCenter = Math.floor((boardSize * cellSize) / 2);
   /** @type {GameState} */
   const state = {
-    boardSize,
     boardPxSize: boardSize * cellSize,
+    boardSize,
+    carAcc: { x: 0, y: 0 },
     carPos: { x: boardCenter, y: boardCenter },
     carVel: { x: 0, y: 0 },
-    carAcc: { x: 0, y: 0 },
     cellSize,
     ctx,
   };

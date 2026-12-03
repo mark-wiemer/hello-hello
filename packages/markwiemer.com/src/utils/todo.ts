@@ -20,8 +20,8 @@ export function formatRecurrence(recurrence: Recurrence): string {
   if (recurrence.interval === 1) {
     return {
       days: todoCopy.recurrence.daily,
-      weeks: todoCopy.recurrence.weekly,
       months: todoCopy.recurrence.monthly,
+      weeks: todoCopy.recurrence.weekly,
     }[recurrence.unit];
   }
 

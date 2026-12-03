@@ -1,0 +1,36 @@
+name: vscode/object-keys-alphabetize CI (Node.js)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "packages/vscode/object-keys-alphabetize/**"
+      - ".github/workflows/vscode-object-keys-alphabetize-node.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "packages/vscode/object-keys-alphabetize/**"
+      - ".github/workflows/vscode-object-keys-alphabetize-node.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    env:
+      packageDir: packages/vscode/object-keys-alphabetize
+    strategy:
+      matrix:
+        os: [windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: packages/vscode/object-keys-alphabetize/package-lock.json
+      - run: npm ci
+        working-directory: ${{ env.packageDir }}
+      - run: npm run validate:ci
+        working-directory: ${{ env.packageDir }}

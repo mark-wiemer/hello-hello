@@ -75,7 +75,7 @@ async function convertImage(filePath) {
     const { size: oldSize } = await stat(filePath);
     const resizeNote = resized ? ` (resize ${metadata.width}→${maxWidth}px)` : "";
     console.log(`  [dry-run] Would convert: ${relPath}${resizeNote} (${formatSize(oldSize)})`);
-    return { relPath, oldSize, newSize: 0, saved: 0 };
+    return { newSize: 0, oldSize, relPath, saved: 0 };
   }
 
   await pipeline.webp({ quality }).toFile(webpPath);
@@ -91,7 +91,7 @@ async function convertImage(filePath) {
 
   // Delete the old image (OK because it's somewhere else / likely in git history)
   await unlink(filePath);
-  return { relPath, oldSize, newSize, saved: oldSize - newSize };
+  return { newSize, oldSize, relPath, saved: oldSize - newSize };
 }
 
 async function updateImports() {

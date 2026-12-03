@@ -13,7 +13,7 @@ async function getColumnCount(page: Page, selector: string): Promise<number> {
 
 test.describe("modern app chart", () => {
   const expectColumnTuple = async (page: Page, width: number, expected: [number, number]) => {
-    await page.setViewportSize({ width, height: 800 });
+    await page.setViewportSize({ height: 800, width });
 
     const columnsTop = await getColumnCount(page, ".top-grid");
     const columnsBottom = await getColumnCount(page, ".bottom-grid");

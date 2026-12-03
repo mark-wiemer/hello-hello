@@ -154,5 +154,5 @@ export function createTodoDialogs(
     focusAfterDelete.focus();
   });
 
-  return { openTask, openDelete };
+  return { openDelete, openTask };
 }
