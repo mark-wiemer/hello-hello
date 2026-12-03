@@ -32,9 +32,18 @@
         "pretest-pure": "npm run compile-ts",
         "test-pure": "mocha --ui bdd out/test/pure/**/*.test.js"
     },
+    "contributes": {
+        "commands": [
+            {
+                "command": "objectKeysAlphabetize.sort",
+                "title": "Alphabetize Object Keys"
+            }
+        ]
+    },
     "devDependencies": {
         "@types/mocha": "^10.0.10",
         "@types/node": "16.x",
+        "@types/vscode": "^1.67.0",
         "@typescript-eslint/eslint-plugin": "^5.29.0",
         "@typescript-eslint/parser": "^5.29.0",
         "del-cli": "^5.1.0",
