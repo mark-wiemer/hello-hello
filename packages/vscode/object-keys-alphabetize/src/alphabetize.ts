@@ -67,7 +67,6 @@ function getPropertyName(
 
 function getNestedObjectLiterals(
     property: ts.ObjectLiteralElementLike,
-    sourceFile: ts.SourceFile,
 ): ts.ObjectLiteralExpression[] {
     const result: ts.ObjectLiteralExpression[] = [];
 
@@ -108,7 +107,7 @@ function renderObjectLiteral(
 
     const renderedProperties = properties.map((property) => {
         let text = source.slice(property.getStart(sourceFile), property.end);
-        const nestedObjects = getNestedObjectLiterals(property, sourceFile);
+        const nestedObjects = getNestedObjectLiterals(property);
 
         nestedObjects
             .sort((a, b) => b.getStart(sourceFile) - a.getStart(sourceFile))
