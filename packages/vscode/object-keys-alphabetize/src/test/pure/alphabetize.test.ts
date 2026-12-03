@@ -84,11 +84,7 @@ describe('object key alphabetization', () => {
             const typeOffset = source.indexOf('z: 1');
             const object = findObjectLiteralAtOffset(sourceFile, typeOffset);
 
-            assert.ok(object);
-            assert.strictEqual(
-                source.slice(object.getStart(sourceFile), object.end),
-                '{ z: 1, a: 2 }',
-            );
+            assert.strictEqual(object, undefined);
         });
     });
 
