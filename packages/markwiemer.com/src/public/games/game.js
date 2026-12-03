@@ -8,11 +8,11 @@
 export function getDomElements() {
   const canvas = document.querySelector("canvas");
   if (canvas === null) {
-    return { success: false, error: "Failed to get canvas" };
+    return { error: "Failed to get canvas", success: false };
   }
   const ctx = canvas.getContext("2d");
   if (ctx === null) {
-    return { success: false, error: "Failed to get canvas context" };
+    return { error: "Failed to get canvas context", success: false };
   }
   return { success: true, value: { canvas, ctx } };
 }
@@ -125,10 +125,10 @@ export function keyToDir(key, dirs) {
  * @type {Directions}
  */
 export const dirs = {
-  up: { x: 0, y: -1 },
   down: { x: 0, y: 1 },
   left: { x: -1, y: 0 },
   right: { x: 1, y: 0 },
+  up: { x: 0, y: -1 },
 };
 
 /**
@@ -190,9 +190,9 @@ export function klona(val) {
     for (k in val) {
       if (k === "__proto__") {
         Object.defineProperty(out, k, {
-          value: klona(val[k]),
           configurable: true,
           enumerable: true,
+          value: klona(val[k]),
           writable: true,
         });
       } else {

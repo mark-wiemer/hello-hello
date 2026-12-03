@@ -29,5 +29,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check alphabetized object keys
+        run: npm run check-object-keys
+
       - name: Run validate:ci
         run: npm run validate:ci

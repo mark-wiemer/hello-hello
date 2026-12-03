@@ -187,12 +187,12 @@ test.describe("workout timer", () => {
 
     const size = await increase.evaluate((button) => {
       const bounds = button.getBoundingClientRect();
-      return { width: bounds.width, height: bounds.height };
+      return { height: bounds.height, width: bounds.width };
     });
     expect(size.width).toBeGreaterThanOrEqual(44);
     expect(size.height).toBeGreaterThanOrEqual(44);
 
-    await page.setViewportSize({ width: 320, height: 800 });
+    await page.setViewportSize({ height: 800, width: 320 });
     const controlsFitViewport = await page.locator(".number-stepper__buttons").evaluate((element) => {
       const bounds = element.getBoundingClientRect();
       return bounds.left >= 0 && bounds.right <= document.documentElement.clientWidth;

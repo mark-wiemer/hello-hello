@@ -61,7 +61,7 @@ test.describe("todo app", () => {
     });
 
     expect(orderIsCorrect).toBe(true);
-    await expect(page.getByRole("heading", { name: "Tasks", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("heading", { exact: true, name: "Tasks" })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Activity log" })).toHaveCount(0);
   });
 
@@ -91,8 +91,8 @@ test.describe("todo app", () => {
     const backup: unknown = JSON.parse(await readFile(path, "utf8"));
     expect(backup).toMatchObject({
       format: "markwiemer.todo.tasks",
-      version: 1,
       tasks: [{ title: "Task" }],
+      version: 1,
     });
     expect((backup as { tasks: Array<{ title: string }> }).tasks).toHaveLength(1);
   });
@@ -101,31 +101,31 @@ test.describe("todo app", () => {
     await createTask(page, "Current task");
     const backup = {
       format: "markwiemer.todo.tasks",
-      version: 1,
       tasks: [
         {
-          id: "imported-active",
-          title: "Imported active",
-          recurrence: { interval: 2, unit: "weeks" },
-          position: 0,
-          hiddenUntil: null,
           hiddenReason: null,
+          hiddenUntil: null,
+          id: "imported-active",
+          position: 0,
+          recurrence: { interval: 2, unit: "weeks" },
+          title: "Imported active",
         },
         {
-          id: "imported-hidden",
-          title: "Imported hidden",
-          recurrence: { interval: 1, unit: "days" },
-          position: 1,
-          hiddenUntil: "2099-01-01T00:00:00.000Z",
           hiddenReason: "completed",
+          hiddenUntil: "2099-01-01T00:00:00.000Z",
+          id: "imported-hidden",
+          position: 1,
+          recurrence: { interval: 1, unit: "days" },
+          title: "Imported hidden",
         },
       ],
+      version: 1,
     };
 
     await page.locator("#todo-import-file").setInputFiles({
-      name: "todo-backup.json",
-      mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify(backup)),
+      mimeType: "application/json",
+      name: "todo-backup.json",
     });
     const importDialog = page.getByRole("dialog", { name: "Import tasks?" });
     await expect(importDialog).toContainText("replace your current tasks");
@@ -140,9 +140,9 @@ test.describe("todo app", () => {
 
   test("prefixes backup import errors", async ({ page }) => {
     await page.locator("#todo-import-file").setInputFiles({
-      name: "invalid-todo-backup.json",
-      mimeType: "application/json",
       buffer: Buffer.from("{"),
+      mimeType: "application/json",
+      name: "invalid-todo-backup.json",
     });
 
     await expect(page.locator("#todo-backup-status")).toHaveText(
@@ -163,32 +163,32 @@ test.describe("todo app", () => {
     const filePickerStyle = await filePicker.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
-        fontSize: style.fontSize,
-        minHeight: style.minHeight,
         borderTopStyle: style.borderTopStyle,
         color: style.color,
+        fontSize: style.fontSize,
+        minHeight: style.minHeight,
       };
     });
     const exportButtonStyle = await exportButton.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
-        minHeight: style.minHeight,
-        borderTopStyle: style.borderTopStyle,
         borderRadius: style.borderRadius,
+        borderTopStyle: style.borderTopStyle,
+        minHeight: style.minHeight,
       };
     });
 
     expect(geometry[0]).toBeLessThan(geometry[1]);
     expect(filePickerStyle).toMatchObject({
-      fontSize: "18px",
-      minHeight: "44px",
       borderTopStyle: "solid",
       color: "rgb(0, 0, 0)",
+      fontSize: "18px",
+      minHeight: "44px",
     });
     expect(exportButtonStyle).toEqual({
-      minHeight: "44px",
-      borderTopStyle: "solid",
       borderRadius: "4px",
+      borderTopStyle: "solid",
+      minHeight: "44px",
     });
   });
 
@@ -263,12 +263,12 @@ test.describe("todo app", () => {
         key,
         JSON.stringify([
           {
-            id: "hidden-task",
-            title: "Hidden task",
-            recurrence: { interval: 1, unit: "days" },
-            position: 0,
-            hiddenUntil: "2099-01-01T00:00:00.000Z",
             hiddenReason: "completed",
+            hiddenUntil: "2099-01-01T00:00:00.000Z",
+            id: "hidden-task",
+            position: 0,
+            recurrence: { interval: 1, unit: "days" },
+            title: "Hidden task",
           },
         ]),
       );
@@ -356,7 +356,7 @@ test.describe("todo app", () => {
     await expect(page.locator("#todo-active-table tbody tr")).toContainText("Review report");
 
     await page.getByRole("button", { name: "Delete task: Review report" }).click();
-    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+    await page.getByRole("button", { exact: true, name: "Delete task" }).click();
     await expect(page.locator("#todo-active-table tbody tr")).toHaveCount(0);
     await expect
       .poll(() => page.evaluate((key) => localStorage.getItem(key), storageKey))
@@ -381,7 +381,7 @@ test.describe("todo app", () => {
   });
 
   test("keeps task actions on one row and provides keyboard reorder controls", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.setViewportSize({ height: 800, width: 1280 });
     await createTask(page, "Task actions");
     await createTask(page, "W".repeat(60), "99", "months");
 
@@ -405,12 +405,12 @@ test.describe("todo app", () => {
       .evaluate((element) => {
         const bounds = element.getBoundingClientRect();
         return {
-          viewportWidth: window.innerWidth,
+          clientWidth: element.clientWidth,
           left: bounds.left,
           right: bounds.right,
-          width: bounds.width,
-          clientWidth: element.clientWidth,
           scrollWidth: element.scrollWidth,
+          viewportWidth: window.innerWidth,
+          width: bounds.width,
         };
       });
 
@@ -448,18 +448,18 @@ test.describe("todo app", () => {
       if (!handle) throw new Error("Expected the task row to have a drag handle.");
       const handleBounds = handle.getBoundingClientRect();
       return {
+        cellAlignment: getComputedStyle(cell).verticalAlign,
         centerOffset: Math.abs(
           cellBounds.top + cellBounds.height / 2 - (handleBounds.top + handleBounds.height / 2),
         ),
-        cellAlignment: getComputedStyle(cell).verticalAlign,
         handleDisplay: getComputedStyle(handle).display,
         handleTransform: getComputedStyle(handle).transform,
       };
     });
 
     expect(alignment).toEqual({
-      centerOffset: expect.any(Number),
       cellAlignment: "middle",
+      centerOffset: expect.any(Number),
       handleDisplay: "block",
       handleTransform: "matrix(1, 0, 0, 1, 0, 3)",
     });
@@ -493,7 +493,7 @@ test.describe("todo app", () => {
     for (const button of [firstMoveUp, secondMoveUp, secondMoveDown]) {
       const size = await button.evaluate((element) => {
         const bounds = element.getBoundingClientRect();
-        return { width: bounds.width, height: bounds.height };
+        return { height: bounds.height, width: bounds.width };
       });
       expect(size.width).toBeGreaterThanOrEqual(44);
       expect(size.height).toBeGreaterThanOrEqual(44);
@@ -567,7 +567,7 @@ test.describe("todo app", () => {
   test("styles the title input and dropdown and reveals the counter halfway full", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
+    await page.setViewportSize({ height: 800, width: 320 });
     await page.getByRole("button", { name: "New task" }).click();
     const title = page.getByLabel("Title", { exact: true });
     const counter = page.locator("#todo-title-character-count");
@@ -621,13 +621,13 @@ test.describe("todo app", () => {
     for (const button of [increase, decrease]) {
       const size = await button.evaluate((element) => {
         const bounds = element.getBoundingClientRect();
-        return { width: bounds.width, height: bounds.height };
+        return { height: bounds.height, width: bounds.width };
       });
       expect(size.width).toBeGreaterThanOrEqual(44);
       expect(size.height).toBeGreaterThanOrEqual(44);
     }
 
-    await page.setViewportSize({ width: 320, height: 800 });
+    await page.setViewportSize({ height: 800, width: 320 });
     await expect(unit).toBeVisible();
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
   });
@@ -652,8 +652,8 @@ test.describe("todo app", () => {
       targetRow.dispatchEvent(
         new DragEvent("dragover", {
           bubbles: true,
-          dataTransfer,
           clientY: targetBounds.top + 1,
+          dataTransfer,
         }),
       );
       const markerShown = targetRow.classList.contains("todo-row--drop-before");
@@ -661,8 +661,8 @@ test.describe("todo app", () => {
       targetRow.dispatchEvent(
         new DragEvent("drop", {
           bubbles: true,
-          dataTransfer,
           clientY: targetBounds.top + 1,
+          dataTransfer,
         }),
       );
       return markerShown;
@@ -686,14 +686,14 @@ test.describe("todo app", () => {
       }>;
       const date = new Date(savedTasks[0].hiddenUntil);
       return {
-        year: date.getFullYear(),
-        month: date.getMonth(),
         day: date.getDate(),
         hour: date.getHours(),
+        month: date.getMonth(),
         systemDate: date.toLocaleDateString(),
+        year: date.getFullYear(),
       };
     }, storageKey);
-    expect(dueDate).toMatchObject({ year: 2026, month: 1, day: 28, hour: 0 });
+    expect(dueDate).toMatchObject({ day: 28, hour: 0, month: 1, year: 2026 });
 
     await page.getByRole("button", { name: "Show hidden tasks" }).click();
     const completedRow = page.locator("#todo-hidden-table tbody tr");
@@ -730,7 +730,7 @@ test.describe("todo app", () => {
           return tasks[0];
         }, storageKey),
       )
-      .toMatchObject({ hiddenUntil: null, hiddenReason: null });
+      .toMatchObject({ hiddenReason: null, hiddenUntil: null });
   });
 
   test("unsnoozes a hidden task and restores it to the active list", async ({ page }) => {
@@ -752,7 +752,7 @@ test.describe("todo app", () => {
           return tasks[0];
         }, storageKey),
       )
-      .toMatchObject({ hiddenUntil: null, hiddenReason: null });
+      .toMatchObject({ hiddenReason: null, hiddenUntil: null });
   });
 
   test("simulates days in an isolated sandbox and restores the sandbox across reloads", async ({
@@ -789,24 +789,24 @@ test.describe("todo app", () => {
             hiddenUntil: string | null;
           }>,
           sandbox: {
-            title: sandboxTask?.title,
             dueDate: hiddenUntil
               ? {
-                  year: hiddenUntil.getFullYear(),
-                  month: hiddenUntil.getMonth(),
                   day: hiddenUntil.getDate(),
                   hour: hiddenUntil.getHours(),
+                  month: hiddenUntil.getMonth(),
+                  year: hiddenUntil.getFullYear(),
                 }
               : null,
+            title: sandboxTask?.title,
           },
         };
       },
       { liveKey: storageKey, sandboxKey: sandboxStorageKey },
     );
-    expect(storedTasks.live).toMatchObject([{ title: "Live daily", hiddenUntil: null }]);
+    expect(storedTasks.live).toMatchObject([{ hiddenUntil: null, title: "Live daily" }]);
     expect(storedTasks.sandbox).toEqual({
+      dueDate: { day: 1, hour: 0, month: 1, year: 2026 },
       title: "Sandbox daily",
-      dueDate: { year: 2026, month: 1, day: 1, hour: 0 },
     });
 
     await page.reload();
@@ -814,18 +814,18 @@ test.describe("todo app", () => {
     await expect(sandboxDate).toContainText("Sandbox date:");
     const restoredDate = await page.evaluate((key) => {
       const date = new Date(sessionStorage.getItem(key) ?? "");
-      return { year: date.getFullYear(), month: date.getMonth(), day: date.getDate() };
+      return { day: date.getDate(), month: date.getMonth(), year: date.getFullYear() };
     }, sandboxDateSessionKey);
-    expect(restoredDate).toEqual({ year: 2026, month: 0, day: 31 });
+    expect(restoredDate).toEqual({ day: 31, month: 0, year: 2026 });
     await page.getByRole("button", { name: "Show hidden tasks" }).click();
     await expect(page.locator("#todo-hidden-table tbody tr")).toContainText("Sandbox daily");
     await page.getByRole("button", { name: "Simulate next day" }).click();
     await expect(page.locator("#todo-active-table tbody tr")).toContainText("Sandbox daily");
     const advancedDate = await page.evaluate((key) => {
       const date = new Date(sessionStorage.getItem(key) ?? "");
-      return { year: date.getFullYear(), month: date.getMonth(), day: date.getDate() };
+      return { day: date.getDate(), month: date.getMonth(), year: date.getFullYear() };
     }, sandboxDateSessionKey);
-    expect(advancedDate).toEqual({ year: 2026, month: 1, day: 1 });
+    expect(advancedDate).toEqual({ day: 1, month: 1, year: 2026 });
 
     await sandboxNotice.getByRole("button", { name: "Exit sandbox mode" }).click();
     await expect(sandboxNotice).toBeHidden();
@@ -894,6 +894,7 @@ test.describe("todo app", () => {
           title: string;
           hiddenUntil: string | null;
         }>,
+        sandboxDate: new Date(sessionStorage.getItem(dateKey) ?? ""),
         sandboxTasks: (
           JSON.parse(localStorage.getItem(sandboxKey) ?? "[]") as Array<{
             title: string;
@@ -901,24 +902,23 @@ test.describe("todo app", () => {
             hiddenReason: string | null;
           }>
         ).map(({ title, hiddenUntil, hiddenReason }) => ({
-          title,
-          hiddenUntil,
           hiddenReason,
+          hiddenUntil,
+          title,
         })),
-        sandboxDate: new Date(sessionStorage.getItem(dateKey) ?? ""),
       }),
       {
+        dateKey: sandboxDateSessionKey,
         liveKey: storageKey,
         sandboxKey: sandboxStorageKey,
-        dateKey: sandboxDateSessionKey,
       },
     );
     expect(resetState.liveTasks).toMatchObject([
-      { title: "Live task", hiddenUntil: null, hiddenReason: null },
+      { hiddenReason: null, hiddenUntil: null, title: "Live task" },
     ]);
     expect(resetState.sandboxTasks).toEqual([
-      { title: "Sandbox completed", hiddenUntil: null, hiddenReason: null },
-      { title: "Sandbox snoozed", hiddenUntil: null, hiddenReason: null },
+      { hiddenReason: null, hiddenUntil: null, title: "Sandbox completed" },
+      { hiddenReason: null, hiddenUntil: null, title: "Sandbox snoozed" },
     ]);
     expect(resetState.sandboxDate.getFullYear()).toBe(2026);
     expect(resetState.sandboxDate.getMonth()).toBe(0);
@@ -947,19 +947,19 @@ test.describe("todo app", () => {
       const task = hiddenTasks.find((item) => item.title === "First task");
       const dueDate = task?.hiddenUntil ? new Date(task.hiddenUntil) : null;
       return {
-        reason: task?.hiddenReason,
-        year: dueDate?.getFullYear(),
-        month: dueDate?.getMonth(),
         day: dueDate?.getDate(),
         hour: dueDate?.getHours(),
+        month: dueDate?.getMonth(),
+        reason: task?.hiddenReason,
+        year: dueDate?.getFullYear(),
       };
     }, storageKey);
     expect(snoozedTask).toEqual({
-      reason: "snoozed",
-      year: 2026,
-      month: 1,
       day: 1,
       hour: 0,
+      month: 1,
+      reason: "snoozed",
+      year: 2026,
     });
 
     await page.clock.runFor(13 * 60 * 60 * 1000);

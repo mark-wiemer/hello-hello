@@ -86,7 +86,7 @@ describe("findConflictMarkerLines", () => {
       expect(result.stderr).toContain('"conflicted.txt":3: merge conflict marker');
       expect(result.stderr).toContain('"conflicted.txt":5: merge conflict marker');
     } finally {
-      rmSync(repositoryRoot, { recursive: true, force: true });
+      rmSync(repositoryRoot, { force: true, recursive: true });
     }
   });
 });

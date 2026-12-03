@@ -4,9 +4,9 @@ const boardSize = 32;
 const snakeColor: [number, number, number] = [100, 149, 237]; // cornflowerblue
 
 test.use({
-  viewport: { width: 390, height: 844 },
   hasTouch: true,
   isMobile: true,
+  viewport: { height: 844, width: 390 },
 });
 
 async function swipeOnCanvas(
@@ -18,14 +18,14 @@ async function swipeOnCanvas(
     (canvas, gesture) => {
       const makeTouch = (x: number, y: number) =>
         new Touch({
-          identifier: 1,
-          target: canvas,
           clientX: x,
           clientY: y,
+          force: 1,
+          identifier: 1,
           radiusX: 2,
           radiusY: 2,
           rotationAngle: 0,
-          force: 1,
+          target: canvas,
         });
 
       const startTouch = makeTouch(gesture.start.x, gesture.start.y);
@@ -50,7 +50,7 @@ async function swipeOnCanvas(
         }),
       );
     },
-    { start, end },
+    { end, start },
   );
 }
 

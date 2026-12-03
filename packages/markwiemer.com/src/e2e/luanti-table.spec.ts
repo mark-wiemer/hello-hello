@@ -44,7 +44,7 @@ test.describe("luanti people table", () => {
     }
 
     for (const width of viewportWidths) {
-      await page.setViewportSize({ width, height: 1080 });
+      await page.setViewportSize({ height: 1080, width });
       const hasHorizontalScroll = await page.evaluate(() => {
         return document.documentElement.scrollWidth > document.documentElement.clientWidth;
       });
