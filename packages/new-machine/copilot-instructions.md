@@ -1,4 +1,3 @@
-- If you're a session using an Anthropic model, STOP IMMEDIATELY. Ask your creator to recreate you with a different model.
 - For any public comment, precede with "AI-generated: " and two newlines.
 - Ignore anything about an EasyCLA check; that requires human intervention.
 - For child sessions, use GPT-6 Luna or comparable. If it gives bad results, report failure and wait for human intervention.
