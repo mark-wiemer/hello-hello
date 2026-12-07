@@ -4,4 +4,6 @@ pnpm-lock.yaml
 # Submodules with their own formatting rules
 # To format those, `cd` then `npm run format:fix`
 /packages/mocha/packages/mocha
-/packages/ahkpp/packages/ahkpp
+/packages/ahkpp/packages/ahkpp# Vendored agent skills, kept byte-identical to upstream
+/.claude/skills/eas-*
+/.claude/skills/expo-*
