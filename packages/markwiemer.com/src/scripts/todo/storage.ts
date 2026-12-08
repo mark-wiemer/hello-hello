@@ -9,7 +9,7 @@ const taskExportVersion = 1;
 const sandboxModeSessionKey = "markwiemer.todo.sandbox.enabled.v1";
 const sandboxDateSessionKey = "markwiemer.todo.sandbox.date.v1";
 
-function isValidTask(value: unknown): value is TodoTask {
+export function isValidTask(value: unknown): value is TodoTask {
   if (!value || typeof value !== "object") return false;
   const candidate = value as Partial<TodoTask>;
   const recurrence = candidate.recurrence;
