@@ -15,6 +15,7 @@
     "e2e:install": "npx playwright install --with-deps chromium",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
+    "mock-idp": "node scripts/mock-idp.js",
     "optimize-images": "node scripts/optimize-images.js",
     "optimize-images:dry": "node scripts/optimize-images.js --dry-run",
     "playwright": "playwright test --config config/playwright.config.ts",
@@ -33,6 +34,7 @@
     "@astrojs/mdx": "5.0.5",
     "@types/node": "^25.6.0",
     "astro": "6.3.2",
+    "oidc-client-ts": "^3.5.0",
     "sharp": "^0.34.5",
     "typescript": "^6.0.3",
     "vitest": "^4.0.18"
@@ -45,6 +47,7 @@
     "eslint": "^10.2.1",
     "eslint-plugin-package-json": "^0.91.1",
     "globals": "^17.5.0",
+    "oauth2-mock-server": "^9.3.0",
     "typescript-eslint": "^8.59.0"
   },
   "engines": {
