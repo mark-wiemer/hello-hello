@@ -31,6 +31,7 @@ See also [Mark Wiemer's work](https://github.com/orgs/mark-wiemer-org/projects/1
 - [jj (Jujutsu)](./packages/jj/readme.md): Replacement for Git
 - [Luanti](./packages/luanti/readme.md): Open-source engine, distribution platform, and client for "boxel" games
 - [markwiemer.com](./packages/markwiemer.com/readme.md): My personal website!
+  - [markwiemer-api](./packages/markwiemer-api/readme.md): API for user data on markwiemer.com
 - [Melvor Idle](./packages/melvor/readme.md): Heavily moddable RuneScape-inspired game
 - [Mocha](./packages/mocha): JavaScript test framework for Node.js and the browser
 - [mod.io](./packages/mod.io/readme.md): Site for hosting UGC
