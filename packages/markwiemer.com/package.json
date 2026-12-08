@@ -11,6 +11,7 @@
     "check:inline-scripts": "bash scripts/check-inline-scripts.sh",
     "dev": "astro dev --config config/astro.config.mjs",
     "e2e": "npm run playwright",
+    "e2e:auth": "playwright test --config config/playwright.auth.config.ts",
     "e2e:ci": "npm run build && npm run e2e:install && npm run e2e",
     "e2e:install": "npx playwright install --with-deps chromium",
     "lint": "eslint .",
