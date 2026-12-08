@@ -1,3 +1,4 @@
+import { PUBLIC_AUTH_ENABLED } from "astro:env/client";
 import { getCompletionDueDate, getNextLocalDay, getSnoozeDueDate } from "../utils/todo";
 import {
   loadTasks,
@@ -94,6 +95,16 @@ function formatTaskCount(count: number): string {
   );
 }
 
+// Dynamic import keeps sync code out of the bundle when accounts are disabled
+const cloudTodos = PUBLIC_AUTH_ENABLED
+  ? await import("./todo/cloud").then(({ createCloudTodos }) =>
+      createCloudTodos({
+        onTasksChanged: reloadRegularTasks,
+        onError: (message) => setStatus(message, true),
+      }),
+    )
+  : null;
+
 const initialSandboxMode = readSandboxMode();
 let sandboxModeEnabled = initialSandboxMode.enabled;
 const initialSandboxDate = sandboxModeEnabled ? readSandboxDate() : null;
@@ -152,7 +163,20 @@ const dialogs = createTodoDialogs(
   },
 );
 function getCurrentStorageKey(): string {
-  return sandboxModeEnabled ? sandboxStorageKey : storageKey;
+  return sandboxModeEnabled ? sandboxStorageKey : getRegularStorageKey();
+}
+
+/** Non-sandbox tasks: the logged-in user's synced list, or this device's list */
+function getRegularStorageKey(): string {
+  return cloudTodos?.storageKey ?? storageKey;
+}
+
+function reloadRegularTasks(): void {
+  if (sandboxModeEnabled) return;
+  const taskLoadResult = loadTasks(getRegularStorageKey());
+  tasks = taskLoadResult.tasks;
+  render();
+  if (taskLoadResult.error) setStatus(taskLoadResult.error, true);
 }
 
 function getCurrentDate(): Date {
@@ -179,7 +203,7 @@ function setBackupStatus(message: string, isError = false): void {
 }
 
 function exportRegularTasks(): void {
-  const taskLoadResult = loadTasks(storageKey);
+  const taskLoadResult = loadTasks(getRegularStorageKey());
   if (taskLoadResult.error) {
     setBackupStatus(taskLoadResult.error, true);
     return;
@@ -238,7 +262,7 @@ function confirmTaskImport(): void {
     ...task,
     position,
   }));
-  const saveError = saveTasksToStorage(storageKey, importedTasks);
+  const saveError = saveTasksToStorage(getRegularStorageKey(), importedTasks);
   if (saveError) {
     setBackupStatus(saveError, true);
     return;
@@ -606,3 +630,5 @@ if (startupErrors.length > 0) {
     }),
   );
 }
+
+cloudTodos?.start();
