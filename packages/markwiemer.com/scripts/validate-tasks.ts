@@ -10,4 +10,6 @@ export const tasks: Task[] = [
   { name: "build" },
   { name: "e2e:install" },
   { name: "e2e", needs: ["build", "e2e:install"] },
+  // Starts the dev server, mock IdP, and local API. Waits for `test:ci` because the dev server also writes under `.astro/`
+  { name: "e2e:auth", needs: ["test:ci", "e2e:install"] },
 ];
