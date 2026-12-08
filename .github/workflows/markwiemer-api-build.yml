@@ -1,0 +1,28 @@
+name: markwiemer-api - Build
+
+on:
+  pull_request:
+    paths:
+      - packages/markwiemer-api/**
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: validate:ci
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/markwiemer-api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: packages/markwiemer-api/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run validate:ci
+        run: npm run validate:ci
