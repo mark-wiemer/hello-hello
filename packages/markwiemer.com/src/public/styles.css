@@ -98,6 +98,18 @@
 /* #endregion Pseudoelements */
 
 /* #region IDs */
+/* Profile section in the site menu, see ProfileSection.astro */
+#profile {
+  /* reserve space for one paragraph and the button to avoid layout shift */
+  min-height: 5.5rem;
+  padding-top: 8px;
+}
+#profile p {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  margin: 4px 0 0;
+}
+
 #siteMenu {
   box-sizing: border-box;
   height: 100%;

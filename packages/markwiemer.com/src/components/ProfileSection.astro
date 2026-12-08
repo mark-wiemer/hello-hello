@@ -1,0 +1,15 @@
+---
+// Rendered only when `PUBLIC_AUTH_ENABLED` is true, see SiteMenu.astro
+---
+
+<section id="profile" aria-labelledby="profileHeading">
+  <h2 id="profileHeading">Profile</h2>
+  <div id="profileContent" hidden>
+    <p id="profileGreeting" hidden></p>
+    <p id="profileComingSoon" hidden>More profile features coming soon.</p>
+    <button id="profileAction" class="toggle" type="button">Log in</button>
+  </div>
+  <p id="profileError" role="alert" hidden></p>
+</section>
+
+<script src="../scripts/profile-section.ts"></script>
