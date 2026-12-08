@@ -1,0 +1,49 @@
+// https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "markwiemer-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Production values. TODO: fill in after Zitadel and D1 setup, see readme.md
+  "vars": {
+    "OIDC_ISSUER": "https://REPLACE-ME.zitadel.cloud",
+    "OIDC_JWKS_URL": "https://REPLACE-ME.zitadel.cloud/oauth/v2/keys",
+    "OIDC_AUDIENCE": "REPLACE-ME-zitadel-project-id",
+    "ALLOWED_ORIGINS": "https://markwiemer.com",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "markwiemer-todo",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+  ],
+  "env": {
+    // `npm run dev`: local D1 and the mock IdP from markwiemer.com
+    "dev": {
+      "vars": {
+        "OIDC_ISSUER": "http://localhost:8911",
+        "OIDC_JWKS_URL": "http://localhost:8911/jwks",
+        "OIDC_AUDIENCE": "mock-project",
+        "ALLOWED_ORIGINS": "http://localhost:4321,http://localhost:8912",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "markwiemer-todo-dev",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "ratelimits": [
+        { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+      ],
+    },
+  },
+}
