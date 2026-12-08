@@ -18,6 +18,10 @@ o
 
 `o` while the `dev` script is running prompts Vite to **o**pen a browser tab with your page.
 
+## User accounts
+
+See [docs/accounts.md](./docs/accounts.md).
+
 ## Hosting tools
 
 - [GitHub Pages](../github/pages/readme.md)
