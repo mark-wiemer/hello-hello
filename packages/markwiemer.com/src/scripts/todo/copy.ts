@@ -205,6 +205,10 @@ export const todoCopy = {
     sandboxModeSaveError: "Could not save sandbox mode.",
     sandboxDateSaveError: "Could not save sandbox date.",
   },
+  sync: {
+    loggedOut: "Log in again to sync tasks. Your changes stay on this device until then.",
+    failed: "Couldn't sync tasks. Your changes stay on this device and sync will retry.",
+  },
 };
 
 export function fillTodoCopy(template: string, values: Record<string, string | number>): string {
