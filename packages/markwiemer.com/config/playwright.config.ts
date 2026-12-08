@@ -24,6 +24,8 @@ function defineProjects(ci: boolean) {
  */
 export default defineConfig({
   testDir: "../src/e2e",
+  // Needs the dev server and mock IdP, see `playwright.auth.config.ts`
+  testIgnore: "auth/**",
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,

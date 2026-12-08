@@ -11,10 +11,12 @@
     "dev": "astro dev --config config/astro.config.mjs",
     "dev:e2e": "npm run dev -- --port 8910",
     "e2e": "start-server-and-test \"npm run preview:e2e\" http-get://localhost:8910 \"npm run playwright\"",
+    "e2e:auth": "playwright test --config config/playwright.auth.config.ts",
     "e2e:ci": "npm run build && npm run e2e:install && npm run e2e",
     "e2e:install": "npx playwright install --with-deps chromium",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
+    "mock-idp": "node scripts/mock-idp.js",
     "optimize-images": "node scripts/optimize-images.js",
     "optimize-images:dry": "node scripts/optimize-images.js --dry-run",
     "playwright": "playwright test --config config/playwright.config.ts",
@@ -27,8 +29,7 @@
     "trigger-deploy": "bash ../../scripts/trigger-markwiemer-deploy.sh",
     "upgrade": "npx @astrojs/upgrade",
     "validate:ci": "npm run check:conflict-markers && npm run test:ci && npm run e2e:ci && echo All CI validations passed, ready to deploy",
-    "validate:fix": "sort-package-json",
-    "mock-idp": "node scripts/mock-idp.js"
+    "validate:fix": "sort-package-json"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
