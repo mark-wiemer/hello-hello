@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import mdx from "@astrojs/mdx";
 import { resolve, sep } from "node:path";
 import process from "node:process";
@@ -9,6 +9,29 @@ const publicDirPath = `${resolve(process.cwd(), `src${sep}public`)}${sep}`;
 // https://astro.build/config
 export default defineConfig({
   integrations: [mdx()],
+  // https://docs.astro.build/en/guides/environment-variables/#type-safe-environment-variables
+  env: {
+    schema: {
+      /** Gates user accounts: `true` in `.env.development`, `false` in `.env.production` */
+      PUBLIC_AUTH_ENABLED: envField.boolean({
+        context: "client",
+        access: "public",
+        default: false,
+      }),
+      /** OIDC issuer URL, e.g. a Zitadel instance */
+      PUBLIC_OIDC_AUTHORITY: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+      /** OIDC public client ID (PKCE, no secret) */
+      PUBLIC_OIDC_CLIENT_ID: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+    },
+  },
   publicDir: "./src/public",
   // Never change these; these are user-facing links
   // Don't add more `/s/___` entries, use `/___` from now on. `/___` is cleaner and conflicts are very unlikely.
