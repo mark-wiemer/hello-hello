@@ -1,0 +1,28 @@
+{
+  "name": "markwiemer-api",
+  "private": true,
+  "description": "API for markwiemer.com user data, on Cloudflare Workers + D1",
+  "type": "module",
+  "scripts": {
+    "build": "cf build",
+    "cf-typegen": "cf workers types",
+    "check": "tsc --noEmit",
+    "deploy": "cf deploy",
+    "dev": "vite dev --mode dev --host 127.0.0.1 --port 8787",
+    "test": "vitest",
+    "test:ci": "vitest --run",
+    "validate:ci": "npm run check && npm run test:ci"
+  },
+  "dependencies": {
+    "hono": "^5.0.0",
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "cf": "^1.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2"
+  }
+}
