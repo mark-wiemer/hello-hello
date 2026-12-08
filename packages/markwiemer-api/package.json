@@ -7,6 +7,7 @@
     "build": "cf build",
     "cf-typegen": "cf workers types",
     "check": "tsc --noEmit",
+    "db:migrate:dev": "cf d1 migrations apply b126626f-ed2c-4344-8e5e-0cedbb3cd495 --mode dev --local",
     "deploy": "cf deploy",
     "dev": "vite dev --mode dev --host 127.0.0.1 --port 8787",
     "test": "vitest",
