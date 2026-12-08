@@ -28,7 +28,7 @@
     "test:ci": "npm run test -- --run",
     "trigger-deploy": "bash ../../scripts/trigger-markwiemer-deploy.sh",
     "upgrade": "npx @astrojs/upgrade",
-    "validate:ci": "npm run check:conflict-markers && npm run test:ci && npm run e2e:ci && echo All CI validations passed, ready to deploy",
+    "validate:ci": "npm run check:conflict-markers && npm run test:ci && npm run e2e:ci && npm run e2e:auth && echo All CI validations passed, ready to deploy",
     "validate:fix": "sort-package-json"
   },
   "dependencies": {
