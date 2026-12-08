@@ -27,13 +27,15 @@
     "trigger-deploy": "bash ../../scripts/trigger-markwiemer-deploy.sh",
     "upgrade": "npx @astrojs/upgrade",
     "validate:ci": "npm run check:conflict-markers && npm run test:ci && npm run e2e:ci && echo All CI validations passed, ready to deploy",
-    "validate:fix": "sort-package-json"
+    "validate:fix": "sort-package-json",
+    "mock-idp": "node scripts/mock-idp.js"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/mdx": "5.0.5",
     "@types/node": "^25.6.0",
     "astro": "6.3.2",
+    "oidc-client-ts": "^3.5.0",
     "sharp": "^0.34.5",
     "typescript": "^6.0.3",
     "vitest": "^4.0.18"
@@ -45,6 +47,7 @@
     "eslint": "^10.2.1",
     "eslint-plugin-package-json": "^0.91.1",
     "globals": "^17.5.0",
+    "oauth2-mock-server": "^9.3.0",
     "start-server-and-test": "^3.0.0",
     "typescript-eslint": "^8.59.0"
   }
