@@ -4,6 +4,7 @@
   "description": "Mark's website",
   "type": "module",
   "scripts": {
+    "api:dev": "cd ../markwiemer-api && npm run db:migrate:dev && npm run dev",
     "astro": "astro --config config/astro.config.mjs",
     "build": "astro build --config config/astro.config.mjs",
     "check": "astro check --config config/astro.config.mjs",
