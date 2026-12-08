@@ -30,6 +30,12 @@ export default defineConfig({
         access: "public",
         optional: true,
       }),
+      /** Base URL of packages/markwiemer-api, used for todo sync */
+      PUBLIC_TODO_API_URL: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
     },
   },
   publicDir: "./src/public",
