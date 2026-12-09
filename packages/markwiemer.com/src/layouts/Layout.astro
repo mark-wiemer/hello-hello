@@ -13,6 +13,8 @@ interface Props {
   appleTouchIcon?: string;
   /** Home screen name for iOS, defaults to the page title */
   appTitle?: string;
+  /** Extra stylesheets to load after the site's own, e.g. `/arcade-katherine/arcade.css` */
+  stylesheets?: string[];
 }
 const manifest = Astro.props.manifest ?? "/site.webmanifest";
 const appleTouchIcon = Astro.props.appleTouchIcon ?? "/apple-touch-icon.webp";
@@ -38,6 +40,7 @@ const appleTouchIcon = Astro.props.appleTouchIcon ?? "/apple-touch-icon.webp";
     <meta name="theme-color" content="black" media="(prefers-color-scheme: dark)" />
 
     <link rel="stylesheet" href={style} />
+    {Astro.props.stylesheets?.map((href) => <link rel="stylesheet" href={href} />)}
     <script is:inline data-notes="apply saved theme before paint">
       (() => {
         const theme = localStorage.getItem("theme");
