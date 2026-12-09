@@ -1,0 +1,20 @@
+{
+  "name": "feedback-worker",
+  "private": true,
+  "description": "Cloudflare Worker that emails markwiemer.com feedback to Mark",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "vitest",
+    "test:ci": "vitest --run",
+    "typecheck": "tsc --noEmit",
+    "validate:ci": "npm run typecheck && npm run test:ci"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}
