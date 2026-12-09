@@ -36,4 +36,9 @@ export const CREDITS: Credit[] = [
     url: "https://www.applevis.com/apps/ios/games/blindfold-sudoku",
     usedFor: "How another accessible Sudoku app exposes row, column and box.",
   },
+  {
+    title: "MurmurHash3 - Austin Appleby for SMHasher",
+    url: "https://github.com/aappleby/smhasher/wiki/MurmurHash3",
+    usedFor: "Five Dice mixes its seeded rolls with the MurmurHash3 finalizer.",
+  },
 ];

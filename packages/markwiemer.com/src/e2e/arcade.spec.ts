@@ -81,6 +81,22 @@ test.describe("Katherine's Arcade", () => {
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "Enter 5" })).toBeEnabled();
   });
+
+  test("Five Dice rolls, keeps a die, scores and undoes", async ({ page }) => {
+    await page.goto("/arcade-katherine");
+    await page.getByRole("link", { name: /^Five Dice/ }).click();
+    await expect(page).toHaveURL(/\/five-dice-katherine$/);
+    await expect(page.getByRole("status").first()).toHaveText("Turn 1 of 13");
+    await page.getByRole("button", { name: "Roll (3 left)" }).click();
+    const firstDie = page.getByRole("button", { name: /^Die 1, \d$/ });
+    await firstDie.click();
+    await expect(firstDie).toHaveAttribute("aria-pressed", "true");
+
+    await page.getByRole("button", { name: /^Chance, \d+$/ }).click();
+    await expect(page.getByText("Turn 2 of 13")).toBeVisible();
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect(page.getByText("Turn 1 of 13")).toBeVisible();
+  });
 });
 
 test("Katherine's Arcade plays offline after one visit to the home page", async ({
@@ -99,5 +115,7 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Katherine's Arcade");
   await page.goto("/sudoku-katherine");
   await expect(page.getByRole("button", { name: "Easy" })).toBeVisible();
+  await page.goto("/five-dice-katherine");
+  await expect(page.getByRole("button", { name: "Roll (3 left)" })).toBeVisible();
   await context.setOffline(false);
 });

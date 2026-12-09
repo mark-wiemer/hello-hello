@@ -18,4 +18,10 @@ export const GAMES: ArcadeGame[] = [
     href: "/sudoku-katherine",
     title: copy.sudoku.title,
   },
+  {
+    description: copy.fiveDice.description,
+    emoji: "🎲",
+    href: "/five-dice-katherine",
+    title: copy.fiveDice.title,
+  },
 ];
