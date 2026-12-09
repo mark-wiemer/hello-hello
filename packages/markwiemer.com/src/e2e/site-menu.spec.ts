@@ -1,3 +1,6 @@
+/**
+ * E2E tests for the site menu: toggle accessibility, target sizes, and contact link.
+ */
 import { test, expect } from "@playwright/test";
 
 test.describe("site navigation", () => {
@@ -70,6 +73,7 @@ test.describe("site navigation", () => {
     expect(size.height).toBeGreaterThanOrEqual(24);
   });
 
+  /** Checks that the "Contact" list has a mailto link with a prefilled subject. */
   test("offers an email link for feedback", async ({ page }) => {
     await page.getByRole("button", { name: "Toggle site navigation" }).click();
     const contact = page
