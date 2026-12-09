@@ -35,8 +35,10 @@
   /* 165px is my favorite candidate */
   /* fails at 1.75, 2, and 4, but passes all others */
   --width-nav-open: 165px;
-  --z-index-nav-main: 1;
-  --z-index-nav-button: 2;
+  /* Stacking order, lowest first; keep every z-index in this table */
+  --z-index-focused-cell: 1;
+  --z-index-nav-main: 2;
+  --z-index-nav-button: 3;
 
   /** reference values */
   /* not currently used directly due to technical issues */

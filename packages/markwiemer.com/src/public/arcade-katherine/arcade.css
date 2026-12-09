@@ -89,7 +89,7 @@ following the site's -light / -dark pattern. src/scripts/arcade/theme.test.ts ch
  */
 .arcade [role="gridcell"]:focus-visible {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-index-focused-cell);
   outline-offset: -2px;
 }
 
