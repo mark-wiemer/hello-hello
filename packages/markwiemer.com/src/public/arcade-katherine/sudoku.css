@@ -117,7 +117,7 @@
 .sudoku-pad__digit {
   aspect-ratio: 1;
   border: 1px solid var(--arcade-cell-line);
-  border-radius: 10px;
+  border-radius: var(--border-radius-button);
   background: var(--color-body);
   color: var(--color-text-primary);
   font: inherit;
@@ -139,7 +139,7 @@
   display: grid;
   gap: 0.5rem;
   margin-top: 1rem;
-  border-radius: 8px;
+  border-radius: var(--border-radius-button);
 }
 
 .sudoku-help {
