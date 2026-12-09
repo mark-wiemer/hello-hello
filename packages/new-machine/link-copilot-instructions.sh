@@ -1,5 +1,9 @@
 #!/bin/bash
+# Symlinks copilot-instructions.md in this folder to the global instruction files
+# read by GitHub Copilot and Claude Code, so both agents share one set of instructions.
+# Existing files are backed up to /tmp before being replaced.
 
+# Parse flags: --verbose shows command output, --help prints usage
 verbose=0
 for arg in "$@"; do
     case "$arg" in
@@ -9,13 +13,14 @@ for arg in "$@"; do
         --help|-h)
             echo "Usage: $(basename "$0") [--verbose]"
             echo
-            echo "Creates a symlink from copilot-instructions.md here"
-            echo "to ~/.copilot/copilot-instructions.md."
+            echo "Creates symlinks from copilot-instructions.md here"
+            echo "to ~/.copilot/copilot-instructions.md and ~/.claude/CLAUDE.md."
             exit 0
             ;;
     esac
 done
 
+# Runs a command, hiding its output unless --verbose was passed
 run_cmd() {
     if [[ $verbose -eq 1 ]]; then
         "$@"
@@ -24,33 +29,53 @@ run_cmd() {
     fi
 }
 
+# Resolve paths relative to this script so it works from any working directory
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source_path="$script_dir/copilot-instructions.md"
-target_dir="$HOME/.copilot"
-target_path="$target_dir/copilot-instructions.md"
+# Global instruction files for each agent
+target_paths=(
+    "$HOME/.copilot/copilot-instructions.md"
+    "$HOME/.claude/CLAUDE.md"
+)
 
-echo "Starting Copilot instructions symlink setup..."
-echo "Target: $target_path"
-echo "Source: $source_path"
+# Replaces one target file with a symlink to source_path, backing up any existing file
+link_instructions() {
+    local target_path="$1"
+    local target_name
+    target_name="$(basename "$target_path")"
+
+    echo "Target: $target_path"
+    echo "Source: $source_path"
+
+    # Create the agent's config folder if the agent was never run on this machine
+    mkdir -p "$(dirname "$target_path")"
+
+    # -L also catches symlinks, including broken ones that -f would miss
+    if [ -f "$target_path" ] || [ -L "$target_path" ]; then
+        local backup_path
+        # Name backups after the target file so backups from one run don't overwrite each other
+        backup_path="/tmp/${target_name%.md}-backup-$(date +%Y%m%d-%H%M%S)"
+        echo "Backing up existing instructions to: $backup_path"
+        run_cmd cp "$target_path" "$backup_path" 2>/dev/null || true
+        echo "Removing existing instructions..."
+        rm "$target_path"
+    fi
+
+    echo "Creating symlink..."
+    if run_cmd ln -s "$source_path" "$target_path"; then
+        echo "Symlink created successfully"
+        ls -la "$target_path"
+    else
+        echo "Failed to create symlink"
+        return 1
+    fi
+    echo
+}
+
+echo "Starting agent instructions symlink setup..."
 echo
 
-mkdir -p "$target_dir"
-
-if [ -f "$target_path" ] || [ -L "$target_path" ]; then
-    backup_path="/tmp/copilot-instructions-backup-$(date +%Y%m%d-%H%M%S)"
-    echo "Backing up existing instructions to: $backup_path"
-    run_cmd cp "$target_path" "$backup_path" 2>/dev/null || true
-    echo "Removing existing instructions..."
-    rm "$target_path"
-fi
-
-echo "Creating symlink..."
-run_cmd ln -s "$source_path" "$target_path"
-
-if [ $? -eq 0 ]; then
-    echo "Symlink created successfully"
-    ls -la "$target_path"
-else
-    echo "Failed to create symlink"
-    exit 1
-fi
+# Stop at the first failure
+for target_path in "${target_paths[@]}"; do
+    link_instructions "$target_path" || exit 1
+done

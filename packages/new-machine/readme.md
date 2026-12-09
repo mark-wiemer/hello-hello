@@ -8,7 +8,7 @@ Most of this is already covered in the relevant package folders, like `git` and 
 
 1. https://accounts.adblockplus.org/en/premium
 
-## Link global Copilot instructions
+## Link global Copilot and Claude instructions
 
 Run the setup script from this directory:
 
@@ -17,6 +17,6 @@ chmod +x ./link-copilot-instructions.sh
 ./link-copilot-instructions.sh
 ```
 
-The script backs up any existing `~/.copilot/copilot-instructions.md` file,
-then replaces it with a symlink to
+The script backs up any existing `~/.copilot/copilot-instructions.md` and
+`~/.claude/CLAUDE.md` files, then replaces each with a symlink to
 [`copilot-instructions.md`](./copilot-instructions.md).
