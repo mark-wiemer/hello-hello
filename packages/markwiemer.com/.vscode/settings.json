@@ -1,3 +1,4 @@
 {
-  "git.branchProtection": []
+  "git.branchProtection": [],
+  "objectKeysAlphabetize.sortOnSave": true
 }

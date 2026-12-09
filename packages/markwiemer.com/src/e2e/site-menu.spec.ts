@@ -51,7 +51,7 @@ test.describe("site navigation", () => {
 
     const size = await toggle.evaluate((button) => {
       const bounds = button.getBoundingClientRect();
-      return { width: bounds.width, height: bounds.height };
+      return { height: bounds.height, width: bounds.width };
     });
     expect(size.width).toBeGreaterThanOrEqual(44);
     expect(size.height).toBeGreaterThanOrEqual(44);
@@ -63,7 +63,7 @@ test.describe("site navigation", () => {
 
     const size = await glyph.evaluate((svg) => {
       const bounds = svg.getBoundingClientRect();
-      return { width: bounds.width, height: bounds.height };
+      return { height: bounds.height, width: bounds.width };
     });
 
     expect(size.width).toBeGreaterThanOrEqual(24);

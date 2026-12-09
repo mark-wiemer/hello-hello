@@ -107,39 +107,23 @@ const startupErrors = [
 ].filter((error): error is string => error !== null);
 const dialogs = createTodoDialogs(
   {
-    taskDialog,
-    taskForm,
-    taskDialogHeading,
-    titleInput,
-    intervalInput,
-    intervalError,
-    unitInput,
-    formError,
+    cancelDeleteButton,
     cancelTaskButton,
     closeTaskButton,
+    confirmDeleteButton,
     deleteDialog,
     deleteMessage,
-    cancelDeleteButton,
-    confirmDeleteButton,
     focusAfterDelete: newTaskButton,
+    formError,
+    intervalError,
+    intervalInput,
+    taskDialog,
+    taskDialogHeading,
+    taskForm,
+    titleInput,
+    unitInput,
   },
   {
-    onSaveTask(taskId, title, recurrence) {
-      if (taskId) {
-        tasks = tasks.map((task) => (task.id === taskId ? { ...task, title, recurrence } : task));
-        saveTasks(fillTodoCopy(todoCopy.status.updatedTask, { title }));
-      } else {
-        tasks.push({
-          id: crypto.randomUUID(),
-          title,
-          recurrence,
-          position: tasks.length,
-          hiddenUntil: null,
-          hiddenReason: null,
-        });
-        saveTasks(fillTodoCopy(todoCopy.status.addedTask, { title }));
-      }
-    },
     onDeleteTask(taskId) {
       const deletedTask = tasks.find((task) => task.id === taskId);
       if (!deletedTask) {
@@ -148,6 +132,22 @@ const dialogs = createTodoDialogs(
       }
       tasks = tasks.filter((task) => task.id !== taskId);
       saveTasks(fillTodoCopy(todoCopy.status.deletedTask, { title: deletedTask.title }));
+    },
+    onSaveTask(taskId, title, recurrence) {
+      if (taskId) {
+        tasks = tasks.map((task) => (task.id === taskId ? { ...task, recurrence, title } : task));
+        saveTasks(fillTodoCopy(todoCopy.status.updatedTask, { title }));
+      } else {
+        tasks.push({
+          hiddenReason: null,
+          hiddenUntil: null,
+          id: crypto.randomUUID(),
+          position: tasks.length,
+          recurrence,
+          title,
+        });
+        saveTasks(fillTodoCopy(todoCopy.status.addedTask, { title }));
+      }
     },
   },
 );
@@ -299,26 +299,26 @@ function isTaskVisible(task: TodoTask, now = getCurrentDate()): boolean {
 }
 
 const todoReordering = createTodoReordering({
-  table: activeTable,
   getTasks: sortedTasks,
   isTaskVisible,
   onReordered(nextTasks) {
     tasks = nextTasks;
     saveTasks(todoCopy.status.taskOrderUpdated);
   },
+  table: activeTable,
 });
 
 const renderTodoTables = createTodoTableRenderer({
   activeTable,
+  formatDueDate: (date) => formatLocalDate(new Date(date)),
   hiddenTable,
   onComplete: completeTask,
+  onDelete: dialogs.openDelete,
+  onEdit: dialogs.openTask,
+  onMarkIncomplete: markTaskIncomplete,
   onMoveTask: moveTask,
   onSnooze: snoozeTask,
   onUnsnooze: unsnoozeTask,
-  onMarkIncomplete: markTaskIncomplete,
-  onEdit: dialogs.openTask,
-  onDelete: dialogs.openDelete,
-  formatDueDate: (date) => formatLocalDate(new Date(date)),
 });
 
 function moveTask(task: TodoTask, direction: "up" | "down"): void {
@@ -387,10 +387,10 @@ function completeTask(task: TodoTask): void {
   const hiddenUntil = getCompletionDueDate(completedAt, task.recurrence);
   updateTaskVisibility(
     task,
-    { hiddenUntil: hiddenUntil.toISOString(), hiddenReason: "completed" },
+    { hiddenReason: "completed", hiddenUntil: hiddenUntil.toISOString() },
     fillTodoCopy(todoCopy.status.completed, {
-      title: task.title,
       date: dateTimeFormat.format(hiddenUntil),
+      title: task.title,
     }),
   );
 }
@@ -399,10 +399,10 @@ function snoozeTask(task: TodoTask): void {
   const hiddenUntil = getSnoozeDueDate(getCurrentDate());
   updateTaskVisibility(
     task,
-    { hiddenUntil: hiddenUntil.toISOString(), hiddenReason: "snoozed" },
+    { hiddenReason: "snoozed", hiddenUntil: hiddenUntil.toISOString() },
     fillTodoCopy(todoCopy.status.snoozed, {
-      title: task.title,
       date: dateTimeFormat.format(hiddenUntil),
+      title: task.title,
     }),
   );
 }
@@ -410,7 +410,7 @@ function snoozeTask(task: TodoTask): void {
 function markTaskIncomplete(task: TodoTask): void {
   updateTaskVisibility(
     task,
-    { hiddenUntil: null, hiddenReason: null },
+    { hiddenReason: null, hiddenUntil: null },
     fillTodoCopy(todoCopy.status.markedIncomplete, { title: task.title }),
   );
 }
@@ -418,7 +418,7 @@ function markTaskIncomplete(task: TodoTask): void {
 function unsnoozeTask(task: TodoTask): void {
   updateTaskVisibility(
     task,
-    { hiddenUntil: null, hiddenReason: null },
+    { hiddenReason: null, hiddenUntil: null },
     fillTodoCopy(todoCopy.status.unsnoozed, { title: task.title }),
   );
 }
@@ -446,7 +446,7 @@ function expireReadyTasks(announce = true): { count: number; error: string | nul
 
   const readyIds = new Set(readyTasks.map((task) => task.id));
   tasks = tasks.map((task) =>
-    readyIds.has(task.id) ? { ...task, hiddenUntil: null, hiddenReason: null } : task,
+    readyIds.has(task.id) ? { ...task, hiddenReason: null, hiddenUntil: null } : task,
   );
   const saveError = saveTasksToStorage(getCurrentStorageKey(), tasks);
   const expiryError = todoCopy.status.expirySaveError;
@@ -552,8 +552,8 @@ function resetSandbox(): void {
   const dateError = storeSandboxDate(sandboxNow);
   tasks = tasks.map((task) => ({
     ...task,
-    hiddenUntil: null,
     hiddenReason: null,
+    hiddenUntil: null,
   }));
 
   const taskError = saveTasksToStorage(getCurrentStorageKey(), tasks);

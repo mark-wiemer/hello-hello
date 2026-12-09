@@ -3,17 +3,17 @@ import { defineConfig, devices, type PlaywrightTestConfig } from "@playwright/te
 function defineProjects(ci: boolean) {
   const projects: PlaywrightTestConfig["projects"] = [
     {
+      grepInvert: /@headed/,
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      grepInvert: /@headed/,
     },
   ];
 
   if (!ci) {
     projects.push({
+      grep: /@headed/,
       name: "chromium-headed",
       use: { ...devices["Desktop Chrome"], headless: false },
-      grep: /@headed/,
     });
   }
   return projects;

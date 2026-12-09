@@ -1,0 +1,70 @@
+{
+    "name": "object-keys-alphabetize",
+    "displayName": "Alphabetize Object Keys",
+    "version": "0.1.0",
+    "description": "Alphabetize keys in JavaScript and TypeScript objects.",
+    "categories": [
+        "Other"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/mark-wiemer/hello-hello.git"
+    },
+    "license": "MIT",
+    "publisher": "mark-wiemer",
+    "exports": "./out/alphabetize.js",
+    "main": "./out/extension.js",
+    "bin": {
+        "object-keys-alphabetize": "./out/cli.js"
+    },
+    "scripts": {
+        "clean:out": "del-cli out",
+        "compile-ts": "tsc -b",
+        "eslint": "eslint --max-warnings=0 --ext ts src",
+        "format": "prettier --check .",
+        "format:fix": "prettier --write .",
+        "lint": "npm run format && npm run eslint && npm run sort-package-json",
+        "lint:ci": "npm run eslint && npm run sort-package-json",
+        "prepare": "npm run compile-ts && chmod +x out/cli.js",
+        "sort-package-json": "sort-package-json --check",
+        "sort-package-json:fix": "sort-package-json",
+        "test": "npm run test-pure",
+        "pretest-pure": "npm run compile-ts",
+        "test-pure": "mocha --ui bdd out/test/pure/**/*.test.js",
+        "validate:ci": "npm run lint:ci && npm run test-pure"
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "objectKeysAlphabetize.sort",
+                "title": "Alphabetize Object Keys"
+            }
+        ],
+        "configuration": {
+            "title": "Alphabetize Object Keys",
+            "properties": {
+                "objectKeysAlphabetize.sortOnSave": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Alphabetize object keys before saving JavaScript and TypeScript files."
+                }
+            }
+        }
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "16.x",
+        "@types/vscode": "^1.67.0",
+        "@typescript-eslint/eslint-plugin": "^5.29.0",
+        "@typescript-eslint/parser": "^5.29.0",
+        "del-cli": "^5.1.0",
+        "eslint": "^8.16.0",
+        "mocha": "^10.8.2",
+        "prettier": "^3.3.3",
+        "sort-package-json": "^1.57.0",
+        "typescript": "^4.7.2"
+    },
+    "engines": {
+        "vscode": "^1.92.0"
+    }
+}

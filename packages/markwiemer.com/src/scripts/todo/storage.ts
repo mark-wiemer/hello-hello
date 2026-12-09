@@ -51,7 +51,7 @@ function hasUniqueTaskIds(tasks: readonly { id: string }[]): boolean {
 export function loadTasks(key: string): { tasks: TodoTask[]; error: string | null } {
   try {
     const storedTasks = localStorage.getItem(key);
-    if (!storedTasks) return { tasks: [], error: null };
+    if (!storedTasks) return { error: null, tasks: [] };
 
     const parsed: unknown = JSON.parse(storedTasks);
     if (
@@ -62,12 +62,12 @@ export function loadTasks(key: string): { tasks: TodoTask[]; error: string | nul
       throw new TypeError("Saved task data does not match the todo app format.");
     }
 
-    return { tasks: parsed.sort((a, b) => a.position - b.position), error: null };
+    return { error: null, tasks: parsed.sort((a, b) => a.position - b.position) };
   } catch (error) {
     console.error("[todo] Could not load saved tasks.", error);
     return {
-      tasks: [],
       error: todoCopy.storage.loadError,
+      tasks: [],
     };
   }
 }
@@ -86,8 +86,8 @@ export function serializeTaskExport(tasks: TodoTask[]): string {
   return JSON.stringify(
     {
       format: taskExportFormat,
-      version: taskExportVersion,
       tasks,
+      version: taskExportVersion,
     },
     null,
     2,
@@ -115,14 +115,14 @@ export function parseTaskExport(
     }
 
     return {
-      tasks: candidate.tasks.sort((a, b) => a.position - b.position),
       error: null,
+      tasks: candidate.tasks.sort((a, b) => a.position - b.position),
     };
   } catch (error) {
     console.error("[todo] Could not import task backup.", error);
     return {
-      tasks: [],
       error: todoCopy.storage.invalidBackup,
+      tasks: [],
     };
   }
 }
