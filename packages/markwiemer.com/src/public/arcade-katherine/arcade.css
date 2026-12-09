@@ -89,7 +89,7 @@ following the site's -light / -dark pattern. src/scripts/arcade/theme.test.ts ch
  */
 .arcade [role="gridcell"]:focus-visible {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-index-focused-cell);
   outline-offset: -2px;
 }
 
@@ -100,13 +100,16 @@ following the site's -light / -dark pattern. src/scripts/arcade/theme.test.ts ch
   background: var(--arcade-notice-background);
 }
 
-/* Reserve the loading message's height and show it only after 100 ms */
+/*
+ * Reserve the loading message's height and keep it hidden until the site's loading delay passes.
+ * This is a delayed visibility switch, not a fade.
+ */
 .arcade .arcade-loading {
   min-height: var(--line-height-default);
-  animation: arcade-fade-in 0s 100ms both;
+  animation: arcade-show-after-delay 0s var(--delay-loading-indicator) both;
 }
 
-@keyframes arcade-fade-in {
+@keyframes arcade-show-after-delay {
   from {
     visibility: hidden;
   }

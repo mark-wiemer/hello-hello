@@ -7,17 +7,7 @@ interface Props {
   klass?: string;
   /** True to replace the default `h1` with the page's own */
   customHeading?: true;
-  /** Web app manifest to install from this page instead of the site's own */
-  manifest?: string;
-  /** Home screen icon for iOS instead of the site's own */
-  appleTouchIcon?: string;
-  /** Home screen name for iOS, defaults to the page title */
-  appTitle?: string;
-  /** Extra stylesheets to load after the site's own, e.g. `/arcade-katherine/arcade.css` */
-  stylesheets?: string[];
 }
-const manifest = Astro.props.manifest ?? "/site.webmanifest";
-const appleTouchIcon = Astro.props.appleTouchIcon ?? "/apple-touch-icon.webp";
 ---
 
 <!doctype html>
@@ -28,11 +18,10 @@ const appleTouchIcon = Astro.props.appleTouchIcon ?? "/apple-touch-icon.webp";
     <meta name="viewport" content="width=device-width" />
     <meta name="author" content="Mark Wiemer" />
     <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIcon} />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.webp" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.webp" />
-    <link rel="manifest" href={manifest} />
-    {Astro.props.appTitle && <meta name="apple-mobile-web-app-title" content={Astro.props.appTitle} />}
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Values copied from --color-body-X in src/public/styles.css -->
     <!-- These style browser UI around the site -->
@@ -40,7 +29,6 @@ const appleTouchIcon = Astro.props.appleTouchIcon ?? "/apple-touch-icon.webp";
     <meta name="theme-color" content="black" media="(prefers-color-scheme: dark)" />
 
     <link rel="stylesheet" href={style} />
-    {Astro.props.stylesheets?.map((href) => <link rel="stylesheet" href={href} />)}
     <script is:inline data-notes="apply saved theme before paint">
       (() => {
         const theme = localStorage.getItem("theme");
