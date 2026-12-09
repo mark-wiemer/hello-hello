@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - packages/markwiemer.com/**
+      - packages/markwiemer-api/**
   workflow_dispatch:
 
 jobs:
@@ -28,6 +29,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Auth e2e tests run the local API
+      - name: Install API dependencies
+        run: npm ci
+        working-directory: packages/markwiemer-api
 
       - name: Run validate:ci
         run: npm run validate:ci

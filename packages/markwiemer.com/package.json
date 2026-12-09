@@ -4,6 +4,7 @@
   "description": "Mark's website",
   "type": "module",
   "scripts": {
+    "api:dev": "cd ../markwiemer-api && npm run db:migrate:dev && npm run dev",
     "astro": "astro --config config/astro.config.mjs",
     "build": "astro build --config config/astro.config.mjs",
     "check": "astro check --config config/astro.config.mjs",
@@ -11,10 +12,12 @@
     "dev": "astro dev --config config/astro.config.mjs",
     "dev:e2e": "npm run dev -- --port 8910",
     "e2e": "start-server-and-test \"npm run preview:e2e\" http-get://localhost:8910 \"npm run playwright\"",
+    "e2e:auth": "playwright test --config config/playwright.auth.config.ts",
     "e2e:ci": "npm run build && npm run e2e:install && npm run e2e",
     "e2e:install": "npx playwright install --with-deps chromium",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
+    "mock-idp": "node scripts/mock-idp.js",
     "optimize-images": "node scripts/optimize-images.js",
     "optimize-images:dry": "node scripts/optimize-images.js --dry-run",
     "playwright": "playwright test --config config/playwright.config.ts",
@@ -26,7 +29,7 @@
     "test:ci": "npm run test -- --run",
     "trigger-deploy": "bash ../../scripts/trigger-markwiemer-deploy.sh",
     "upgrade": "npx @astrojs/upgrade",
-    "validate:ci": "npm run check:conflict-markers && npm run test:ci && npm run e2e:ci && echo All CI validations passed, ready to deploy",
+    "validate:ci": "npm run check:conflict-markers && npm run test:ci && npm run e2e:ci && npm run e2e:auth && echo All CI validations passed, ready to deploy",
     "validate:fix": "sort-package-json"
   },
   "dependencies": {
@@ -34,6 +37,7 @@
     "@astrojs/mdx": "5.0.5",
     "@types/node": "^25.6.0",
     "astro": "6.3.2",
+    "oidc-client-ts": "^3.5.0",
     "sharp": "^0.34.5",
     "typescript": "^6.0.3",
     "vitest": "^4.0.18"
@@ -45,6 +49,7 @@
     "eslint": "^10.2.1",
     "eslint-plugin-package-json": "^0.91.1",
     "globals": "^17.5.0",
+    "oauth2-mock-server": "^9.3.0",
     "start-server-and-test": "^3.0.0",
     "typescript-eslint": "^8.59.0"
   }

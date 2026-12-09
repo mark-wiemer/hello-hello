@@ -1,0 +1,64 @@
+---
+// Rendered only when `PUBLIC_AUTH_ENABLED` is true, see SiteMenu.astro
+---
+
+<section id="profile" aria-labelledby="profileHeading">
+  <h2 id="profileHeading">Profile</h2>
+  <div id="profileContent" hidden>
+    <p id="profileGreeting" hidden></p>
+    <p id="profileComingSoon" hidden>More profile features coming soon.</p>
+    <button id="profileAction" class="toggle" type="button">Log in</button>
+  </div>
+  <p id="profileError" role="alert" hidden></p>
+</section>
+
+<style>
+  #profile {
+    /* reserve space for one paragraph and the button to avoid layout shift */
+    min-height: 5.5rem;
+    padding-top: 8px;
+  }
+  #profile p {
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    margin: 4px 0 0;
+  }
+</style>
+
+<script>
+  import { getUser, logIn, logOut } from "@/scripts/auth";
+  import { getDisplayName } from "@/utils/auth";
+
+  const content = document.querySelector<HTMLElement>("#profileContent")!;
+  const greeting = document.querySelector<HTMLElement>("#profileGreeting")!;
+  const comingSoon = document.querySelector<HTMLElement>("#profileComingSoon")!;
+  const action = document.querySelector<HTMLButtonElement>("#profileAction")!;
+  const errorText = document.querySelector<HTMLElement>("#profileError")!;
+
+  function showError(error: unknown) {
+    console.error("[auth]", error);
+    const message = error instanceof Error ? error.message : String(error);
+    errorText.textContent = `Something went wrong: ${message}`;
+    errorText.hidden = false;
+  }
+
+  try {
+    const user = await getUser();
+    if (user) {
+      greeting.textContent = `Hello, ${getDisplayName(user.profile)}`;
+      greeting.hidden = false;
+      comingSoon.hidden = false;
+      action.textContent = "Log out";
+    }
+    action.addEventListener("click", () => {
+      action.disabled = true;
+      (user ? logOut() : logIn()).catch((error) => {
+        action.disabled = false;
+        showError(error);
+      });
+    });
+    content.hidden = false;
+  } catch (error) {
+    showError(error);
+  }
+</script>

@@ -1,0 +1,25 @@
+{
+  "name": "markwiemer-api",
+  "private": true,
+  "description": "API for markwiemer.com user data, on Cloudflare Workers + D1",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --env dev --port 8787",
+    "test": "vitest",
+    "test:ci": "vitest --run",
+    "validate:ci": "npm run check && npm run test:ci",
+    "db:migrate:dev": "wrangler d1 migrations apply DB --env dev --local"
+  },
+  "dependencies": {
+    "hono": "^5.0.0",
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.0"
+  }
+}

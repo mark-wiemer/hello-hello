@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { PUBLIC_AUTH_ENABLED } from "astro:env/client";
+
+// Only publish `/auth/callback` when user accounts are enabled
+export function getStaticPaths() {
+  return PUBLIC_AUTH_ENABLED ? [{ params: { page: "callback" } }] : [];
+}
+---
+
+<Layout pageTitle="Logging in">
+  <p id="callbackError" role="alert" hidden></p>
+</Layout>
+
+<script>
+  import { completeLogIn } from "@/scripts/auth";
+
+  try {
+    location.replace(await completeLogIn());
+  } catch (error) {
+    console.error("[auth]", error);
+    const errorText = document.querySelector<HTMLElement>("#callbackError")!;
+    const message = error instanceof Error ? error.message : String(error);
+    errorText.textContent = `Something went wrong: ${message}`;
+    errorText.hidden = false;
+  }
+</script>
