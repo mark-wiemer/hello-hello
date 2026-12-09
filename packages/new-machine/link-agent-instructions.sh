@@ -1,5 +1,5 @@
 #!/bin/bash
-# Symlinks copilot-instructions.md in this folder to the global instruction files
+# Symlinks machine-agents.md in this folder to the global instruction files
 # read by GitHub Copilot and Claude Code, so both agents share one set of instructions.
 # Existing files are backed up to /tmp before being replaced.
 
@@ -13,7 +13,7 @@ for arg in "$@"; do
         --help|-h)
             echo "Usage: $(basename "$0") [--verbose]"
             echo
-            echo "Creates symlinks from copilot-instructions.md here"
+            echo "Creates symlinks from machine-agents.md here"
             echo "to ~/.copilot/copilot-instructions.md and ~/.claude/CLAUDE.md."
             exit 0
             ;;
@@ -31,7 +31,7 @@ run_cmd() {
 
 # Resolve paths relative to this script so it works from any working directory
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source_path="$script_dir/copilot-instructions.md"
+source_path="$script_dir/machine-agents.md"
 # Global instruction files for each agent
 target_paths=(
     "$HOME/.copilot/copilot-instructions.md"

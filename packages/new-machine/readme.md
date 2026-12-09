@@ -19,4 +19,4 @@ chmod +x ./link-agent-instructions.sh
 
 The script backs up any existing `~/.copilot/copilot-instructions.md` and
 `~/.claude/CLAUDE.md` files, then replaces each with a symlink to
-[`copilot-instructions.md`](./copilot-instructions.md).
+[`machine-agents.md`](./machine-agents.md).
