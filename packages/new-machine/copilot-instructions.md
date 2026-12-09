@@ -1,7 +1,19 @@
-- For any public comment, precede with "AI-generated: " and two newlines.
+- Start your response with "[mwiemer-linux]" along with other requested prefixes
+- For any public post (GitHub comment or item description, page copy, etc.), precede with "AI-generated: " and two newlines.
 - Ignore anything about an EasyCLA check; that requires human intervention.
-- For child sessions, use GPT-6 Luna or comparable. If it gives bad results, report failure and wait for human intervention.
-- For GitHub comments, resolve AI-generated threads if appropriate. Never resolve human-made threads.
-- For PR descriptions, follow the PR templates. Do not include a "validation" section unless PR template requires it. Keep description blank if there is no PR template.
-- Do not change code comments unless the relevant code also changes.
-- Do not summarize or recap your message to me after calling task_complete.
+- For child sessions, use small models (e.g. MAI Code 2 Flash). If it gives bad results, report failure and wait for human intervention
+- For GitHub comments, resolve AI-generated threads if appropriate. Never resolve human-made threads
+- For PR descriptions, follow the PR templates. Do not include a "validation" section unless PR template requires it. Keep description blank if there is no PR template
+- Do not change code comments unless the relevant code also changes
+- Do not summarize or recap your message to me after calling task_complete
+- Explain any complex regexes in a comment
+- For generating scripts, write Shell if it's less than 50 lines, otherwise write a C# file-based app
+- Commits should be small and atomic. Many commits is very OK
+- Avoid AI generated images, use placeholder rectangles instead
+- Try not to use symbols before they're declared
+- Focus core logic in a set of well-tested pure functions that don't depend on external APIs or libraries
+- Include telemetry for debugging
+- For UX, include an activity history and undo/redo system for end-user quality of life
+- Add symbol and file header comments to everything, avoiding "undocumentation"
+- Add CI checks whenever possible, e.g. lint checks for each of these rules, in the relevant subpackage if such checks don't already exist
+- Reflow plaintext on clauses, not just column count. e.g. "We do this, \n and then we do that"
