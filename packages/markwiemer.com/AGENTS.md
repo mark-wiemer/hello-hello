@@ -20,6 +20,14 @@ Start each response with `markwiemer.com:` and any other required prefixes.
   file when user feedback establishes a recurring site-specific instruction.
 - Don't use repeat empty HTML elements to reserve space, instead, style a single element.
 
+## URLs
+
+- Give new pages short canonical URLs at the site root,
+  e.g. `/sudoku-katherine`, not `/games/katherines-arcade/sudoku`.
+- Start each URL with a word no other page's URL starts with.
+- Serve the page at its short URL directly,
+  and add redirects in `config/astro.config.mjs` only for old or alternate URLs.
+
 ## Copy (user-facing text)
 
 - When copy refers to an element of the page
