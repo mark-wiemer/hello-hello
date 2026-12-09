@@ -1,0 +1,36 @@
+---
+/**
+ * @file Shared page shell for Katherine's Arcade: arcade styles and a link back to the arcade home page.
+ * Styles live in `/arcade-katherine/arcade.css`. The arcade installs as part of the site's own web app.
+ */
+import Layout from "@/layouts/Layout.astro";
+import { copy } from "@/scripts/arcade/copy";
+
+interface Props {
+  pageTitle: string;
+  /** False on the arcade home page, which has no parent arcade page */
+  backLink?: boolean;
+  /** The page's own stylesheet, loaded after `arcade.css`, e.g. `/arcade-katherine/sudoku.css` */
+  stylesheet?: string;
+}
+
+const { pageTitle, backLink = true, stylesheet } = Astro.props;
+const stylesheets = ["/arcade-katherine/arcade.css", ...(stylesheet ? [stylesheet] : [])];
+// Stylesheet links in the body are valid HTML and keep the shared layout unchanged
+---
+
+<Layout pageTitle={pageTitle} klass="arcade">
+  {stylesheets.map((href) => <link rel="stylesheet" href={href} />)}
+  <slot />
+  {
+    backLink && (
+      <footer class="arcade-footer">
+        <a href="/arcade-katherine">{copy.app.backToArcade}</a>
+      </footer>
+    )
+  }
+</Layout>
+
+<script>
+  import "../../scripts/arcade/ui/warm-cache";
+</script>

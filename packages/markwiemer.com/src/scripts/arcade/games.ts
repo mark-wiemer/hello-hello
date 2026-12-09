@@ -1,0 +1,13 @@
+/** @file Registry of games shown on the Katherine's Arcade home page. */
+
+/** One game card on the arcade home page. */
+export type ArcadeGame = {
+  title: string;
+  description: string;
+  emoji: string;
+  /** Short canonical URL at the site root */
+  href: string;
+};
+
+/** Games in display order. */
+export const GAMES: ArcadeGame[] = [];

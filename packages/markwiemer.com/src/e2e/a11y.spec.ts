@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const pages: { name: string; path: string; disableRules?: string[] }[] = [
   { name: "Home page", path: "/" },
+  { name: "Katherine's Arcade", path: "/arcade-katherine" },
   {
     name: "Snake game",
     path: "/games/snake/",

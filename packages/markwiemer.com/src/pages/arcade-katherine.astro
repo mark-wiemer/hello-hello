@@ -1,0 +1,58 @@
+---
+/** @file Katherine's Arcade home page: the game list, install help and credits. */
+import ArcadeLayout from "@/components/arcade/ArcadeLayout.astro";
+import { copy } from "@/scripts/arcade/copy";
+import { CREDITS } from "@/scripts/arcade/credits";
+import { GAMES } from "@/scripts/arcade/games";
+---
+
+<ArcadeLayout pageTitle={copy.app.title} backLink={false}>
+  <p>{copy.app.homeSubtitle}</p>
+  <aside class="arcade-notice" aria-labelledby="arcade-prototype-heading">
+    <h2 id="arcade-prototype-heading">{copy.app.prototypeTitle}</h2>
+    <p>{copy.app.prototypeBody}</p>
+  </aside>
+
+  <section aria-labelledby="arcade-games-heading">
+    <h2 id="arcade-games-heading">{copy.app.gamesHeading}</h2>
+    {GAMES.length === 0 && <p>{copy.app.noGames}</p>}
+    <ul class="arcade-games">
+      {
+        GAMES.map((game) => (
+          <li>
+            <a class="arcade-game" href={game.href}>
+              <span class="arcade-game__emoji" aria-hidden="true">
+                {game.emoji}
+              </span>
+              <span class="arcade-game__title">{game.title}</span>
+              <span class="arcade-game__description">{game.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="arcade-install-heading">
+    <h2 id="arcade-install-heading">{copy.app.installHeading}</h2>
+    <p>{copy.app.installBody}</p>
+  </section>
+
+  <section aria-labelledby="arcade-credits-heading">
+    <h2 id="arcade-credits-heading">{copy.credits.heading}</h2>
+    <p>{copy.credits.intro}</p>
+    <ul>
+      {
+        CREDITS.map((credit) => (
+          <li>
+            <a href={credit.url}>{credit.title}</a>: {credit.usedFor}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <footer class="arcade-footer">
+    <a href="/games">{copy.app.backToSiteGames}</a>
+  </footer>
+</ArcadeLayout>
