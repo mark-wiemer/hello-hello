@@ -13,8 +13,8 @@ Most of this is already covered in the relevant package folders, like `git` and 
 Run the setup script from this directory:
 
 ```bash
-chmod +x ./link-copilot-instructions.sh
-./link-copilot-instructions.sh
+chmod +x ./link-agent-instructions.sh
+./link-agent-instructions.sh
 ```
 
 The script backs up any existing `~/.copilot/copilot-instructions.md` and
