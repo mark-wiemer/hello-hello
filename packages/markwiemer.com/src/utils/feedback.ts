@@ -39,8 +39,7 @@ export interface FeedbackInput {
 
 /** Result of {@link validateFeedback}: success, or the first invalid field. */
 export type FeedbackValidation =
-  | { ok: true }
-  | { field: "email" | "feedback"; message: string; ok: false };
+  { ok: true } | { field: "email" | "feedback"; message: string; ok: false };
 
 /** Checks the form values, returning the first problem found. */
 export function validateFeedback(input: FeedbackInput): FeedbackValidation {
