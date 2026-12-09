@@ -12,7 +12,7 @@ const sections = [
 ];
 ---
 
-<ArcadeLayout pageTitle={text.title}>
+<ArcadeLayout pageTitle={text.title} stylesheet="/arcade-katherine/five-dice.css">
   <p>{text.description}</p>
   <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
 
@@ -38,7 +38,7 @@ const sections = [
 
     <div class="dice-actions">
       <button type="button" class="arcade-button" id="dice-roll"></button>
-      <button type="button" class="arcade-button arcade-button--quiet" id="dice-new" hidden>
+      <button type="button" class="arcade-button" id="dice-new" hidden>
         {text.newGame}
       </button>
     </div>
@@ -73,150 +73,3 @@ const sections = [
 <script>
   import "../scripts/arcade/ui/five-dice-page";
 </script>
-
-<style is:global>
-  .dice-status {
-    min-height: var(--line-height-default);
-    font-size: 1.25rem;
-    font-weight: 700;
-  }
-
-  .dice-row {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(var(--size-button-target), 4.5rem));
-    gap: 0.5rem;
-    justify-content: center;
-  }
-
-  .dice-die {
-    display: grid;
-    gap: 0.25rem;
-    justify-items: center;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--arcade-text);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .dice-die:disabled {
-    cursor: not-allowed;
-  }
-
-  .dice-die__face {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    width: 100%;
-    aspect-ratio: 1;
-    padding: 12%;
-    box-sizing: border-box;
-    border: 2px solid var(--arcade-cell-line);
-    border-radius: 12px;
-    background: var(--arcade-surface);
-  }
-
-  .dice-die[aria-pressed="true"] .dice-die__face {
-    border: 3px solid var(--arcade-accent);
-    background: var(--arcade-selected);
-  }
-
-  .dice-die:focus-visible .dice-die__face {
-    outline: 3px solid var(--arcade-accent);
-    outline-offset: 2px;
-  }
-
-  .dice-pip {
-    width: 70%;
-    aspect-ratio: 1;
-    place-self: center;
-    border-radius: 50%;
-  }
-
-  .dice-pip[data-on] {
-    background: var(--arcade-text);
-  }
-
-  .dice-die__kept {
-    min-height: var(--line-height-small);
-    font-size: var(--font-size-small);
-    color: var(--arcade-accent);
-    visibility: hidden;
-  }
-
-  .dice-die[aria-pressed="true"] .dice-die__kept {
-    visibility: visible;
-  }
-
-  .dice-actions {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 1rem;
-  }
-
-  .dice-help {
-    color: var(--arcade-muted);
-  }
-
-  .dice-card h2 {
-    margin-bottom: 0.25rem;
-    font-size: 1.1em;
-  }
-
-  .dice-card__rows {
-    display: grid;
-    gap: 0.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .dice-score {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    min-height: var(--size-button-target);
-    padding: 0 0.75rem;
-    border: 1px solid var(--arcade-cell-line);
-    border-radius: 8px;
-    background: var(--arcade-surface);
-    color: var(--arcade-text);
-    font: inherit;
-    align-items: center;
-    cursor: pointer;
-  }
-
-  .dice-score:enabled {
-    border: 2px solid var(--arcade-accent);
-  }
-
-  .dice-score:enabled .dice-score__points {
-    color: var(--arcade-accent);
-  }
-
-  .dice-score:disabled {
-    cursor: default;
-  }
-
-  .dice-score[data-scored] .dice-score__points {
-    font-weight: 700;
-  }
-
-  .dice-score:focus-visible {
-    outline: 3px solid var(--arcade-accent);
-    outline-offset: 2px;
-  }
-
-  .dice-total {
-    margin: 0.5rem 0;
-    color: var(--arcade-muted);
-  }
-
-  .dice-total--grand {
-    color: var(--arcade-text);
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-</style>
