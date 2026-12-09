@@ -46,6 +46,24 @@ test.describe("Katherine's Arcade", () => {
     ).toBeVisible();
   });
 
+  test("Sudoku notes switch keeps its size when toggled", async ({ page }) => {
+    await page.goto("/sudoku-katherine");
+    await page.getByRole("button", { name: "Easy" }).click();
+    const notes = page.getByRole("switch", { name: "Notes" });
+    const digit = page.locator('[data-digit="1"]');
+    // Compare sizes and horizontal positions; clicking may scroll the page vertically
+    const measure = async () => {
+      const [switchBox, digitBox] = [await notes.boundingBox(), await digit.boundingBox()];
+      return [switchBox?.width, switchBox?.height, switchBox?.x, digitBox?.x];
+    };
+    const before = await measure();
+    await notes.click();
+    await expect(notes).toHaveAttribute("aria-checked", "true");
+    await expect(notes.getByText("Notes on")).toBeVisible();
+    await expect(notes.getByText("Notes off")).toBeHidden();
+    expect(await measure()).toEqual(before);
+  });
+
   test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
     const solution = [
       ..."534678912672195348198342567859761423426853791713924856961537284287419635345286179",

@@ -39,12 +39,15 @@ const difficulties = ["easy", "medium", "hard"] as const;
           <button type="button" class="arcade-button" id="sudoku-erase">{text.erase}</button>
           <button
             type="button"
-            class="arcade-button"
+            class="arcade-button sudoku-notes-switch"
             id="sudoku-notes"
             role="switch"
             aria-label={text.notes}
-            aria-checked="false">{text.notesOff}</button
+            aria-checked="false"
           >
+            <span class="sudoku-notes-switch__on">{text.notesOn}</span>
+            <span class="sudoku-notes-switch__off">{text.notesOff}</span>
+          </button>
         </div>
         <div class="sudoku-pad" id="sudoku-pad">
           {
