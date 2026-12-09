@@ -21,6 +21,60 @@ test.describe("Katherine's Arcade", () => {
       "/arcade-katherine",
     );
   });
+
+  test("Sudoku places a digit, undoes it and keeps the game after a reload", async ({ page }) => {
+    await page.goto("/arcade-katherine");
+    await page.getByRole("link", { name: /^Sudoku/ }).click();
+    await expect(page).toHaveURL(/\/sudoku-katherine$/);
+    await page.getByRole("button", { name: "Easy" }).click();
+    const empty = page.getByRole("gridcell", { name: /^Empty, box 1/ }).first();
+    const label = (await empty.getAttribute("aria-label")) ?? "";
+    const position = label.replace("Empty, ", "");
+    await empty.click();
+    await page.keyboard.press("5");
+    await expect(
+      page.getByRole("gridcell", { name: new RegExp(`^5, .*${position}$`) }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect(page.getByRole("gridcell", { name: `Empty, ${position}` })).toBeVisible();
+    await page.getByRole("button", { name: "Redo" }).click();
+
+    await page.reload();
+    await expect(
+      page.getByRole("gridcell", { name: new RegExp(`^5, .*${position}$`) }),
+    ).toBeVisible();
+  });
+
+  test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
+    const solution = [
+      ..."534678912672195348198342567859761423426853791713924856961537284287419635345286179",
+    ].map(Number);
+    // Every cell given except the first, which needs a 5
+    const puzzle = [0, ...solution.slice(1)];
+    await page.addInitScript(
+      (saved) => {
+        localStorage.setItem("katherines-arcade/sudoku/v1", saved);
+      },
+      JSON.stringify({
+        board: puzzle,
+        difficulty: "easy",
+        notes: new Array(81).fill(0),
+        notesMode: false,
+        puzzle,
+        selected: 0,
+        solution,
+        won: false,
+      }),
+    );
+    await page.goto("/sudoku-katherine");
+    await expect(page.getByRole("button", { name: "Enter 1" })).toBeDisabled();
+    await page.keyboard.press("1");
+    await expect(
+      page.getByRole("gridcell", { name: /^Empty, box 1, row 1, column 1$/ }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Enter 5" })).toBeEnabled();
+  });
 });
 
 test("Katherine's Arcade plays offline after one visit to the home page", async ({
@@ -37,5 +91,7 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Katherine's Arcade");
+  await page.goto("/sudoku-katherine");
+  await expect(page.getByRole("button", { name: "Easy" })).toBeVisible();
   await context.setOffline(false);
 });
