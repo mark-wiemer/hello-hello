@@ -69,4 +69,15 @@ test.describe("site navigation", () => {
     expect(size.width).toBeGreaterThanOrEqual(24);
     expect(size.height).toBeGreaterThanOrEqual(24);
   });
+
+  test("offers an email link for feedback", async ({ page }) => {
+    await page.getByRole("button", { name: "Toggle site navigation" }).click();
+    const contact = page
+      .getByRole("navigation", { name: "Site navigation" })
+      .getByRole("list", { name: "Contact" })
+      .getByRole("link", { name: "Email feedback" });
+
+    await expect(contact).toBeVisible();
+    await expect(contact).toHaveAttribute("href", /^mailto:mark@markwiemer\.com\?subject=/);
+  });
 });
