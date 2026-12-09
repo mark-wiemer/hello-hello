@@ -7,8 +7,6 @@ interface Props {
   klass?: string;
   /** True to replace the default `h1` with the page's own */
   customHeading?: true;
-  /** Extra stylesheets to load after the site's own, e.g. `/arcade-katherine/arcade.css` */
-  stylesheets?: string[];
 }
 ---
 
@@ -31,7 +29,6 @@ interface Props {
     <meta name="theme-color" content="black" media="(prefers-color-scheme: dark)" />
 
     <link rel="stylesheet" href={style} />
-    {Astro.props.stylesheets?.map((href) => <link rel="stylesheet" href={href} />)}
     <script is:inline data-notes="apply saved theme before paint">
       (() => {
         const theme = localStorage.getItem("theme");

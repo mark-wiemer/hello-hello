@@ -16,9 +16,11 @@ interface Props {
 
 const { pageTitle, backLink = true, stylesheet } = Astro.props;
 const stylesheets = ["/arcade-katherine/arcade.css", ...(stylesheet ? [stylesheet] : [])];
+// Stylesheet links in the body are valid HTML and keep the shared layout unchanged
 ---
 
-<Layout pageTitle={pageTitle} klass="arcade" stylesheets={stylesheets}>
+<Layout pageTitle={pageTitle} klass="arcade">
+  {stylesheets.map((href) => <link rel="stylesheet" href={href} />)}
   <slot />
   {
     backLink && (
