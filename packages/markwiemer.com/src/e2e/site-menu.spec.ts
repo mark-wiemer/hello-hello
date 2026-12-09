@@ -1,5 +1,5 @@
 /**
- * E2E tests for the site menu: toggle accessibility, target sizes, and contact link.
+ * E2E tests for the site menu: toggle accessibility and target sizes.
  */
 import { test, expect } from "@playwright/test";
 
@@ -71,17 +71,5 @@ test.describe("site navigation", () => {
 
     expect(size.width).toBeGreaterThanOrEqual(24);
     expect(size.height).toBeGreaterThanOrEqual(24);
-  });
-
-  /** Checks that the "Contact" list has a mailto link with a prefilled subject. */
-  test("offers an email link for feedback", async ({ page }) => {
-    await page.getByRole("button", { name: "Toggle site navigation" }).click();
-    const contact = page
-      .getByRole("navigation", { name: "Site navigation" })
-      .getByRole("list", { name: "Contact" })
-      .getByRole("link", { name: "Email feedback" });
-
-    await expect(contact).toBeVisible();
-    await expect(contact).toHaveAttribute("href", /^mailto:mark@markwiemer\.com\?subject=/);
   });
 });

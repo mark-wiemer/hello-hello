@@ -1,8 +1,9 @@
 ---
 /**
- * Site menu: toggle button, site and external navigation, contact link,
+ * Site menu: toggle button, site and external navigation, "feedback" dialog,
  * and theme and date format settings.
  */
+import FeedbackDialog from "@/components/FeedbackDialog.astro";
 import NavEntry from "@/components/NavEntry.astro";
 ---
 
@@ -45,12 +46,7 @@ import NavEntry from "@/components/NavEntry.astro";
       />
     </ul>
     <h2>Contact</h2>
-    <ul aria-label="Contact">
-      <NavEntry
-        href="mailto:mark@markwiemer.com?subject=Feedback%20on%20markwiemer.com"
-        text="Email feedback"
-      />
-    </ul>
+    <FeedbackDialog />
     <script is:inline data-notes="handle nav toggle">
       const toggleButton = document.querySelector("#toggleMenu");
       const siteMenu = document.querySelector("#siteMenu");
