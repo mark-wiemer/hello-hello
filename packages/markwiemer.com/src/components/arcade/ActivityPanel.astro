@@ -1,0 +1,20 @@
+---
+/**
+ * @file Undo and redo buttons plus a collapsible move history for an arcade game.
+ * `src/scripts/arcade/ui/session.ts` fills it in; one per page.
+ */
+import { copy } from "@/scripts/arcade/copy";
+---
+
+<section class="arcade-activity" aria-labelledby="arcade-activity-heading" data-activity-panel>
+  <div class="arcade-activity__buttons">
+    <button type="button" class="arcade-button" data-activity-undo disabled>{copy.activity.undo}</button>
+    <button type="button" class="arcade-button" data-activity-redo disabled>{copy.activity.redo}</button>
+  </div>
+  <details>
+    <summary><h2 id="arcade-activity-heading">{copy.activity.heading}</h2></summary>
+    <p data-activity-empty>{copy.activity.empty}</p>
+    <ol data-activity-list></ol>
+  </details>
+  <p class="visually-hidden" role="status" aria-live="polite" data-activity-status></p>
+</section>
