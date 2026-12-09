@@ -89,6 +89,10 @@ jobs:
       - name: Build static content
         run: npm run build
         working-directory: ${{ env.SITE_DIR }}
+        env:
+          # Public values for the "feedback" dialog, see packages/feedback-worker/readme.md
+          PUBLIC_FEEDBACK_ENDPOINT: ${{ vars.PUBLIC_FEEDBACK_ENDPOINT }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
       # error: Script not found "validate:ci"
       # https://github.com/mark-wiemer/hello-hello/issues/129
       # - name: Validate build
