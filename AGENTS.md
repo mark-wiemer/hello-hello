@@ -3,3 +3,4 @@
 - Read all `AGENTS.md` files relevant to your work before beginning
 - Eagerly modify any `AGENTS.md` file based on your experience and user request
 - Write failing tests for your changes before writing production code, except for small setup scripts that are run by hand and checked by eye (like those in `packages/new-machine`)
+- Open pull requests as drafts
