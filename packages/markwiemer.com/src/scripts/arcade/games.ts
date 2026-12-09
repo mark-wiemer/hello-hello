@@ -1,4 +1,5 @@
 /** @file Registry of games shown on the Katherine's Arcade home page. */
+import { copy } from "./copy";
 
 /** One game card on the arcade home page. */
 export type ArcadeGame = {
@@ -10,4 +11,11 @@ export type ArcadeGame = {
 };
 
 /** Games in display order. */
-export const GAMES: ArcadeGame[] = [];
+export const GAMES: ArcadeGame[] = [
+  {
+    description: copy.sudoku.description,
+    emoji: "🧩",
+    href: "/sudoku-katherine",
+    title: copy.sudoku.title,
+  },
+];

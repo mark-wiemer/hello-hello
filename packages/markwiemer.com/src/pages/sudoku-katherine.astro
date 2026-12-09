@@ -1,0 +1,82 @@
+---
+/** @file Sudoku for Katherine's Arcade. `src/scripts/arcade/ui/sudoku-page.ts` runs the game. */
+import ActivityPanel from "@/components/arcade/ActivityPanel.astro";
+import ArcadeLayout from "@/components/arcade/ArcadeLayout.astro";
+import { copy } from "@/scripts/arcade/copy";
+
+const text = copy.sudoku;
+const difficulties = ["easy", "medium", "hard"] as const;
+---
+
+<ArcadeLayout pageTitle={text.title} stylesheet="/arcade-katherine/sudoku.css">
+  <p>{text.description}</p>
+  <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
+
+  <div id="sudoku-app" hidden>
+    <section id="sudoku-chooser" aria-labelledby="sudoku-chooser-heading" hidden>
+      <h2 id="sudoku-chooser-heading">{text.chooseDifficulty}</h2>
+      <div class="sudoku-row">
+        {
+          difficulties.map((difficulty) => (
+            <button type="button" class="arcade-button" data-difficulty={difficulty}>
+              {text.difficulties[difficulty]}
+            </button>
+          ))
+        }
+      </div>
+      <button type="button" class="arcade-button" id="sudoku-resume" hidden>
+        {text.backToGame}
+      </button>
+    </section>
+
+    <section id="sudoku-play" aria-label={text.title} hidden>
+      <div id="sudoku-board" class="sudoku-board" role="grid" aria-label={text.board}></div>
+
+      <div id="sudoku-won" class="sudoku-won" role="status" aria-live="polite"></div>
+
+      <div class="sudoku-controls">
+        <div class="sudoku-column">
+          <button type="button" class="arcade-button" id="sudoku-erase">{text.erase}</button>
+          <button
+            type="button"
+            class="arcade-button sudoku-notes-switch"
+            id="sudoku-notes"
+            role="switch"
+            aria-label={text.notes}
+            aria-checked="false"
+          >
+            <span class="sudoku-notes-switch__on">{text.notesOn}</span>
+            <span class="sudoku-notes-switch__off">{text.notesOff}</span>
+          </button>
+        </div>
+        <div class="sudoku-pad" id="sudoku-pad">
+          {
+            [1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
+              <button type="button" class="sudoku-pad__digit" data-digit={digit} aria-label={text.enterDigit(digit)}>
+                {digit}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <ActivityPanel />
+
+      <button type="button" class="arcade-button sudoku-new" id="sudoku-new">
+        {text.newGame}
+      </button>
+
+      <fieldset class="sudoku-options">
+        <legend>{text.settings.heading}</legend>
+        <label><input type="checkbox" id="sudoku-highlight" /> {text.settings.highlightMatches}</label>
+        <label><input type="checkbox" id="sudoku-conflicts" /> {text.settings.showConflicts}</label>
+      </fieldset>
+
+      <p class="sudoku-help">{text.help}</p>
+    </section>
+  </div>
+</ArcadeLayout>
+
+<script>
+  import "../scripts/arcade/ui/sudoku-page";
+</script>
