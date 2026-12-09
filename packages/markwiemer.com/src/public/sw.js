@@ -21,13 +21,16 @@ self.addEventListener("install", () => {
 // This is the place to clean up old caches. We delete every cache whose name
 // doesn't match the current cache name, so stale resources from previous
 // versions don't linger and waste storage.
+// clients.claim() makes this worker control pages that are already open,
+// so Katherine's Arcade can cache its games on the very first visit.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
       .then((names) =>
         Promise.all(names.filter((name) => name !== cacheName).map((name) => caches.delete(name))),
-      ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -48,7 +51,9 @@ self.addEventListener("fetch", (event) => {
         // one copy goes into the cache, the original is returned to the browser.
         .then((response) => cache.put(request, response.clone()).then(() => response))
         // Network failed — try to serve from cache so the site works offline.
-        .catch(() => cache.match(request)),
+        // ignoreVary: a script cached by fetch() must still match the browser's module request,
+        // which adds an Origin header that a `Vary: Origin` response would otherwise reject.
+        .catch(() => cache.match(request, { ignoreVary: true })),
     ),
   );
 });
