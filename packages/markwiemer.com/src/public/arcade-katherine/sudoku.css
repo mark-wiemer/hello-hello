@@ -145,3 +145,21 @@
 .sudoku-help {
   color: var(--arcade-muted);
 }
+
+/*
+ * Stack both labels in one grid cell and hide the inactive one,
+ * so the switch is always as wide as its longer label and the keypad never shifts
+ */
+.sudoku-notes-switch {
+  display: grid;
+  place-items: center;
+}
+
+.sudoku-notes-switch > span {
+  grid-area: 1 / 1;
+}
+
+.sudoku-notes-switch[aria-checked="true"] .sudoku-notes-switch__off,
+.sudoku-notes-switch[aria-checked="false"] .sudoku-notes-switch__on {
+  visibility: hidden;
+}
