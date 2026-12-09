@@ -38,3 +38,13 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Avoid passive voice
 - Avoid overspecifying things like "for this tab" or "for this browser."
 - Prefix every displayed error with `Something went wrong: `
+
+## Katherine's Arcade
+
+- Pages live at `/arcade-katherine` and `/<game>-katherine`; register each game in
+  `src/scripts/arcade/games.ts`.
+- Keep game rules in pure TypeScript under `src/scripts/arcade/<game>/` with Vitest tests,
+  and keep page scripts in `src/scripts/arcade/ui/` thin.
+- Run every game reducer through `createSession` so all moves support undo and redo.
+- Keep user-facing arcade text in `src/scripts/arcade/copy.ts`.
+- Use vanilla HTML, CSS and TypeScript. Don't add UI frameworks.
