@@ -93,7 +93,6 @@ function render(state: GameState) {
   if (focusInBoard && state.selected !== null) cells[state.selected].focus();
 
   notesButton.setAttribute("aria-checked", String(state.notesMode));
-  notesButton.classList.toggle("arcade-button--quiet", !state.notesMode);
   notesButton.textContent = state.notesMode ? text.notesOn : text.notesOff;
   padButtons.forEach((button, i) => {
     const digit = i + 1;
