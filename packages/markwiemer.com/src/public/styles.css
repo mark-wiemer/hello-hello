@@ -29,14 +29,18 @@
   --size-button-target: 44px;
   --size-button-menu: var(--size-button-target);
   --transition-duration-nav: 0.2s;
+  /* How long to wait before showing a loading message, so instant loads don't flash it */
+  --delay-loading-indicator: 100ms;
   /* ideally is divisible by 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, and 5 */
   /* these are the zoom levels of Microsoft Edge and likely other browsers */
   /* should also be close to 150px of course */
   /* 165px is my favorite candidate */
   /* fails at 1.75, 2, and 4, but passes all others */
   --width-nav-open: 165px;
-  --z-index-nav-main: 1;
-  --z-index-nav-button: 2;
+  /* Stacking order, lowest first; keep every z-index in this table */
+  --z-index-focused-cell: 1;
+  --z-index-nav-main: 2;
+  --z-index-nav-button: 3;
 
   /** reference values */
   /* not currently used directly due to technical issues */

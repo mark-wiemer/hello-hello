@@ -20,6 +20,8 @@ Start each response with `markwiemer.com:` and any other required prefixes.
   file when user feedback establishes a recurring site-specific instruction.
 - Don't use repeat empty HTML elements to reserve space, instead, style a single element.
 - Put styles in `.css` files, not in `<style>` blocks or generated CSS in `.astro` files.
+- Never hardcode a z-index: add it to the z-index table in `src/public/styles.css` and use that variable.
+- Take shared timings, like the loading indicator delay, from CSS variables in `src/public/styles.css`.
 
 ## URLs
 
