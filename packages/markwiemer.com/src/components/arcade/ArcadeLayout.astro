@@ -1,0 +1,147 @@
+---
+/**
+ * @file Shared page shell for Katherine's Arcade: arcade colors, installable app manifest,
+ * a delayed loading message and a link back to the arcade home page.
+ */
+import Layout from "@/layouts/Layout.astro";
+import { copy } from "@/scripts/arcade/copy";
+import { themeCss, themes } from "@/scripts/arcade/theme";
+
+interface Props {
+  pageTitle: string;
+  /** False on the arcade home page, which has no parent arcade page */
+  backLink?: boolean;
+}
+
+const { pageTitle, backLink = true } = Astro.props;
+
+// Repaint the site's page and text colors with the arcade palette on arcade pages only
+const siteOverrides = `:root {
+  --color-body-light: ${themes.light.background};
+  --color-body-dark: ${themes.dark.background};
+  --color-nav-light: ${themes.light.background};
+  --color-nav-dark: ${themes.dark.background};
+  --color-text-primary-light: ${themes.light.text};
+  --color-text-primary-dark: ${themes.dark.text};
+}`;
+---
+
+<Layout
+  pageTitle={pageTitle}
+  manifest="/arcade-katherine/manifest.webmanifest"
+  appleTouchIcon="/arcade-katherine/apple-touch-icon.png"
+  appTitle={copy.app.title}
+  klass="arcade"
+>
+  <style is:global set:html={`${themeCss()}\n${siteOverrides}`} />
+  <slot />
+  {
+    backLink && (
+      <footer class="arcade-footer">
+        <a href="/arcade-katherine">{copy.app.backToArcade}</a>
+      </footer>
+    )
+  }
+</Layout>
+
+<script>
+  import "../../scripts/arcade/ui/warm-cache";
+</script>
+
+<style is:global>
+  .arcade .arcade-button {
+    min-height: var(--size-button-target);
+    min-width: var(--size-button-target);
+    padding: 0 1rem;
+    border: 2px solid var(--arcade-accent);
+    border-radius: 22px;
+    background: var(--arcade-accent);
+    color: var(--arcade-accent-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .arcade .arcade-button--quiet {
+    background: transparent;
+    color: var(--arcade-accent);
+  }
+
+  .arcade .arcade-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .arcade .arcade-button:focus-visible,
+  .arcade [role="gridcell"]:focus-visible {
+    outline: 3px solid var(--arcade-accent);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Lift the focused cell so neighbors painted after it can't cover its outline,
+   * and pull the outline in so it sits on the cell's own grid lines
+   */
+  .arcade [role="gridcell"]:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline-offset: -2px;
+  }
+
+  .arcade .arcade-notice {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--arcade-notice-border);
+    border-radius: 8px;
+    background: var(--arcade-notice-background);
+  }
+
+  /* Reserve the loading message's height and show it only after 100 ms */
+  .arcade .arcade-loading {
+    min-height: var(--line-height-default);
+    animation: arcade-fade-in 0s 100ms both;
+  }
+
+  @keyframes arcade-fade-in {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+
+  .arcade .arcade-activity {
+    margin-top: 1.5rem;
+  }
+
+  .arcade .arcade-activity__buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .arcade .arcade-activity summary h2 {
+    display: inline;
+    font-size: 1.1em;
+  }
+
+  .arcade .arcade-activity__undone {
+    color: var(--arcade-muted);
+    text-decoration: line-through;
+  }
+
+  .arcade .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .arcade .arcade-footer {
+    margin-top: 2rem;
+  }
+</style>

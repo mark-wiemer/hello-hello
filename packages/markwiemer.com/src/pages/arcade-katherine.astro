@@ -1,0 +1,99 @@
+---
+/** @file Katherine's Arcade home page: the game list, install help and credits. */
+import ArcadeLayout from "@/components/arcade/ArcadeLayout.astro";
+import { copy } from "@/scripts/arcade/copy";
+import { CREDITS } from "@/scripts/arcade/credits";
+import { GAMES } from "@/scripts/arcade/games";
+---
+
+<ArcadeLayout pageTitle={copy.app.title} backLink={false}>
+  <p>{copy.app.homeSubtitle}</p>
+  <aside class="arcade-notice" aria-labelledby="arcade-prototype-heading">
+    <h2 id="arcade-prototype-heading">{copy.app.prototypeTitle}</h2>
+    <p>{copy.app.prototypeBody}</p>
+  </aside>
+
+  <section aria-labelledby="arcade-games-heading">
+    <h2 id="arcade-games-heading">{copy.app.gamesHeading}</h2>
+    {GAMES.length === 0 && <p>{copy.app.noGames}</p>}
+    <ul class="arcade-games">
+      {
+        GAMES.map((game) => (
+          <li>
+            <a class="arcade-game" href={game.href}>
+              <span class="arcade-game__emoji" aria-hidden="true">
+                {game.emoji}
+              </span>
+              <span class="arcade-game__title">{game.title}</span>
+              <span class="arcade-game__description">{game.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="arcade-install-heading">
+    <h2 id="arcade-install-heading">{copy.app.installHeading}</h2>
+    <p>{copy.app.installBody}</p>
+  </section>
+
+  <section aria-labelledby="arcade-credits-heading">
+    <h2 id="arcade-credits-heading">{copy.credits.heading}</h2>
+    <p>{copy.credits.intro}</p>
+    <ul>
+      {
+        CREDITS.map((credit) => (
+          <li>
+            <a href={credit.url}>{credit.title}</a>: {credit.usedFor}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <footer class="arcade-footer">
+    <a href="/games">{copy.app.backToSiteGames}</a>
+  </footer>
+</ArcadeLayout>
+
+<style is:global>
+  .arcade .arcade-games {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .arcade .arcade-game {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    padding: 1rem;
+    border: 2px solid var(--arcade-cell-line);
+    border-radius: 12px;
+    background: var(--arcade-surface);
+    color: var(--arcade-text);
+    text-decoration: none;
+  }
+
+  .arcade .arcade-game:hover,
+  .arcade .arcade-game:focus-visible {
+    border-color: var(--arcade-accent);
+  }
+
+  .arcade .arcade-game__emoji {
+    grid-row: span 2;
+    font-size: 2rem;
+    align-self: center;
+  }
+
+  .arcade .arcade-game__title {
+    font-weight: 700;
+    color: var(--arcade-accent);
+  }
+
+  .arcade .arcade-game__description {
+    color: var(--arcade-muted);
+  }
+</style>
