@@ -28,7 +28,7 @@ describe("assetUrls", () => {
 });
 
 it("covers the arcade home page and every game", () => {
-  expect(ARCADE_PAGES).toEqual(["/arcade-katherine", "/sudoku-katherine"]);
+  expect(ARCADE_PAGES).toEqual(["/arcade-katherine", "/sudoku-katherine", "/five-dice-katherine"]);
 });
 
 describe("moduleImports", () => {
