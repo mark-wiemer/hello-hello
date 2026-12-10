@@ -33,7 +33,7 @@ export const copy = {
     intro: "Katherine's Arcade builds on these sources.",
   },
   sudoku: {
-    backToGame: "Back to my game",
+    backToGame: "Continue last puzzle",
     board: "Sudoku board",
     /** Cell labels read value first, then position, e.g. "5, given, box 1, row 1, column 1". */
     cell: {
@@ -46,11 +46,11 @@ export const copy = {
       row: (row: number) => `row ${row}`,
     },
     chooseDifficulty: "Choose a difficulty",
-    description: "Fill the grid so every row, column and box has 1 through 9.",
+    description: "Fill the grid so every row, column, and box has 1 through 9.",
     difficulties: { easy: "Easy", hard: "Hard", medium: "Medium" },
     enterDigit: (digit: number) => `Enter ${digit}`,
     erase: "Erase",
-    help: "Use arrow keys to move, 1 to 9 to fill a cell, 0 or Backspace to erase, and N to switch notes.",
+    help: "Use arrow keys to move, 1 to 9 to fill a cell, 0 or Backspace to erase, and N to toggle notes mode. Use Ctrl+Z to undo and Ctrl+Y to redo.",
     /** Activity log entries; `cell` is copy.sudoku.log.position(...). */
     log: {
       addedNote: (digit: number, cell: string) => `Added note ${digit} in ${cell}`,
@@ -62,14 +62,14 @@ export const copy = {
     newGame: "New game",
     noteDigit: (digit: number) => `Note ${digit}`,
     notes: "Notes",
-    notesOff: "Notes off",
-    notesOn: "Notes on",
+    notesOff: "Notes: Off",
+    notesOn: "Notes: On",
     settings: {
       heading: "Options",
       highlightMatches: "Highlight matching digits",
       showConflicts: "Show conflicts",
     },
     title: "Sudoku",
-    won: "You solved it! 🎉",
+    won: "You did it!",
   },
 };

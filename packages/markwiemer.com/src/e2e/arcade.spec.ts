@@ -47,8 +47,8 @@ test.describe("Katherine's Arcade", () => {
     const before = await measure();
     await notes.click();
     await expect(notes).toHaveAttribute("aria-checked", "true");
-    await expect(notes.getByText("Notes on")).toBeVisible();
-    await expect(notes.getByText("Notes off")).toBeHidden();
+    await expect(notes.getByText("Notes: On")).toBeVisible();
+    await expect(notes.getByText("Notes: Off")).toBeHidden();
     expect(await measure()).toEqual(before);
   });
 
