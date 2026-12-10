@@ -4,4 +4,5 @@
 - Eagerly modify any `AGENTS.md` file based on your experience and user request
 - Write failing tests for your changes before writing production code, except for small setup scripts that are run by hand and checked by eye (like those in `packages/new-machine`)
 - Keep a ubiquitous language (Eric Evans, Domain-Driven Design): name things the same way in UI copy, code, and tests,
-  and give each user-facing app a glossary at the bottom of its page that defines its terms, mostly for users
+  and give each user-facing app a glossary at the bottom of its page that defines its terms, mostly for users.
+  Write glossary terms in lowercase unless they're proper nouns
