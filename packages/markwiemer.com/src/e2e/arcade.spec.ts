@@ -99,7 +99,7 @@ test.describe("Katherine's Arcade", () => {
   test("Sudoku page defines its terms in a glossary", async ({ page }) => {
     await page.goto("/sudoku-katherine");
     const glossary = page.getByRole("region", { name: "Glossary" });
-    await expect(glossary.getByRole("term").filter({ hasText: "Board" })).toBeVisible();
+    await expect(glossary.getByRole("term").filter({ hasText: "board" })).toBeVisible();
   });
 
   test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
