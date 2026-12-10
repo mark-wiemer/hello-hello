@@ -128,6 +128,25 @@ test.describe("Katherine's Arcade", () => {
     await expect(page.locator("html")).toHaveAttribute("data-arcade-style", "default");
   });
 
+  test("Sudoku plonks a placed digit onto the board", async ({ page }) => {
+    const position = await placeFiveInEmptyCell(page);
+    const digit = filledCell(page, position).locator(".sudoku-digit");
+    await expect(digit).toHaveCSS("animation-name", "sudoku-plonk");
+  });
+
+  test("Sudoku skips the plonk when the player prefers reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const position = await placeFiveInEmptyCell(page);
+    const digit = filledCell(page, position).locator(".sudoku-digit");
+    await expect(digit).toHaveCSS("animation-name", "none");
+  });
+
+  test("Sudoku doesn't plonk digits that were already on the board", async ({ page }) => {
+    await openAlmostSolvedGame(page);
+    const given = page.getByRole("gridcell", { name: /^3, given, box 1, row 1, column 2$/ });
+    await expect(given.locator(".sudoku-digit")).toHaveCSS("animation-name", "none");
+  });
+
   test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
     await openAlmostSolvedGame(page);
     await expect(page.getByRole("button", { name: "Enter 1" })).toBeDisabled();
