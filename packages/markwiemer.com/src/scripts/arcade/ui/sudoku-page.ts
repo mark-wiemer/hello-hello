@@ -5,7 +5,7 @@
 import { copy } from "../copy";
 import { loadSettings, saveSettings, type Settings } from "../settings";
 import { browserStore } from "../store";
-import { addedNotes, placedCells } from "../sudoku/animation";
+import { addedNotes, confettiPieces, justWon, placedCells, waveStep } from "../sudoku/animation";
 import { gameReducer, newGameState, type GameState } from "../sudoku/game";
 import { SUDOKU_LOG } from "../sudoku/log";
 import { loadGame, saveGame } from "../sudoku/storage";
@@ -24,6 +24,7 @@ const resumeButton = requireElement<HTMLButtonElement>("#sudoku-resume");
 const play = requireElement<HTMLElement>("#sudoku-play");
 const board = requireElement<HTMLDivElement>("#sudoku-board");
 const wonMessage = requireElement<HTMLDivElement>("#sudoku-won");
+const confetti = requireElement<HTMLDivElement>("#sudoku-confetti");
 const eraseButton = requireElement<HTMLButtonElement>("#sudoku-erase");
 const notesButton = requireElement<HTMLButtonElement>("#sudoku-notes");
 const keypad = requireElement<HTMLDivElement>("#sudoku-keypad");
@@ -32,6 +33,10 @@ const highlightBox = requireElement<HTMLInputElement>("#sudoku-highlight");
 const conflictsBox = requireElement<HTMLInputElement>("#sudoku-conflicts");
 const panel = requireElement<HTMLElement>("[data-activity-panel]");
 const keypadButtons = [...keypad.querySelectorAll<HTMLButtonElement>("[data-digit]")];
+
+/** How many confetti pieces fall when the puzzle is solved. */
+const CONFETTI_COUNT = 60;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let settings: Settings = loadSettings(store);
 const cells: HTMLDivElement[] = [];
@@ -46,6 +51,7 @@ function buildBoard() {
       const cell = document.createElement("div");
       cell.className = "sudoku-cell";
       cell.setAttribute("role", "gridcell");
+      cell.style.setProperty("--wave-step", String(waveStep(index)));
       cell.addEventListener("click", () => session?.dispatch({ index, type: "select" }));
       cell.addEventListener("focus", () => {
         if (session && session.state.selected !== index)
@@ -108,8 +114,36 @@ function showNotes(cell: HTMLDivElement, notes: number[], penciled: Set<number>)
   });
 }
 
+/** Restarts the attribute-driven animation on `element` by removing and re-adding `name`. */
+function replay(element: HTMLElement, name: string) {
+  element.removeAttribute(name);
+  void element.offsetWidth; // Force a style flush so the animation starts over
+  element.setAttribute(name, "");
+}
+
+/** Celebrates a solved puzzle: a wave across the board, a bouncy message, and falling confetti. */
+function celebrate() {
+  console.debug("[arcade:sudoku] celebrate", { reducedMotion: reducedMotion.matches });
+  replay(board, "data-celebrate");
+  replay(wonMessage, "data-celebrate");
+  if (reducedMotion.matches) return;
+  confetti.replaceChildren(
+    ...confettiPieces(CONFETTI_COUNT, Math.random).map((piece) => {
+      const element = document.createElement("span");
+      element.dataset.color = piece.color;
+      element.style.setProperty("--confetti-delay", `${piece.delay}ms`);
+      element.style.setProperty("--confetti-drift", `${piece.drift}vw`);
+      element.style.setProperty("--confetti-left", `${piece.left}%`);
+      element.style.setProperty("--confetti-spin", `${piece.spin}deg`);
+      element.addEventListener("animationend", () => element.remove(), { once: true });
+      return element;
+    }),
+  );
+}
+
 /** Draws the board, keypad, and switches from the current state. */
 function render(state: GameState) {
+  const won = justWon(drawn, state);
   const placed = new Set(placedCells(drawn, state));
   if (placed.size > 0) console.debug("[arcade:sudoku] plonk", [...placed]);
   const penciled = addedNotes(drawn, state);
@@ -151,6 +185,12 @@ function render(state: GameState) {
     button.disabled = usedUp;
   });
   wonMessage.textContent = state.won ? text.won : "";
+  if (won) celebrate();
+  if (!state.won) {
+    board.removeAttribute("data-celebrate");
+    wonMessage.removeAttribute("data-celebrate");
+    confetti.replaceChildren();
+  }
 }
 
 let session: GameSession<GameState, Parameters<typeof gameReducer>[1]> | null = null;

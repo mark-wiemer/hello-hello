@@ -139,6 +139,70 @@
   text-align: center;
 }
 
+/* Win celebration: a diagonal wave across the board, a bouncy message, and falling confetti */
+.sudoku-board[data-celebrate] .sudoku-cell {
+  animation: sudoku-wave var(--arcade-duration-wave) ease-in-out
+    calc(var(--wave-step) * var(--arcade-step-wave)) both;
+}
+
+@keyframes sudoku-wave {
+  50% {
+    background: var(--arcade-same-digit);
+    transform: translateY(-15%) scale(1.08);
+  }
+}
+
+.sudoku-won[data-celebrate] {
+  animation: sudoku-cheer var(--arcade-duration-plonk) cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes sudoku-cheer {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+/* Covers the screen without catching clicks; pieces remove themselves once they land */
+.sudoku-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-celebration);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sudoku-confetti > span {
+  position: absolute;
+  top: -1rem;
+  left: var(--confetti-left);
+  width: 0.5rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  animation: sudoku-confetti var(--arcade-duration-confetti) ease-in var(--confetti-delay) both;
+}
+
+.sudoku-confetti > [data-color="accent"] {
+  background: var(--color-link-primary);
+}
+
+.sudoku-confetti > [data-color="player"] {
+  background: var(--arcade-player-text);
+}
+
+.sudoku-confetti > [data-color="notice"] {
+  background: var(--arcade-notice-border);
+}
+
+.sudoku-confetti > [data-color="text"] {
+  background: var(--color-text-primary);
+}
+
+@keyframes sudoku-confetti {
+  to {
+    transform: translate(var(--confetti-drift), 105vh) rotate(var(--confetti-spin));
+  }
+}
+
 .sudoku-controls {
   display: flex;
   justify-content: center;
@@ -211,7 +275,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sudoku-digit[data-plonk],
-  .sudoku-notes > [data-pencil] {
+  .sudoku-notes > [data-pencil],
+  .sudoku-board[data-celebrate] .sudoku-cell,
+  .sudoku-won[data-celebrate] {
     animation: none;
   }
 }

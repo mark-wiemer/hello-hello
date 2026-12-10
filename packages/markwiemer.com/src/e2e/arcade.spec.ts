@@ -174,6 +174,35 @@ test.describe("Katherine's Arcade", () => {
     await expect(note).toHaveCSS("animation-name", "none");
   });
 
+  test("Sudoku throws confetti when the puzzle is solved", async ({ page }) => {
+    await openAlmostSolvedGame(page);
+    await page.keyboard.press("5");
+    await expect(page.locator(".sudoku-confetti > span").first()).toBeAttached();
+  });
+
+  test("Sudoku sends a wave across the board when the puzzle is solved", async ({ page }) => {
+    await openAlmostSolvedGame(page);
+    await page.keyboard.press("5");
+    const corner = page.getByRole("gridcell", { name: /box 9, row 9, column 9$/ });
+    await expect(corner).toHaveCSS("animation-name", "sudoku-wave");
+  });
+
+  test("Sudoku skips confetti when the player prefers reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openAlmostSolvedGame(page);
+    await page.keyboard.press("5");
+    await expect.soft(page.getByText("You did it!")).toBeVisible();
+    await expect(page.locator(".sudoku-confetti > span")).toHaveCount(0);
+  });
+
+  test("Sudoku skips the wave when the player prefers reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openAlmostSolvedGame(page);
+    await page.keyboard.press("5");
+    const corner = page.getByRole("gridcell", { name: /box 9, row 9, column 9$/ });
+    await expect(corner).toHaveCSS("animation-name", "none");
+  });
+
   test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
     await openAlmostSolvedGame(page);
     await expect(page.getByRole("button", { name: "Enter 1" })).toBeDisabled();

@@ -26,7 +26,10 @@ src/scripts/arcade/theme.test.ts checks every style's contrast.
   --arcade-selected-light: #cde8ec;
 
   /* Animation timings */
+  --arcade-duration-confetti: 2200ms;
   --arcade-duration-pencil: 250ms;
+  --arcade-duration-wave: 450ms;
+  --arcade-step-wave: 45ms;
   --arcade-duration-plonk: 350ms;
 
   /* Resolved theme properties (default: light) */
