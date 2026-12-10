@@ -75,6 +75,28 @@
   text-decoration: underline;
 }
 
+/* A digit the player just placed drops in, squashes, and settles */
+.sudoku-digit[data-plonk] {
+  animation: sudoku-plonk var(--arcade-duration-plonk) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes sudoku-plonk {
+  0% {
+    opacity: 0;
+    transform: translateY(-60%) scale(1.6);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(0.85, 1.15);
+  }
+  80% {
+    transform: scale(1.1, 0.9);
+  }
+  100% {
+    transform: none;
+  }
+}
+
 .sudoku-notes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -162,6 +184,12 @@
 .sudoku-notes-switch[aria-checked="true"] .sudoku-notes-switch__off,
 .sudoku-notes-switch[aria-checked="false"] .sudoku-notes-switch__on {
   visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sudoku-digit[data-plonk] {
+    animation: none;
+  }
 }
 
 .sudoku-glossary dt {
