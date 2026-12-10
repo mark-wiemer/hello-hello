@@ -50,6 +50,32 @@ export const copy = {
     difficulties: { easy: "Easy", hard: "Hard", medium: "Medium" },
     enterDigit: (digit: number) => `Enter ${digit}`,
     erase: "Erase",
+    /**
+     * Words the page, its code, and its tests all use for the same things,
+     * so players and developers share one vocabulary. Sorted by term.
+     */
+    glossary: {
+      heading: "Glossary",
+      terms: [
+        { definition: "The 9 by 9 grid of cells you fill in.", term: "Board" },
+        { definition: "One of the nine 3 by 3 squares outlined on the board.", term: "Box" },
+        { definition: "One square on the board that holds a digit or notes.", term: "Cell" },
+        {
+          definition: "A digit that repeats in its row, column, or box. Conflicts show in red.",
+          term: "Conflict",
+        },
+        { definition: "A digit that comes with the puzzle. You can't change it.", term: "Given" },
+        { definition: "The 1 to 9 buttons beside the board.", term: "Keypad" },
+        {
+          definition: "Small digits you jot in a cell to track what could go there.",
+          term: "Notes",
+        },
+        {
+          definition: 'A button that turns something on or off, like "Notes: On".',
+          term: "Switch",
+        },
+      ],
+    },
     help: "Use arrow keys to move, 1 to 9 to fill a cell, 0 or Backspace to erase, and N to toggle notes mode. Use Ctrl+Z to undo and Ctrl+Y to redo.",
     /** Activity log entries; `cell` is copy.sudoku.log.position(...). */
     log: {

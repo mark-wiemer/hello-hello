@@ -163,3 +163,11 @@
 .sudoku-notes-switch[aria-checked="false"] .sudoku-notes-switch__on {
   visibility: hidden;
 }
+
+.sudoku-glossary dt {
+  font-weight: 700;
+}
+
+.sudoku-glossary dd {
+  margin: 0 0 0.5rem;
+}

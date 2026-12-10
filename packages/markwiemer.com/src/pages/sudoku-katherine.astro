@@ -75,6 +75,20 @@ const difficulties = ["easy", "medium", "hard"] as const;
       <p class="sudoku-help">{text.help}</p>
     </section>
   </div>
+
+  <section class="sudoku-glossary" aria-labelledby="sudoku-glossary-heading">
+    <h2 id="sudoku-glossary-heading">{text.glossary.heading}</h2>
+    <dl>
+      {
+        text.glossary.terms.map(({ definition, term }) => (
+          <>
+            <dt>{term}</dt>
+            <dd>{definition}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
 </ArcadeLayout>
 
 <script>

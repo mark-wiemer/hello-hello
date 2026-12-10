@@ -96,6 +96,12 @@ test.describe("Katherine's Arcade", () => {
     await expect.soft(notes.getByText("Notes: Off")).toBeHidden();
   });
 
+  test("Sudoku page defines its terms in a glossary", async ({ page }) => {
+    await page.goto("/sudoku-katherine");
+    const glossary = page.getByRole("region", { name: "Glossary" });
+    await expect(glossary.getByRole("term").filter({ hasText: "Board" })).toBeVisible();
+  });
+
   test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
     await openAlmostSolvedGame(page);
     await expect(page.getByRole("button", { name: "Enter 1" })).toBeDisabled();
