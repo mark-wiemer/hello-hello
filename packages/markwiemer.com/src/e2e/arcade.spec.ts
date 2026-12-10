@@ -17,6 +17,18 @@ async function placeFiveInEmptyCell(page: Page): Promise<string> {
   return position;
 }
 
+/** Starts an easy game, notes a 4 in the first empty cell in box 1, and returns that cell. */
+async function noteFourInEmptyCell(page: Page) {
+  await page.goto("/sudoku-katherine");
+  await page.getByRole("button", { name: "Easy" }).click();
+  const empty = page.getByRole("gridcell", { name: /^Empty, box 1/ }).first();
+  const position = ((await empty.getAttribute("aria-label")) ?? "").replace("Empty, ", "");
+  await empty.click();
+  await page.keyboard.press("n");
+  await page.keyboard.press("4");
+  return page.getByRole("gridcell", { name: `Empty, notes 4, ${position}` });
+}
+
 /** Opens a saved game where every cell is filled except the first, which needs a 5. */
 async function openAlmostSolvedGame(page: Page) {
   const solution = [
@@ -145,6 +157,21 @@ test.describe("Katherine's Arcade", () => {
     await openAlmostSolvedGame(page);
     const given = page.getByRole("gridcell", { name: /^3, given, box 1, row 1, column 2$/ });
     await expect(given.locator(".sudoku-digit")).toHaveCSS("animation-name", "none");
+  });
+
+  test("Sudoku pencils in a new note", async ({ page }) => {
+    const cell = await noteFourInEmptyCell(page);
+    const note = cell.locator(".sudoku-notes > span").nth(3);
+    await expect(note).toHaveCSS("animation-name", "sudoku-pencil");
+  });
+
+  test("Sudoku skips the pencil stroke when the player prefers reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const cell = await noteFourInEmptyCell(page);
+    const note = cell.locator(".sudoku-notes > span").nth(3);
+    await expect(note).toHaveCSS("animation-name", "none");
   });
 
   test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
