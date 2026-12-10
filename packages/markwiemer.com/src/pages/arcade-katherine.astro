@@ -1,6 +1,7 @@
 ---
 /** @file Katherine's Arcade home page: the game list, install help and credits. */
 import ArcadeLayout from "@/components/arcade/ArcadeLayout.astro";
+import StylePicker from "@/components/arcade/StylePicker.astro";
 import { copy } from "@/scripts/arcade/copy";
 import { CREDITS } from "@/scripts/arcade/credits";
 import { GAMES } from "@/scripts/arcade/games";
@@ -12,6 +13,7 @@ import { GAMES } from "@/scripts/arcade/games";
     <h2 id="arcade-prototype-heading">{copy.app.prototypeTitle}</h2>
     <p>{copy.app.prototypeBody}</p>
   </aside>
+  <StylePicker />
 
   <section aria-labelledby="arcade-games-heading">
     <h2 id="arcade-games-heading">{copy.app.gamesHeading}</h2>
