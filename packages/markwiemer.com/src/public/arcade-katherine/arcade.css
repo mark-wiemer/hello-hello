@@ -25,6 +25,9 @@ src/scripts/arcade/theme.test.ts checks every style's contrast.
   --arcade-selected-dark: #0b3a40;
   --arcade-selected-light: #cde8ec;
 
+  /* Animation timings */
+  --arcade-duration-plonk: 350ms;
+
   /* Resolved theme properties (default: light) */
   --arcade-cell-line: var(--arcade-cell-line-light);
   --arcade-conflict: var(--arcade-conflict-light);

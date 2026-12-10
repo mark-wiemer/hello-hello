@@ -5,6 +5,7 @@
 import { copy } from "../copy";
 import { loadSettings, saveSettings, type Settings } from "../settings";
 import { browserStore } from "../store";
+import { placedCells } from "../sudoku/animation";
 import { gameReducer, newGameState, type GameState } from "../sudoku/game";
 import { SUDOKU_LOG } from "../sudoku/log";
 import { loadGame, saveGame } from "../sudoku/storage";
@@ -62,8 +63,28 @@ function setFlag(element: HTMLElement, name: string, on: boolean) {
   else element.removeAttribute(name);
 }
 
+/** The state last drawn, so `render` can animate only what changed. */
+let drawn: GameState | null = null;
+
+/**
+ * Shows `value` in `cell`, keeping the existing digit element when nothing changed
+ * so a running animation isn't cut short. `plonk` drops the digit onto the board.
+ */
+function showDigit(cell: HTMLDivElement, value: number, plonk: boolean) {
+  const current = cell.querySelector<HTMLSpanElement>(".sudoku-digit");
+  if (!plonk && current?.textContent === String(value)) return;
+  const digit = document.createElement("span");
+  digit.className = "sudoku-digit";
+  digit.textContent = String(value);
+  setFlag(digit, "data-plonk", plonk);
+  cell.replaceChildren(digit);
+}
+
 /** Draws the board, keypad, and switches from the current state. */
 function render(state: GameState) {
+  const placed = new Set(placedCells(drawn, state));
+  if (placed.size > 0) console.debug("[arcade:sudoku] plonk", [...placed]);
+  drawn = state;
   const conflicts = settings.showConflicts ? findConflicts(state.board) : new Set<number>();
   const focusInBoard = board.contains(document.activeElement);
   for (let index = 0; index < CELL_COUNT; index++) {
@@ -77,7 +98,7 @@ function render(state: GameState) {
     // Roving tabindex: only the selected cell, or the first cell, is in the tab order
     cell.tabIndex = index === (state.selected ?? 0) ? 0 : -1;
     if (view.value !== 0) {
-      cell.textContent = String(view.value);
+      showDigit(cell, view.value, placed.has(index));
     } else {
       const notes = document.createElement("span");
       notes.className = "sudoku-notes";
