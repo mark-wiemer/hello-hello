@@ -20,7 +20,7 @@ export const copy = {
     gamesHeading: "Games",
     homeSubtitle: "Pick a game 💖",
     installBody:
-      'Add this site to your home screen to play offline. On Android, open the browser menu and use "add to home screen" (or similar). On iPhone, use Safari, "share," then "add to Home Screen."',
+      'Add this site to your home screen to play offline. On Android, open the browser menu and use "add to home screen" (or similar). On iPhone, use "share," then "add to Home Screen."',
     installHeading: "Play offline",
     loading: "Loading your game",
     noGames: "No games available right now, check again later.",
