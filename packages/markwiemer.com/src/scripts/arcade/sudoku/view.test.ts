@@ -32,43 +32,69 @@ describe("cellView", () => {
     });
   });
 
-  it("flags conflicts only when the setting is on", () => {
-    let state = gameReducer(game(), { index: 2, type: "select" });
-    state = gameReducer(state, { digit: 5, type: "input" });
-    expect(cellView(state, 2, settings)).toMatchObject({ conflict: true });
-    expect(cellView(state, 2, settings).label).toContain("conflict");
-    expect(cellView(state, 2, { ...settings, showConflicts: false }).conflict).toBe(false);
+  /** Game with a 5 typed into cell 2, which conflicts with the 5 in cell 0. */
+  const conflicting = () => {
+    const state = gameReducer(game(), { index: 2, type: "select" });
+    return gameReducer(state, { digit: 5, type: "input" });
+  };
+
+  it("flags conflicts when the setting is on", () => {
+    expect(cellView(conflicting(), 2, settings).conflict).toBe(true);
   });
 
-  it("shades the selected cell, its peers, and matching digits", () => {
-    const state = gameReducer(game(), { index: 0, type: "select" });
-    expect(cellView(state, 0, settings).shade).toBe("selected");
-    // Another 5 on the board, outside the selected cell's row, column, and box
-    const otherFive = parseBoard(PUZZLE).findIndex((value, index) => value === 5 && index > 20);
-    expect(cellView(state, otherFive, settings).shade).toBe("sameDigit");
-    expect(cellView(state, otherFive, { ...settings, highlightMatches: false }).shade).toBe("none");
-    expect(cellView(state, 1, settings).shade).toBe("related");
+  it("says conflict in the cell label", () => {
+    expect(cellView(conflicting(), 2, settings).label).toContain("conflict");
+  });
+
+  it("doesn't flag conflicts when the setting is off", () => {
+    expect(cellView(conflicting(), 2, { ...settings, showConflicts: false }).conflict).toBe(false);
+  });
+
+  const selectedFirst = () => gameReducer(game(), { index: 0, type: "select" });
+  // Another 5 on the board, outside the selected cell's row, column, and box
+  const otherFive = parseBoard(PUZZLE).findIndex((value, index) => value === 5 && index > 20);
+
+  it("shades the selected cell", () => {
+    expect(cellView(selectedFirst(), 0, settings).shade).toBe("selected");
+  });
+
+  it("shades the selected cell's peers", () => {
+    expect(cellView(selectedFirst(), 1, settings).shade).toBe("related");
+  });
+
+  it("shades matching digits when the setting is on", () => {
+    expect(cellView(selectedFirst(), otherFive, settings).shade).toBe("sameDigit");
+  });
+
+  it("doesn't shade matching digits when the setting is off", () => {
+    const view = cellView(selectedFirst(), otherFive, { ...settings, highlightMatches: false });
+    expect(view.shade).toBe("none");
   });
 });
 
 describe("keyToAction", () => {
-  it("maps arrows, digits, erase keys, and N", () => {
-    expect(keyToAction("ArrowUp")).toEqual({ dCol: 0, dRow: -1, type: "move" });
-    expect(keyToAction("7")).toEqual({ digit: 7, type: "input" });
-    expect(keyToAction("Backspace")).toEqual({ type: "erase" });
-    expect(keyToAction("0")).toEqual({ type: "erase" });
-    expect(keyToAction("n")).toEqual({ type: "toggleNotesMode" });
-    expect(keyToAction("x")).toBeNull();
+  it.each([
+    ["ArrowUp", { dCol: 0, dRow: -1, type: "move" }],
+    ["7", { digit: 7, type: "input" }],
+    ["Backspace", { type: "erase" }],
+    ["0", { type: "erase" }],
+    ["n", { type: "toggleNotesMode" }],
+    ["x", null],
+  ])("maps %s", (key, action) => {
+    expect(keyToAction(key)).toEqual(action);
   });
 });
 
 describe("isDigitUsedUp", () => {
-  it("is true only once all nine of a digit are on the board", () => {
+  it("is true once all nine of a digit are on the board", () => {
     const solved = newGameState(
       { puzzle: parseBoard(SOLUTION), solution: parseBoard(SOLUTION) },
       "easy",
     );
     expect(isDigitUsedUp(solved, 5)).toBe(true);
+  });
+
+  it("is false while some of a digit are missing", () => {
     expect(isDigitUsedUp(game(), 5)).toBe(false);
   });
 });
