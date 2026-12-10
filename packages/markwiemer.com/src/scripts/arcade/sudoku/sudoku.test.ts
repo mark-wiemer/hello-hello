@@ -24,10 +24,11 @@ const solutionText =
 
 describe("parseBoard", () => {
   it("parses 81 digits with 0 or . as empty", () => {
-    const board = parseBoard(puzzleText.replace(/0/g, "."));
-    expect(board).toHaveLength(CELL_COUNT);
-    expect(board[0]).toBe(5);
-    expect(board[2]).toBe(0);
+    expect(parseBoard(puzzleText.replace(/0/g, "."))).toEqual(parseBoard(puzzleText));
+  });
+
+  it("reads digits in row-major order", () => {
+    expect(parseBoard(puzzleText).slice(0, 3)).toEqual([5, 3, 0]);
   });
 
   it("rejects input of the wrong length", () => {
@@ -52,19 +53,28 @@ describe("rowOf, colOf, and boxOf", () => {
 });
 
 describe("peersOf", () => {
-  it("returns the 20 cells sharing a row, column, or box", () => {
-    const peers = peersOf(0);
-    expect(peers).toHaveLength(20);
-    expect(peers).toContain(8); // same row
-    expect(peers).toContain(72); // same column
-    expect(peers).toContain(20); // same box
-    expect(peers).not.toContain(0);
+  it("returns 20 cells", () => {
+    expect(peersOf(0)).toHaveLength(20);
+  });
+
+  it.each([
+    ["row", 8],
+    ["column", 72],
+    ["box", 20],
+  ])("includes a cell in the same %s", (_unit, peer) => {
+    expect(peersOf(0)).toContain(peer);
+  });
+
+  it("excludes the cell itself", () => {
+    expect(peersOf(0)).not.toContain(0);
   });
 
   it("is symmetric for every cell", () => {
+    const missing = [];
     for (let a = 0; a < CELL_COUNT; a++) {
-      for (const b of peersOf(a)) expect(peersOf(b)).toContain(a);
+      for (const b of peersOf(a)) if (!peersOf(b).includes(a)) missing.push([a, b]);
     }
+    expect(missing).toEqual([]);
   });
 });
 
@@ -108,14 +118,16 @@ describe("findConflicts", () => {
     expect([...findConflicts(board)].sort((a, b) => a - b)).toEqual([0, 2]);
   });
 
-  it("finds duplicates in a column and in a box", () => {
+  it("finds duplicates in a column", () => {
     const column = parseBoard(puzzleText);
     column[18] = 5; // row 3, column 1 repeats the 5 above it
     expect([...findConflicts(column)].sort((a, b) => a - b)).toEqual([0, 18]);
+  });
+
+  it("finds duplicates in a box", () => {
     const box = parseBoard(puzzleText);
     box[20] = 3; // box 1 already has a 3 at row 1, column 2
-    expect(findConflicts(box)).toContain(20);
-    expect(findConflicts(box)).toContain(1);
+    expect([...findConflicts(box)].filter((i) => i === 1 || i === 20)).toEqual([1, 20]);
   });
 
   it("ignores empty cells", () => {
@@ -124,9 +136,15 @@ describe("findConflicts", () => {
 });
 
 describe("isSolved", () => {
-  it("is true only for a full valid board", () => {
+  it("is true for a full valid board", () => {
     expect(isSolved(parseBoard(solutionText))).toBe(true);
+  });
+
+  it("is false for a board with empty cells", () => {
     expect(isSolved(parseBoard(puzzleText))).toBe(false);
+  });
+
+  it("is false for a full board with conflicts", () => {
     const wrong = parseBoard(solutionText);
     [wrong[0], wrong[1]] = [wrong[1], wrong[0]];
     expect(isSolved(wrong)).toBe(false);
@@ -137,17 +155,16 @@ describe("generatePuzzle", () => {
   it.each(["easy", "medium", "hard"] as const)(
     "creates a uniquely solvable %s puzzle",
     (difficulty) => {
+      // One puzzle has several properties worth checking together; soft assertions report them all
       const { puzzle, solution } = generatePuzzle(difficulty, createRng(42));
-      expect(puzzle).toHaveLength(CELL_COUNT);
-      expect(isSolved(solution)).toBe(true);
-      expect(countSolutions(puzzle)).toBe(1);
-      expect(solve(puzzle)).toEqual(solution);
-      puzzle.forEach((value, i) => {
-        if (value !== 0) expect(value).toBe(solution[i]);
-      });
+      expect.soft(puzzle).toHaveLength(CELL_COUNT);
+      expect.soft(isSolved(solution)).toBe(true);
+      expect.soft(countSolutions(puzzle)).toBe(1);
+      expect.soft(solve(puzzle)).toEqual(solution);
+      expect.soft(puzzle.every((value, i) => value === 0 || value === solution[i])).toBe(true);
       const clues = puzzle.filter((v) => v !== 0).length;
-      expect(clues).toBeGreaterThanOrEqual(DIFFICULTY_CLUES[difficulty]);
-      expect(clues).toBeLessThanOrEqual(DIFFICULTY_CLUES[difficulty] + 6);
+      expect.soft(clues).toBeGreaterThanOrEqual(DIFFICULTY_CLUES[difficulty]);
+      expect.soft(clues).toBeLessThanOrEqual(DIFFICULTY_CLUES[difficulty] + 6);
     },
   );
 
