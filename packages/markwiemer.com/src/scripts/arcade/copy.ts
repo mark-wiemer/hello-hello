@@ -1,6 +1,6 @@
 /**
  * @file Every piece of user-facing text in Katherine's Arcade, in one place for quick review.
- * Includes visible text, screen reader labels and announcements.
+ * Includes visible text, screen reader labels, and announcements.
  * Source citations live in `credits.ts` because they quote other people's titles.
  */
 export const copy = {
@@ -31,5 +31,71 @@ export const copy = {
   credits: {
     heading: "Credits",
     intro: "Katherine's Arcade builds on these sources.",
+  },
+  sudoku: {
+    backToGame: "Continue last puzzle",
+    board: "Sudoku board",
+    /** Cell labels read value first, then position, e.g. "5, given, box 1, row 1, column 1". */
+    cell: {
+      box: (box: number) => `box ${box}`,
+      column: (column: number) => `column ${column}`,
+      conflict: "conflict",
+      empty: "Empty",
+      given: "given",
+      notes: (digits: string) => `notes ${digits}`,
+      row: (row: number) => `row ${row}`,
+    },
+    chooseDifficulty: "Choose a difficulty",
+    description: "Fill the grid so every row, column, and box has 1 through 9.",
+    difficulties: { easy: "Easy", hard: "Hard", medium: "Medium" },
+    enterDigit: (digit: number) => `Enter ${digit}`,
+    erase: "Erase",
+    /**
+     * Words the page, its code, and its tests all use for the same things,
+     * so players and developers share one vocabulary. Sorted by term.
+     */
+    glossary: {
+      heading: "Glossary",
+      terms: [
+        { definition: "The 9 by 9 grid of cells you fill in.", term: "board" },
+        { definition: "One of the nine 3 by 3 squares outlined on the board.", term: "box" },
+        { definition: "One square on the board that holds a digit or notes.", term: "cell" },
+        {
+          definition: "A digit that repeats in its row, column, or box. Conflicts show in red.",
+          term: "conflict",
+        },
+        { definition: "A digit that comes with the puzzle. You can't change it.", term: "given" },
+        { definition: "The 1 to 9 buttons beside the board.", term: "keypad" },
+        {
+          definition: "Small digits you jot in a cell to track what could go there.",
+          term: "notes",
+        },
+        {
+          definition: 'A button that turns something on or off, like "Notes: On".',
+          term: "switch",
+        },
+      ],
+    },
+    help: "Use arrow keys to move, 1 to 9 to fill a cell, 0 or Backspace to erase, and N to toggle notes mode. Use Ctrl+Z to undo and Ctrl+Y to redo.",
+    /** Activity log entries; `cell` is copy.sudoku.log.position(...). */
+    log: {
+      addedNote: (digit: number, cell: string) => `Added note ${digit} in ${cell}`,
+      erased: (cell: string) => `Erased ${cell}`,
+      placed: (digit: number, cell: string) => `Placed ${digit} in ${cell}`,
+      position: (row: number, column: number) => `row ${row}, column ${column}`,
+      removedNote: (digit: number, cell: string) => `Removed note ${digit} in ${cell}`,
+    },
+    newGame: "New game",
+    noteDigit: (digit: number) => `Note ${digit}`,
+    notes: "Notes",
+    notesOff: "Notes: Off",
+    notesOn: "Notes: On",
+    settings: {
+      heading: "Options",
+      highlightMatches: "Highlight matching digits",
+      showConflicts: "Show conflicts",
+    },
+    title: "Sudoku",
+    won: "You did it!",
   },
 };

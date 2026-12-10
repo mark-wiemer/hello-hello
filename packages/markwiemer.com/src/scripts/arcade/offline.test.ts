@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ARCADE_PAGES, assetUrls, moduleImports } from "./offline";
 
 describe("assetUrls", () => {
-  it("finds same-site scripts, stylesheets, icons and manifests", () => {
+  it("finds same-site scripts, stylesheets, icons, and manifests", () => {
     const html = `
       <link rel="stylesheet" href="/styles.css">
       <link rel="manifest" href="/site.webmanifest">
@@ -28,7 +28,7 @@ describe("assetUrls", () => {
 });
 
 it("covers the arcade home page and every game", () => {
-  expect(ARCADE_PAGES).toEqual(["/arcade-katherine"]);
+  expect(ARCADE_PAGES).toEqual(["/arcade-katherine", "/sudoku-katherine"]);
 });
 
 describe("moduleImports", () => {
