@@ -43,14 +43,24 @@ describe("gameReducer", () => {
     expect(state.board[2]).toBe(0);
   });
 
-  it("toggles notes in notes mode instead of entering digits", () => {
+  /** Selects cell 2, turns on notes mode, and types 4 `times` times. */
+  const noteFour = (times: number) => {
     let state = gameReducer(start(), { type: "select", index: 2 });
     state = gameReducer(state, { type: "toggleNotesMode" });
-    state = gameReducer(state, { type: "input", digit: 4 });
-    expect(state.board[2]).toBe(0);
-    expect(hasNote(state.notes[2], 4)).toBe(true);
-    state = gameReducer(state, { type: "input", digit: 4 });
-    expect(hasNote(state.notes[2], 4)).toBe(false);
+    for (let i = 0; i < times; i++) state = gameReducer(state, { type: "input", digit: 4 });
+    return state;
+  };
+
+  it("doesn't enter digits in notes mode", () => {
+    expect(noteFour(1).board[2]).toBe(0);
+  });
+
+  it("adds a note in notes mode", () => {
+    expect(hasNote(noteFour(1).notes[2], 4)).toBe(true);
+  });
+
+  it("removes a note when the same digit is noted again", () => {
+    expect(hasNote(noteFour(2).notes[2], 4)).toBe(false);
   });
 
   it("clears matching notes from peers when a digit is placed", () => {
@@ -80,20 +90,30 @@ describe("gameReducer", () => {
     expect(state.board[2]).toBe(solution[2]);
   });
 
-  it("moves the selection with arrows and wraps around", () => {
-    let state = gameReducer(start(), { type: "select", index: 0 });
-    state = gameReducer(state, { type: "move", dRow: 0, dCol: -1 });
-    expect(state.selected).toBe(8);
-    state = gameReducer(state, { type: "move", dRow: -1, dCol: 0 });
-    expect(state.selected).toBe(80);
+  it("wraps the selection around from the left edge to the right", () => {
+    const state = gameReducer(start(), { type: "select", index: 0 });
+    expect(gameReducer(state, { type: "move", dRow: 0, dCol: -1 }).selected).toBe(8);
   });
 
-  it("starts with the puzzle copied, no notes, nothing selected, and digits mode", () => {
-    const state = start();
-    expect(state.board).toEqual(puzzle);
-    expect(state.board).not.toBe(puzzle);
-    expect(state.notes.every((mask) => mask === 0)).toBe(true);
-    expect(state).toMatchObject({ selected: null, notesMode: false, won: false });
+  it("wraps the selection around from the top edge to the bottom", () => {
+    const state = gameReducer(start(), { type: "select", index: 8 });
+    expect(gameReducer(state, { type: "move", dRow: -1, dCol: 0 }).selected).toBe(80);
+  });
+
+  it("starts with the puzzle on the board", () => {
+    expect(start().board).toEqual(puzzle);
+  });
+
+  it("copies the puzzle instead of sharing it", () => {
+    expect(start().board).not.toBe(puzzle);
+  });
+
+  it("starts with no notes", () => {
+    expect(start().notes.every((mask) => mask === 0)).toBe(true);
+  });
+
+  it("starts with nothing selected, digits mode, and no win", () => {
+    expect(start()).toMatchObject({ notesMode: false, selected: null, won: false });
   });
 
   it("returns the same state when placing the digit a cell already holds", () => {
@@ -132,8 +152,7 @@ describe("gameReducer", () => {
     let state = gameReducer(start(), { type: "select", index: 2 });
     state = gameReducer(state, { type: "input", digit: 9 });
     state = gameReducer(state, { type: "input", digit: 4 });
-    expect(state.board[2]).toBe(4);
-    expect(state.notes[2]).toBe(0);
+    expect({ digit: state.board[2], notes: state.notes[2] }).toEqual({ digit: 4, notes: 0 });
   });
 
   it("keeps notes for other digits on peers", () => {
@@ -156,7 +175,7 @@ describe("gameReducer", () => {
       state = gameReducer(state, { type: "select", index });
       state = gameReducer(state, { type: "input", digit: wrong[index] });
     }
-    expect(state.board.every((value) => value !== 0)).toBe(true);
+    expect.soft(state.board.every((value) => value !== 0)).toBe(true);
     expect(state.won).toBe(false);
   });
 
