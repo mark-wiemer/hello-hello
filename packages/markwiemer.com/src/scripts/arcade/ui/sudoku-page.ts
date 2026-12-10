@@ -5,7 +5,7 @@
 import { copy } from "../copy";
 import { loadSettings, saveSettings, type Settings } from "../settings";
 import { browserStore } from "../store";
-import { placedCells } from "../sudoku/animation";
+import { addedNotes, placedCells } from "../sudoku/animation";
 import { gameReducer, newGameState, type GameState } from "../sudoku/game";
 import { SUDOKU_LOG } from "../sudoku/log";
 import { loadGame, saveGame } from "../sudoku/storage";
@@ -80,10 +80,40 @@ function showDigit(cell: HTMLDivElement, value: number, plonk: boolean) {
   cell.replaceChildren(digit);
 }
 
+/**
+ * Shows `notes` in `cell`, reusing its note elements so running strokes aren't cut short.
+ * Each digit in `penciled` gets a fresh element that draws itself in like a pencil stroke.
+ */
+function showNotes(cell: HTMLDivElement, notes: number[], penciled: Set<number>) {
+  let container = cell.querySelector<HTMLSpanElement>(".sudoku-notes");
+  if (!container) {
+    container = document.createElement("span");
+    container.className = "sudoku-notes";
+    container.setAttribute("aria-hidden", "true");
+    for (let digit = 1; digit <= 9; digit++) container.append(document.createElement("span"));
+    cell.replaceChildren(container);
+  }
+  [...container.children].forEach((old, i) => {
+    const digit = i + 1;
+    const text = notes.includes(digit) ? String(digit) : "";
+    if (penciled.has(digit)) {
+      const note = document.createElement("span");
+      note.textContent = text;
+      note.setAttribute("data-pencil", "");
+      old.replaceWith(note);
+    } else if (old.textContent !== text) {
+      old.textContent = text;
+      old.removeAttribute("data-pencil");
+    }
+  });
+}
+
 /** Draws the board, keypad, and switches from the current state. */
 function render(state: GameState) {
   const placed = new Set(placedCells(drawn, state));
   if (placed.size > 0) console.debug("[arcade:sudoku] plonk", [...placed]);
+  const penciled = addedNotes(drawn, state);
+  if (penciled.length > 0) console.debug("[arcade:sudoku] pencil", penciled);
   drawn = state;
   const conflicts = settings.showConflicts ? findConflicts(state.board) : new Set<number>();
   const focusInBoard = board.contains(document.activeElement);
@@ -100,15 +130,8 @@ function render(state: GameState) {
     if (view.value !== 0) {
       showDigit(cell, view.value, placed.has(index));
     } else {
-      const notes = document.createElement("span");
-      notes.className = "sudoku-notes";
-      notes.setAttribute("aria-hidden", "true");
-      for (let digit = 1; digit <= 9; digit++) {
-        const note = document.createElement("span");
-        note.textContent = view.notes.includes(digit) ? String(digit) : "";
-        notes.append(note);
-      }
-      cell.replaceChildren(notes);
+      const fresh = penciled.filter((note) => note.index === index).map((note) => note.digit);
+      showNotes(cell, view.notes, new Set(fresh));
     }
   }
   if (focusInBoard && state.selected !== null) cells[state.selected].focus();

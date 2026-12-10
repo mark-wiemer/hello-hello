@@ -108,6 +108,29 @@
   align-items: center;
 }
 
+/*
+ * A new note draws itself in like a quick pencil stroke:
+ * a slanted wipe from lower left to upper right with a slight wobble
+ */
+.sudoku-notes > [data-pencil] {
+  animation: sudoku-pencil var(--arcade-duration-pencil) ease-out both;
+}
+
+@keyframes sudoku-pencil {
+  0% {
+    clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+    transform: rotate(-12deg);
+  }
+  50% {
+    clip-path: polygon(0 0, 60% 0, 40% 100%, 0 100%);
+    transform: rotate(6deg);
+  }
+  100% {
+    clip-path: polygon(0 0, 140% 0, 120% 100%, 0 100%);
+    transform: none;
+  }
+}
+
 .sudoku-won {
   min-height: var(--line-height-default);
   margin: 0.5rem 0;
@@ -187,7 +210,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sudoku-digit[data-plonk] {
+  .sudoku-digit[data-plonk],
+  .sudoku-notes > [data-pencil] {
     animation: none;
   }
 }
