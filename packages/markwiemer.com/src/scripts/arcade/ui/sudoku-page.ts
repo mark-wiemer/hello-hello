@@ -35,7 +35,7 @@ const padButtons = [...pad.querySelectorAll<HTMLButtonElement>("[data-digit]")];
 let settings: Settings = loadSettings(store);
 const cells: HTMLDivElement[] = [];
 
-/** Builds the 81 grid cells once; `render` updates them in place. */
+/** Builds the grid cells and appends them to the DOM. */
 function buildBoard() {
   for (let row = 0; row < SIZE; row++) {
     const rowElement = document.createElement("div");
