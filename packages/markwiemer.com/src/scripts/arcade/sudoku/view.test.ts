@@ -16,7 +16,7 @@ function game(): GameState {
 const settings = { highlightMatches: true, showConflicts: true };
 
 describe("cellView", () => {
-  it("reads a given value first, then box, row and column", () => {
+  it("reads a given value first, then box, row, and column", () => {
     expect(cellView(game(), 0, settings).label).toBe("5, given, box 1, row 1, column 1");
   });
 
@@ -40,10 +40,10 @@ describe("cellView", () => {
     expect(cellView(state, 2, { ...settings, showConflicts: false }).conflict).toBe(false);
   });
 
-  it("shades the selected cell, its peers and matching digits", () => {
+  it("shades the selected cell, its peers, and matching digits", () => {
     const state = gameReducer(game(), { index: 0, type: "select" });
     expect(cellView(state, 0, settings).shade).toBe("selected");
-    // Another 5 on the board, outside the selected cell's row, column and box
+    // Another 5 on the board, outside the selected cell's row, column, and box
     const otherFive = parseBoard(PUZZLE).findIndex((value, index) => value === 5 && index > 20);
     expect(cellView(state, otherFive, settings).shade).toBe("sameDigit");
     expect(cellView(state, otherFive, { ...settings, highlightMatches: false }).shade).toBe("none");
@@ -52,7 +52,7 @@ describe("cellView", () => {
 });
 
 describe("keyToAction", () => {
-  it("maps arrows, digits, erase keys and N", () => {
+  it("maps arrows, digits, erase keys, and N", () => {
     expect(keyToAction("ArrowUp")).toEqual({ dCol: 0, dRow: -1, type: "move" });
     expect(keyToAction("7")).toEqual({ digit: 7, type: "input" });
     expect(keyToAction("Backspace")).toEqual({ type: "erase" });

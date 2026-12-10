@@ -20,7 +20,7 @@ function play(...actions: GameAction[]) {
   return h;
 }
 
-it("describes placing, noting and erasing with the cell position", () => {
+it("describes placing, noting, and erasing with the cell position", () => {
   const h = play(
     { type: "select", index: 2 },
     { type: "input", digit: 4 },
@@ -37,7 +37,7 @@ it("describes placing, noting and erasing with the cell position", () => {
   ]);
 });
 
-it("doesn't make selection, movement or notes mode undoable", () => {
+it("doesn't make selection, movement, or notes mode undoable", () => {
   const h = play(
     { type: "select", index: 2 },
     { type: "move", dRow: 1, dCol: 0 },

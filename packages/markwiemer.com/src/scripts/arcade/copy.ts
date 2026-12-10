@@ -1,6 +1,6 @@
 /**
  * @file Every piece of user-facing text in Katherine's Arcade, in one place for quick review.
- * Includes visible text, screen reader labels and announcements.
+ * Includes visible text, screen reader labels, and announcements.
  * Source citations live in `credits.ts` because they quote other people's titles.
  */
 export const copy = {

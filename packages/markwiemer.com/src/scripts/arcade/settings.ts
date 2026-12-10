@@ -8,7 +8,7 @@ import { STORE_PREFIX, type KeyValueStore } from "./store";
 export type Settings = {
   /** Highlight every cell holding the selected digit */
   highlightMatches: boolean;
-  /** Mark digits that repeat in a row, column or box */
+  /** Mark digits that repeat in a row, column, or box */
   showConflicts: boolean;
 };
 

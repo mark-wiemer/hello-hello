@@ -24,7 +24,7 @@ export const CREDITS: Credit[] = [
   {
     title: "Can Sudoku be accessible? - Guy Barker for LinkedIn",
     url: "https://www.linkedin.com/pulse/can-sudoku-accessible-guy-barker",
-    usedFor: "Sudoku cells read the value first, then box, row and column.",
+    usedFor: "Sudoku cells read the value first, then box, row, and column.",
   },
   {
     title: "An Accessible Sudoku: What do players think? - Guy Barker for LinkedIn",
@@ -34,6 +34,6 @@ export const CREDITS: Credit[] = [
   {
     title: "Blindfold Sudoku - AppleVis",
     url: "https://www.applevis.com/apps/ios/games/blindfold-sudoku",
-    usedFor: "How another accessible Sudoku app exposes row, column and box.",
+    usedFor: "How another accessible Sudoku app exposes row, column, and box.",
   },
 ];

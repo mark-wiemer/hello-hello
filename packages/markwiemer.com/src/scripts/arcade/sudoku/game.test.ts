@@ -88,7 +88,7 @@ describe("gameReducer", () => {
     expect(state.selected).toBe(80);
   });
 
-  it("starts with the puzzle copied, no notes, nothing selected and digits mode", () => {
+  it("starts with the puzzle copied, no notes, nothing selected, and digits mode", () => {
     const state = start();
     expect(state.board).toEqual(puzzle);
     expect(state.board).not.toBe(puzzle);

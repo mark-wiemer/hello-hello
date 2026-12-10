@@ -39,7 +39,7 @@ describe("parseBoard", () => {
   });
 });
 
-describe("rowOf, colOf and boxOf", () => {
+describe("rowOf, colOf, and boxOf", () => {
   it.each([
     [0, 0, 0, 0],
     [8, 0, 8, 2],
@@ -62,7 +62,7 @@ describe("createRng", () => {
 });
 
 describe("peersOf", () => {
-  it("returns the 20 cells sharing a row, column or box", () => {
+  it("returns the 20 cells sharing a row, column, or box", () => {
     const peers = peersOf(0);
     expect(peers).toHaveLength(20);
     expect(peers).toContain(8); // same row

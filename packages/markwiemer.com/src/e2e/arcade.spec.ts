@@ -10,7 +10,7 @@ test.describe("Katherine's Arcade", () => {
     );
   });
 
-  test("Sudoku places a digit, undoes it and keeps the game after a reload", async ({ page }) => {
+  test("Sudoku places a digit, undoes it, and keeps the game after a reload", async ({ page }) => {
     await page.goto("/arcade-katherine");
     await page.getByRole("link", { name: /^Sudoku/ }).click();
     await expect(page).toHaveURL(/\/sudoku-katherine$/);

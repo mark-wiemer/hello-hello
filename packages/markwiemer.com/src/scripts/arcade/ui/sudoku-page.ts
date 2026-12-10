@@ -1,6 +1,6 @@
 /**
  * @file Runs the Sudoku page: difficulty chooser, board, digit pad, notes,
- * options, saved game and activity log. Game rules live in `../sudoku/`.
+ * options, saved game, and activity log. Game rules live in `../sudoku/`.
  */
 import { copy } from "../copy";
 import { loadSettings, saveSettings, type Settings } from "../settings";
@@ -62,7 +62,7 @@ function setFlag(element: HTMLElement, name: string, on: boolean) {
   else element.removeAttribute(name);
 }
 
-/** Draws the board, pad and switches from the current state. */
+/** Draws the board, pad, and switches from the current state. */
 function render(state: GameState) {
   const conflicts = settings.showConflicts ? findConflicts(state.board) : new Set<number>();
   const focusInBoard = board.contains(document.activeElement);

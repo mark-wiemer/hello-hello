@@ -1,4 +1,4 @@
-/** @file Sudoku board helpers: seeded RNG, peers, conflicts, solver and unique-solution puzzle generator. */
+/** @file Sudoku board helpers: seeded RNG, peers, conflicts, solver, and unique-solution puzzle generator. */
 
 /** A Sudoku board: 81 cells in row-major order, 0 means empty. */
 export type Board = number[];
@@ -68,12 +68,12 @@ const PEERS: number[][] = Array.from({ length: CELL_COUNT }, (_, index) => {
   return peers;
 });
 
-/** Cells that share a row, column or box with `index`. */
+/** Cells that share a row, column, or box with `index`. */
 export function peersOf(index: number): number[] {
   return PEERS[index];
 }
 
-/** Indices of filled cells whose value repeats in a row, column or box. */
+/** Indices of filled cells whose value repeats in a row, column, or box. */
 export function findConflicts(board: Board): Set<number> {
   const conflicts = new Set<number>();
   board.forEach((value, index) => {

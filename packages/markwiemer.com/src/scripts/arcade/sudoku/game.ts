@@ -1,4 +1,4 @@
-/** @file Sudoku game state and reducer: selection, digits, notes and win detection. */
+/** @file Sudoku game state and reducer: selection, digits, notes, and win detection. */
 import { BOARD_SIZE, CELL_COUNT, isSolved, peersOf, type Board, type Difficulty } from "./sudoku";
 
 export type GameState = {
