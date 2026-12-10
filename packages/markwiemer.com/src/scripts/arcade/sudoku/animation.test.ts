@@ -1,7 +1,7 @@
 /** @file Tests for which Sudoku changes get an animation. */
 import { describe, expect, it } from "vitest";
 
-import { placedCells } from "./animation";
+import { addedNotes, placedCells } from "./animation";
 import { gameReducer, newGameState, type GameAction, type GameState } from "./game";
 import { parseBoard } from "./sudoku";
 
@@ -53,5 +53,32 @@ describe("placedCells", () => {
       "easy",
     );
     expect(placedCells(game(), other)).toEqual([]);
+  });
+});
+
+describe("addedNotes", () => {
+  /** Game with cell 2 selected and notes mode on. */
+  const noting = () => play(game(), { index: 2, type: "select" }, { type: "toggleNotesMode" });
+
+  it("pencils in a new note", () => {
+    const before = noting();
+    const after = play(before, { digit: 4, type: "input" });
+    expect(addedNotes(before, after)).toEqual([{ digit: 4, index: 2 }]);
+  });
+
+  it("skips a removed note", () => {
+    const before = play(noting(), { digit: 4, type: "input" });
+    const after = play(before, { digit: 4, type: "input" });
+    expect(addedNotes(before, after)).toEqual([]);
+  });
+
+  it("skips notes that were already there", () => {
+    const before = play(noting(), { digit: 4, type: "input" });
+    const after = play(before, { digit: 1, type: "input" });
+    expect(addedNotes(before, after)).toEqual([{ digit: 1, index: 2 }]);
+  });
+
+  it("skips a whole new board", () => {
+    expect(addedNotes(null, noting())).toEqual([]);
   });
 });
