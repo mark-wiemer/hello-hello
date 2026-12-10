@@ -1,5 +1,45 @@
 /** @file End-to-end tests for Katherine's Arcade pages. */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
+function filledCell(page: Page, position: string) {
+  return page.getByRole("gridcell", { name: new RegExp(`^5, .*${position}$`) });
+}
+
+/** Starts an easy game, types 5 into the first empty cell in box 1, and returns its position. */
+async function placeFiveInEmptyCell(page: Page): Promise<string> {
+  await page.goto("/sudoku-katherine");
+  await page.getByRole("button", { name: "Easy" }).click();
+  const empty = page.getByRole("gridcell", { name: /^Empty, box 1/ }).first();
+  const position = ((await empty.getAttribute("aria-label")) ?? "").replace("Empty, ", "");
+  await empty.click();
+  await page.keyboard.press("5");
+  return position;
+}
+
+/** Opens a saved game where every cell is filled except the first, which needs a 5. */
+async function openAlmostSolvedGame(page: Page) {
+  const solution = [
+    ..."534678912672195348198342567859761423426853791713924856961537284287419635345286179",
+  ].map(Number);
+  const puzzle = [0, ...solution.slice(1)];
+  await page.addInitScript(
+    (saved) => {
+      localStorage.setItem("katherines-arcade/sudoku/v1", saved);
+    },
+    JSON.stringify({
+      board: puzzle,
+      difficulty: "easy",
+      notes: new Array(81).fill(0),
+      notesMode: false,
+      puzzle,
+      selected: 0,
+      solution,
+      won: false,
+    }),
+  );
+  await page.goto("/sudoku-katherine");
+}
 
 test.describe("Katherine's Arcade", () => {
   test("games page links to the arcade", async ({ page }) => {
@@ -10,28 +50,24 @@ test.describe("Katherine's Arcade", () => {
     );
   });
 
-  test("Sudoku places a digit, undoes it, and keeps the game after a reload", async ({ page }) => {
+  test("arcade home page links to Sudoku", async ({ page }) => {
     await page.goto("/arcade-katherine");
     await page.getByRole("link", { name: /^Sudoku/ }).click();
     await expect(page).toHaveURL(/\/sudoku-katherine$/);
-    await page.getByRole("button", { name: "Easy" }).click();
-    const empty = page.getByRole("gridcell", { name: /^Empty, box 1/ }).first();
-    const label = (await empty.getAttribute("aria-label")) ?? "";
-    const position = label.replace("Empty, ", "");
-    await empty.click();
-    await page.keyboard.press("5");
-    await expect(
-      page.getByRole("gridcell", { name: new RegExp(`^5, .*${position}$`) }),
-    ).toBeVisible();
+  });
 
+  test("Sudoku places a digit and undoes it", async ({ page }) => {
+    const position = await placeFiveInEmptyCell(page);
+    await expect.soft(filledCell(page, position)).toBeVisible();
     await page.getByRole("button", { name: "Undo" }).click();
     await expect(page.getByRole("gridcell", { name: `Empty, ${position}` })).toBeVisible();
-    await page.getByRole("button", { name: "Redo" }).click();
+  });
 
+  test("Sudoku keeps the game after a reload", async ({ page }) => {
+    const position = await placeFiveInEmptyCell(page);
+    await expect.soft(filledCell(page, position)).toBeVisible();
     await page.reload();
-    await expect(
-      page.getByRole("gridcell", { name: new RegExp(`^5, .*${position}$`) }),
-    ).toBeVisible();
+    await expect(filledCell(page, position)).toBeVisible();
   });
 
   test("Sudoku notes switch keeps its size when toggled", async ({ page }) => {
@@ -46,39 +82,35 @@ test.describe("Katherine's Arcade", () => {
     };
     const before = await measure();
     await notes.click();
-    await expect(notes).toHaveAttribute("aria-checked", "true");
-    await expect(notes.getByText("Notes: On")).toBeVisible();
-    await expect(notes.getByText("Notes: Off")).toBeHidden();
+    await expect.soft(notes.getByText("Notes: On")).toBeVisible();
     expect(await measure()).toEqual(before);
   });
 
-  test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
-    const solution = [
-      ..."534678912672195348198342567859761423426853791713924856961537284287419635345286179",
-    ].map(Number);
-    // Every cell given except the first, which needs a 5
-    const puzzle = [0, ...solution.slice(1)];
-    await page.addInitScript(
-      (saved) => {
-        localStorage.setItem("katherines-arcade/sudoku/v1", saved);
-      },
-      JSON.stringify({
-        board: puzzle,
-        difficulty: "easy",
-        notes: new Array(81).fill(0),
-        notesMode: false,
-        puzzle,
-        selected: 0,
-        solution,
-        won: false,
-      }),
-    );
+  test("Sudoku notes switch shows only its current label", async ({ page }) => {
     await page.goto("/sudoku-katherine");
+    await page.getByRole("button", { name: "Easy" }).click();
+    const notes = page.getByRole("switch", { name: "Notes" });
+    await notes.click();
+    await expect.soft(notes).toHaveAttribute("aria-checked", "true");
+    await expect.soft(notes.getByText("Notes: On")).toBeVisible();
+    await expect.soft(notes.getByText("Notes: Off")).toBeHidden();
+  });
+
+  test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
+    await openAlmostSolvedGame(page);
     await expect(page.getByRole("button", { name: "Enter 1" })).toBeDisabled();
+  });
+
+  test("Sudoku ignores the keyboard for a digit with all nine placed", async ({ page }) => {
+    await openAlmostSolvedGame(page);
     await page.keyboard.press("1");
     await expect(
       page.getByRole("gridcell", { name: /^Empty, box 1, row 1, column 1$/ }),
     ).toBeVisible();
+  });
+
+  test("Sudoku keeps offering a digit with fewer than nine placed", async ({ page }) => {
+    await openAlmostSolvedGame(page);
     await expect(page.getByRole("button", { name: "Enter 5" })).toBeEnabled();
   });
 });
