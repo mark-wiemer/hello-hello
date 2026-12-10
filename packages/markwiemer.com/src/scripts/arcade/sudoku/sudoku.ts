@@ -1,4 +1,4 @@
-/** @file Sudoku board helpers: seeded RNG, peers, conflicts, solver, and unique-solution puzzle generator. */
+/** @file Sudoku board helpers: peers, conflicts, solver, and unique-solution puzzle generator. */
 
 /** A Sudoku board: 81 cells in row-major order, 0 means empty. */
 export type Board = number[];
@@ -16,19 +16,8 @@ export const DIFFICULTY_CLUES: Record<Difficulty, number> = {
   hard: 26,
 };
 
+/** Returns floats in [0, 1), like Math.random, which the game uses; tests pass a seeded one. */
 export type Rng = () => number;
-
-/** Seeded pseudo-random number generator (mulberry32), returns floats in [0, 1). */
-export function createRng(seed: number): Rng {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function shuffle<T>(items: T[], rng: Rng): T[] {
   const result = [...items];

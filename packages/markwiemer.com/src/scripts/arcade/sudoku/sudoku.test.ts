@@ -4,7 +4,6 @@ import {
   BOARD_SIZE,
   CELL_COUNT,
   countSolutions,
-  createRng,
   DIFFICULTY_CLUES,
   findConflicts,
   generatePuzzle,
@@ -16,6 +15,7 @@ import {
   rowOf,
   solve,
 } from "./sudoku";
+import { createRng } from "../test-utils/seeded-rng";
 
 const puzzleText =
   "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
@@ -48,16 +48,6 @@ describe("rowOf, colOf, and boxOf", () => {
     [80, 8, 8, 8],
   ])("places cell %i in row %i, column %i, box %i", (index, row, col, box) => {
     expect([rowOf(index), colOf(index), boxOf(index)]).toEqual([row, col, box]);
-  });
-});
-
-describe("createRng", () => {
-  it("repeats the same sequence for the same seed, within [0, 1)", () => {
-    const a = createRng(7);
-    const b = createRng(7);
-    const values = Array.from({ length: 100 }, () => a());
-    expect(values).toEqual(Array.from({ length: 100 }, () => b()));
-    expect(values.every((v) => v >= 0 && v < 1)).toBe(true);
   });
 });
 
