@@ -1,5 +1,5 @@
 /**
- * @file Runs the Sudoku page: difficulty chooser, board, digit pad, notes,
+ * @file Runs the Sudoku page: difficulty chooser, board, digit keypad, notes,
  * options, saved game, and activity log. Game rules live in `../sudoku/`.
  */
 import { copy } from "../copy";
@@ -25,12 +25,12 @@ const board = requireElement<HTMLDivElement>("#sudoku-board");
 const wonMessage = requireElement<HTMLDivElement>("#sudoku-won");
 const eraseButton = requireElement<HTMLButtonElement>("#sudoku-erase");
 const notesButton = requireElement<HTMLButtonElement>("#sudoku-notes");
-const pad = requireElement<HTMLDivElement>("#sudoku-pad");
+const keypad = requireElement<HTMLDivElement>("#sudoku-keypad");
 const newGameButton = requireElement<HTMLButtonElement>("#sudoku-new");
 const highlightBox = requireElement<HTMLInputElement>("#sudoku-highlight");
 const conflictsBox = requireElement<HTMLInputElement>("#sudoku-conflicts");
 const panel = requireElement<HTMLElement>("[data-activity-panel]");
-const padButtons = [...pad.querySelectorAll<HTMLButtonElement>("[data-digit]")];
+const keypadButtons = [...keypad.querySelectorAll<HTMLButtonElement>("[data-digit]")];
 
 let settings: Settings = loadSettings(store);
 const cells: HTMLDivElement[] = [];
@@ -62,7 +62,7 @@ function setFlag(element: HTMLElement, name: string, on: boolean) {
   else element.removeAttribute(name);
 }
 
-/** Draws the board, pad, and switches from the current state. */
+/** Draws the board, keypad, and switches from the current state. */
 function render(state: GameState) {
   const conflicts = settings.showConflicts ? findConflicts(state.board) : new Set<number>();
   const focusInBoard = board.contains(document.activeElement);
@@ -93,7 +93,7 @@ function render(state: GameState) {
   if (focusInBoard && state.selected !== null) cells[state.selected].focus();
 
   notesButton.setAttribute("aria-checked", String(state.notesMode));
-  padButtons.forEach((button, i) => {
+  keypadButtons.forEach((button, i) => {
     const digit = i + 1;
     button.setAttribute(
       "aria-label",
@@ -102,7 +102,7 @@ function render(state: GameState) {
     const usedUp = isDigitUsedUp(state, digit);
     // Keep keyboard focus on the keypad when the focused digit runs out
     if (usedUp && document.activeElement === button) {
-      pad.querySelector<HTMLButtonElement>("[data-digit]:not(:disabled)")?.focus();
+      keypad.querySelector<HTMLButtonElement>("[data-digit]:not(:disabled)")?.focus();
     }
     button.disabled = usedUp;
   });
@@ -159,7 +159,7 @@ resumeButton.addEventListener("click", () => {
 newGameButton.addEventListener("click", () => showChooser(session?.state ?? null));
 eraseButton.addEventListener("click", () => session?.dispatch({ type: "erase" }));
 notesButton.addEventListener("click", () => session?.dispatch({ type: "toggleNotesMode" }));
-pad.addEventListener("click", (event) => {
+keypad.addEventListener("click", (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-digit]");
   if (button) session?.dispatch({ digit: Number(button.dataset.digit), type: "input" });
 });

@@ -108,13 +108,13 @@
   align-content: start;
 }
 
-.sudoku-pad {
+.sudoku-keypad {
   display: grid;
   grid-template-columns: repeat(3, minmax(var(--size-button-target), 4rem));
   gap: 0.5rem;
 }
 
-.sudoku-pad__digit {
+.sudoku-keypad__digit {
   aspect-ratio: 1;
   border: 1px solid var(--arcade-cell-line);
   border-radius: var(--border-radius-button);
@@ -126,7 +126,7 @@
   cursor: pointer;
 }
 
-.sudoku-pad__digit:disabled {
+.sudoku-keypad__digit:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }

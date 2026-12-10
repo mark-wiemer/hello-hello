@@ -49,10 +49,10 @@ const difficulties = ["easy", "medium", "hard"] as const;
             <span class="sudoku-notes-switch__off">{text.notesOff}</span>
           </button>
         </div>
-        <div class="sudoku-pad" id="sudoku-pad">
+        <div class="sudoku-keypad" id="sudoku-keypad">
           {
             [1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
-              <button type="button" class="sudoku-pad__digit" data-digit={digit} aria-label={text.enterDigit(digit)}>
+              <button type="button" class="sudoku-keypad__digit" data-digit={digit} aria-label={text.enterDigit(digit)}>
                 {digit}
               </button>
             ))
