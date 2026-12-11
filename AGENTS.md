@@ -6,3 +6,5 @@
 - Keep a ubiquitous language (Eric Evans, Domain-Driven Design): name things the same way in UI copy, code, and tests,
   and give each user-facing app a glossary at the bottom of its page that defines its terms, mostly for users.
   Write glossary terms in lowercase unless they're proper nouns
+- In docs and guides for end-users, never chain commands with `&&`.
+  Suggest a single package script instead, e.g. `npm run e2e:ci`, adding one if needed

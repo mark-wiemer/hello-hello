@@ -18,6 +18,13 @@ o
 
 `o` while the `dev` script is running prompts Vite to **o**pen a browser tab with your page.
 
+## End-to-end tests
+
+`npm run e2e:ci` builds the site and serves it on a free port,
+so several sessions can run e2e tests at once.
+To test a server you already started, e.g. `npm run dev`,
+set `E2E_PORT` to its port, e.g. `npx cross-env E2E_PORT=4321 npm run e2e`.
+
 ## Hosting tools
 
 - [GitHub Pages](../github/pages/readme.md)

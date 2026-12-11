@@ -9,8 +9,7 @@
     "check": "astro check --config config/astro.config.mjs",
     "check:conflict-markers": "node scripts/check-conflict-markers.js",
     "dev": "astro dev --config config/astro.config.mjs",
-    "dev:e2e": "npm run dev -- --port 8910",
-    "e2e": "start-server-and-test \"npm run preview:e2e\" http-get://localhost:8910 \"npm run playwright\"",
+    "e2e": "npm run playwright",
     "e2e:ci": "npm run build && npm run e2e:install && npm run e2e",
     "e2e:install": "npx playwright install --with-deps chromium",
     "lint": "eslint .",
@@ -20,7 +19,6 @@
     "playwright": "playwright test --config config/playwright.config.ts",
     "playwright//": "To be used as part of `e2e`",
     "preview": "astro preview --config config/astro.config.mjs",
-    "preview:e2e": "npm run preview -- --port 8910",
     "sync": "astro sync --config config/astro.config.mjs",
     "test": "vitest --config config/vitest.config.js",
     "test:ci": "npm run test -- --run",
@@ -42,10 +40,10 @@
     "@axe-core/playwright": "^4.11.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.59.1",
+    "cross-env": "^10.1.0",
     "eslint": "^10.2.1",
     "eslint-plugin-package-json": "^0.91.1",
     "globals": "^17.5.0",
-    "start-server-and-test": "^3.0.0",
     "typescript-eslint": "^8.59.0"
   }
 }
