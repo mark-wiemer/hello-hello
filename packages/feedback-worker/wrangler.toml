@@ -1,0 +1,18 @@
+# Cloudflare Worker config for the markwiemer.com feedback form.
+# No secrets or destination addresses belong here: see readme.md.
+name = "feedback-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Logs from console.log, viewable with `npx wrangler tail` or in the dashboard.
+[observability]
+enabled = true
+
+[vars]
+ALLOWED_ORIGINS = "https://markwiemer.com,http://localhost:4321,http://localhost:8910"
+FEEDBACK_FROM = "feedback@markwiemer.com"
+
+# Without destination_address, the destination comes from the FEEDBACK_TO secret at runtime.
+# It must still be a verified destination address in Email Routing.
+[[send_email]]
+name = "EMAIL"

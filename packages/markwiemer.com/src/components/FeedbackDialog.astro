@@ -1,0 +1,297 @@
+---
+/**
+ * "Feedback" button and modal dialog.
+ * The form posts JSON to the feedback worker (`packages/feedback-worker`),
+ * which emails Mark without exposing his address on the page.
+ * Spam defenses: a hidden honeypot field and an optional Cloudflare Turnstile widget.
+ */
+import { FEEDBACK_MAX_LENGTH, TURNSTILE_SITE_KEY } from "@/utils/feedback";
+---
+
+<div class="feedback">
+  <button
+    id="feedbackOpen"
+    class="toggle"
+    type="button"
+    aria-haspopup="dialog"
+    aria-controls="feedbackDialog"
+  >
+    Feedback
+  </button>
+  <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
+    <div class="feedback__header">
+      <h2 id="feedbackTitle">Send feedback</h2>
+      <button id="feedbackClose" class="feedback__close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"></path>
+        </svg>
+      </button>
+    </div>
+    <form id="feedbackForm">
+      <label for="feedbackText">Feedback</label>
+      <textarea
+        id="feedbackText"
+        name="feedback"
+        rows="6"
+        maxlength={FEEDBACK_MAX_LENGTH}
+        required
+        autofocus></textarea>
+      <label for="feedbackEmail">Contact email (optional)</label>
+      <input id="feedbackEmail" name="email" type="email" autocomplete="email" />
+      <small>Add your email if you'd like a reply.</small>
+      <div class="feedback__honeypot" aria-hidden="true">
+        <label for="feedbackWebsite">Website</label>
+        <input id="feedbackWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      {TURNSTILE_SITE_KEY && <div id="feedbackTurnstile" data-sitekey={TURNSTILE_SITE_KEY} />}
+      <p id="feedbackStatus" role="status"></p>
+      <p id="feedbackError" role="alert"></p>
+      <button id="feedbackSend" class="toggle" type="submit">Send</button>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  import {
+    FEEDBACK_ENDPOINT,
+    buildFeedbackPayload,
+    formatFeedbackError,
+    validateFeedback,
+  } from "@/utils/feedback";
+
+  /** Minimal shape of the Turnstile global, see Cloudflare's client-side docs. */
+  interface Turnstile {
+    getResponse(widgetId: string): string | undefined;
+    render(container: HTMLElement, options: { sitekey: string }): string;
+    reset(widgetId: string): void;
+  }
+
+  /** Logs a debug event with a searchable prefix. */
+  const log = (event: string, details?: unknown) => console.debug("[feedback]", event, details);
+
+  const openButton = document.querySelector<HTMLButtonElement>("#feedbackOpen");
+  const dialog = document.querySelector<HTMLDialogElement>("#feedbackDialog");
+  const closeButton = document.querySelector<HTMLButtonElement>("#feedbackClose");
+  const form = document.querySelector<HTMLFormElement>("#feedbackForm");
+  const feedbackField = document.querySelector<HTMLTextAreaElement>("#feedbackText");
+  const emailField = document.querySelector<HTMLInputElement>("#feedbackEmail");
+  const honeypotField = document.querySelector<HTMLInputElement>("#feedbackWebsite");
+  const status = document.querySelector<HTMLParagraphElement>("#feedbackStatus");
+  const error = document.querySelector<HTMLParagraphElement>("#feedbackError");
+  const sendButton = document.querySelector<HTMLButtonElement>("#feedbackSend");
+  const turnstileSlot = document.querySelector<HTMLDivElement>("#feedbackTurnstile");
+  if (
+    !openButton ||
+    !dialog ||
+    !closeButton ||
+    !form ||
+    !feedbackField ||
+    !emailField ||
+    !honeypotField ||
+    !status ||
+    !error ||
+    !sendButton
+  ) {
+    throw new Error("Feedback dialog markup is incomplete.");
+  }
+
+  let turnstileWidgetId: string | undefined;
+
+  /** Loads the Turnstile script once and renders the widget into its slot. */
+  const ensureTurnstile = () => {
+    if (!turnstileSlot || turnstileWidgetId !== undefined) return;
+    const render = () => {
+      const turnstile = (window as unknown as { turnstile?: Turnstile }).turnstile;
+      if (!turnstile || turnstileWidgetId !== undefined) return;
+      turnstileWidgetId = turnstile.render(turnstileSlot, {
+        sitekey: turnstileSlot.dataset.sitekey ?? "",
+      });
+      log("turnstile rendered");
+    };
+    if (document.querySelector("script[data-turnstile]")) {
+      render();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.dataset.turnstile = "";
+    script.addEventListener("load", render);
+    document.head.append(script);
+  };
+
+  /** Reads the current Turnstile token, or "" when no widget is configured. */
+  const getTurnstileToken = () => {
+    if (turnstileWidgetId === undefined) return "";
+    const turnstile = (window as unknown as { turnstile?: Turnstile }).turnstile;
+    return turnstile?.getResponse(turnstileWidgetId) ?? "";
+  };
+
+  openButton.addEventListener("click", () => {
+    status.textContent = "";
+    error.textContent = "";
+    dialog.showModal();
+    feedbackField.focus();
+    ensureTurnstile();
+    log("opened");
+  });
+
+  closeButton.addEventListener("click", () => dialog.close());
+
+  dialog.addEventListener("close", () => {
+    openButton.focus();
+    log("closed");
+  });
+
+  // Clear custom validity as the person edits, so native checks can re-run.
+  feedbackField.addEventListener("input", () => feedbackField.setCustomValidity(""));
+  emailField.addEventListener("input", () => emailField.setCustomValidity(""));
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    status.textContent = "";
+    error.textContent = "";
+
+    const validation = validateFeedback({ email: emailField.value, feedback: feedbackField.value });
+    if (!validation.ok) {
+      const field = validation.field === "email" ? emailField : feedbackField;
+      field.setCustomValidity(validation.message);
+      field.reportValidity();
+      log("invalid", validation);
+      return;
+    }
+
+    const payload = buildFeedbackPayload({
+      email: emailField.value,
+      feedback: feedbackField.value,
+      page: location.pathname,
+      turnstileToken: getTurnstileToken(),
+      website: honeypotField.value,
+    });
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+    log("sending", { endpoint: FEEDBACK_ENDPOINT, length: payload.feedback.length });
+    try {
+      const response = await fetch(FEEDBACK_ENDPOINT, {
+        body: JSON.stringify(payload),
+        headers: { "content-type": "application/json" },
+        method: "POST",
+      });
+      if (!response.ok) {
+        const body = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || `the server responded with ${response.status}.`);
+      }
+      form.reset();
+      status.textContent = "Thanks! Your feedback was sent.";
+      log("sent");
+    } catch (caught) {
+      const detail = caught instanceof Error ? caught.message : String(caught);
+      error.textContent = formatFeedbackError(detail);
+      log("failed", detail);
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = "Send";
+      if (turnstileWidgetId !== undefined) {
+        (window as unknown as { turnstile?: Turnstile }).turnstile?.reset(turnstileWidgetId);
+      }
+    }
+  });
+</script>
+
+<style>
+  dialog {
+    background: var(--color-body);
+    border: 1px solid var(--color-text-primary);
+    border-radius: var(--border-radius-button);
+    box-sizing: border-box;
+    color: var(--color-text-primary);
+    max-width: min(32rem, calc(100vw - 2rem));
+    padding: 1rem;
+    width: 100%;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 50%);
+  }
+
+  .feedback__header {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .feedback__header h2 {
+    margin: 0;
+  }
+
+  form {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  label {
+    margin-top: 0.5rem;
+  }
+
+  textarea,
+  input {
+    background: var(--color-body);
+    border: 1px solid currentColor;
+    border-radius: var(--border-radius-button);
+    box-sizing: border-box;
+    color: var(--color-text-primary);
+    font: inherit;
+    min-height: var(--size-button-target);
+    padding: 0.25rem 0.5rem;
+    width: 100%;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  textarea:focus-visible,
+  input:focus-visible,
+  .feedback__close:focus-visible {
+    outline: 3px solid var(--color-link-primary);
+    outline-offset: 2px;
+  }
+
+  small {
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .feedback__close {
+    align-items: center;
+    background: none;
+    border: 1px solid var(--color-text-primary);
+    border-radius: var(--border-radius-button);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    display: flex;
+    height: var(--size-button-target);
+    justify-content: center;
+    width: var(--size-button-target);
+  }
+
+  /* Visually hidden but present for bots that fill every field. */
+  .feedback__honeypot {
+    height: 1px;
+    left: -10000px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  p:empty {
+    display: none;
+  }
+
+  #feedbackSend {
+    justify-self: start;
+    min-width: var(--size-button-target);
+  }
+</style>

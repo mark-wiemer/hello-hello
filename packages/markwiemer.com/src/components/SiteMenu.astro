@@ -1,4 +1,9 @@
 ---
+/**
+ * Site menu: toggle button, site and external navigation, "feedback" dialog,
+ * and theme and date format settings.
+ */
+import FeedbackDialog from "@/components/FeedbackDialog.astro";
 import NavEntry from "@/components/NavEntry.astro";
 ---
 
@@ -40,6 +45,8 @@ import NavEntry from "@/components/NavEntry.astro";
         text="Website source"
       />
     </ul>
+    <h2>Contact</h2>
+    <FeedbackDialog />
     <script is:inline data-notes="handle nav toggle">
       const toggleButton = document.querySelector("#toggleMenu");
       const siteMenu = document.querySelector("#siteMenu");
