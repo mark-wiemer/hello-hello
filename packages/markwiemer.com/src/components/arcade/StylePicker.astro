@@ -1,0 +1,17 @@
+---
+/**
+ * @file Drop-down for choosing the arcade style, e.g. Bubble Gum.
+ * `src/scripts/arcade/ui/style-picker.ts` shows it once it holds the saved style.
+ */
+import { copy } from "@/scripts/arcade/copy";
+import { ARCADE_STYLES } from "@/scripts/arcade/style";
+
+const text = copy.app.style;
+---
+
+<label class="arcade-style" data-style-picker hidden>
+  {text.label}
+  <select>
+    {ARCADE_STYLES.map((style) => <option value={style}>{text.names[style]}</option>)}
+  </select>
+</label>
