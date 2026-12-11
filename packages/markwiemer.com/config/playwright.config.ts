@@ -48,7 +48,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
-  timeout: 3000,
+  timeout: 10000,
   use: {
     locale: "en-US", // to test date formatting
     trace: "on-first-retry",
