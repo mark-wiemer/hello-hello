@@ -19,6 +19,7 @@ See also [Mark Wiemer's work](https://github.com/orgs/mark-wiemer-org/projects/1
 - [Browser](./packages/browser/readme.md): Web browser extensions
 - [.NET (dotnet)](./packages/dotnet/readme.md): Open-source framework for any software
   - [Roslyn](./packages/dotnet/roslyn/README.md): The .NET compiler platform, where [I work full-time](https://github.com/mwiemer-microsoft)
+- [feedback-worker](./packages/feedback-worker/readme.md): Cloudflare Worker that emails me feedback from markwiemer.com
 - [Five Dice](./packages/five-dice/readme.md): A Yahtzee-like poker dice game I created
 - [Git](./packages/git/readme.md): Version control system, includes notes on Git LFS
 - [GitHub](./packages/github/readme.md): DevOps platform

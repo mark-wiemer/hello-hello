@@ -1,3 +1,6 @@
+/**
+ * E2E tests for the site menu: toggle accessibility and target sizes.
+ */
 import { test, expect } from "@playwright/test";
 
 test.describe("site navigation", () => {
