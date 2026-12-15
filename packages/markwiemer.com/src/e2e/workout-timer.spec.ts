@@ -234,9 +234,7 @@ test.describe("workout timer", () => {
     expect(savedUrl.searchParams.get("speech")).toBe("0");
 
     await page.getByRole("button", { name: "Copy URL" }).click();
-    await expect(page.locator("#workout-share-status")).toHaveText(
-      "URL copied. Bookmark it to save these settings.",
-    );
+    await expect(page.locator("#workout-share-status")).toHaveText("URL copied.");
     await expect
       .poll(() => page.evaluate(() => localStorage.getItem("__copiedWorkoutUrl")))
       .toBe(savedUrl.href);
@@ -252,8 +250,9 @@ test.describe("workout timer", () => {
   });
 
 
+
   // Text the timer no longer shows
-  const removedCopy = ["Voice cues use", "Keep this page open"];
+  const removedCopy = ["Voice cues use", "Keep this page open", "Bookmark this page"];
   for (const text of removedCopy) {
     test(`omits the "${text}" copy`, async ({ page }) => {
       await expect(page.getByText(text)).toHaveCount(0);

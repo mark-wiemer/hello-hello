@@ -54,7 +54,7 @@ import NumberStepper from "@/components/NumberStepper.astro";
       <input id="workout-settings-url" type="text" readonly />
       <button id="workout-copy-url" type="button">Copy URL</button>
     </div>
-    <p id="workout-share-status" role="status">Bookmark this page or copy the URL to save these settings.</p>
+    <p id="workout-share-status" role="status"></p>
   </div>
 
   <div class="workout-timer__display">
@@ -510,7 +510,7 @@ import NumberStepper from "@/components/NumberStepper.astro";
 
     try {
       await navigator.clipboard.writeText(url.href);
-      shareStatus.textContent = "URL copied. Bookmark it to save these settings.";
+      shareStatus.textContent = "URL copied.";
     } catch {
       shareUrlInput.focus();
       shareUrlInput.select();
