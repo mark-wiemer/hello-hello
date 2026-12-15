@@ -60,8 +60,8 @@ test.describe("workout timer", () => {
     await expect(clock).toHaveText("00:00");
     await expect(page.locator("#workout-repetition")).toHaveText("Completed 2 reps.");
 
-    const cues = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
+    const cues = await page.evaluate(
+      () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
     );
     expect(cues).toEqual([
       "3",
@@ -92,8 +92,8 @@ test.describe("workout timer", () => {
     await page.clock.runFor(4000);
     await expect(page.locator("#workout-phase")).toHaveText("Workout done");
 
-    const cues = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
+    const cues = await page.evaluate(
+      () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
     );
     expect(cues).toEqual(["work", "3", "2", "1", "workout done"]);
   });
@@ -152,18 +152,10 @@ test.describe("workout timer", () => {
     await page.clock.runFor(1000);
     await expect(page.locator("#workout-phase")).toHaveText("Workout done");
 
-    const cues = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
+    const cues = await page.evaluate(
+      () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
     );
-    expect(cues).toEqual([
-      "2",
-      "1",
-      "work, 1",
-      "rest, 2",
-      "1",
-      "work, 1",
-      "workout done",
-    ]);
+    expect(cues).toEqual(["2", "1", "work, 1", "rest, 2", "1", "work, 1", "workout done"]);
   });
 
   test("the rep stepper has large, bounded controls", async ({ page }) => {
@@ -193,10 +185,12 @@ test.describe("workout timer", () => {
     expect(size.height).toBeGreaterThanOrEqual(44);
 
     await page.setViewportSize({ width: 320, height: 800 });
-    const controlsFitViewport = await page.locator(".number-stepper__buttons").evaluate((element) => {
-      const bounds = element.getBoundingClientRect();
-      return bounds.left >= 0 && bounds.right <= document.documentElement.clientWidth;
-    });
+    const controlsFitViewport = await page
+      .locator(".number-stepper__buttons")
+      .evaluate((element) => {
+        const bounds = element.getBoundingClientRect();
+        return bounds.left >= 0 && bounds.right <= document.documentElement.clientWidth;
+      });
     expect(controlsFitViewport).toBe(true);
 
     await reps.fill("1");
