@@ -59,6 +59,7 @@ import NumberStepper from "@/components/NumberStepper.astro";
 
   <div class="workout-timer__display">
     <div class="workout-timer__clock-row">
+      <p id="workout-rep-number" class="workout-timer__rep-number" aria-hidden="true"></p>
       <div
         id="workout-progress"
         class="workout-timer__progress-pie"
@@ -117,6 +118,7 @@ import NumberStepper from "@/components/NumberStepper.astro";
   const pauseButton = requireElement<HTMLButtonElement>("#workout-pause");
   const resumeButton = requireElement<HTMLButtonElement>("#workout-resume");
   const resetButton = requireElement<HTMLButtonElement>("#workout-reset");
+  const repNumberOutput = requireElement<HTMLParagraphElement>("#workout-rep-number");
   const phaseOutput = requireElement<HTMLHeadingElement>("#workout-phase");
   const clockOutput = requireElement<HTMLElement>("#workout-clock");
   const repetitionOutput = requireElement<HTMLParagraphElement>("#workout-repetition");
@@ -291,11 +293,19 @@ import NumberStepper from "@/components/NumberStepper.astro";
     return `Rest between reps ${phase.rep} and ${phase.rep + 1}.`;
   }
 
+  /** The large rep number: "2" during work, "1-2" during rest, blank during prep */
+  function repNumber(phase: Phase) {
+    if (phase.type === "prep") return "";
+    if (phase.type === "work") return String(phase.rep);
+    return `${phase.rep}-${phase.rep + 1}`;
+  }
+
   function displayPhase(shouldAnnounce: boolean, reps: number) {
     const phase = phases[phaseIndex];
     phaseOutput.textContent =
       phase.type === "prep" ? "Prep" : phase.type === "work" ? "Work" : "Rest";
     repetitionOutput.textContent = currentPhaseMessage(phase, reps);
+    repNumberOutput.textContent = repNumber(phase);
     announcementOutput.textContent = currentPhaseMessage(phase, reps);
 
     if (!shouldAnnounce || phase.type === "prep") return;
@@ -339,6 +349,7 @@ import NumberStepper from "@/components/NumberStepper.astro";
     phaseOutput.textContent = "Workout done";
     clockOutput.textContent = "00:00";
     repetitionOutput.textContent = `Completed ${reps} reps.`;
+    repNumberOutput.textContent = "";
     setProgress(1);
     countdownOutput.textContent = "";
     announcementOutput.textContent = `Workout done. ${reps} reps completed.`;
@@ -425,6 +436,7 @@ import NumberStepper from "@/components/NumberStepper.astro";
     phaseOutput.textContent = "Ready";
     clockOutput.textContent = "00:00";
     repetitionOutput.textContent = "";
+    repNumberOutput.textContent = "";
     setProgress(0);
     countdownOutput.textContent = "";
     announcementOutput.textContent = "Ready.";

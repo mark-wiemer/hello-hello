@@ -251,6 +251,48 @@ test.describe("workout timer", () => {
 
 
 
+  test.describe("rep number", () => {
+    test.beforeEach(async ({ page }) => {
+      await page.getByLabel("Reps", { exact: true }).fill("2");
+      await page.getByLabel("Time per rep (MM:SS)", { exact: true }).fill("00:03");
+      await page.getByLabel("Prep time (MM:SS)", { exact: true }).fill("00:03");
+      await page.getByLabel("Rest between reps (MM:SS)", { exact: true }).fill("00:03");
+      await page.getByRole("button", { name: "Start workout" }).click();
+    });
+
+    // What the rep number shows at each point of a 2-rep session with 3 s phases
+    const moments = [
+      { elapsedMs: 0, expected: "", name: "is blank during prep" },
+      { elapsedMs: 3000, expected: "1", name: "shows the rep during work" },
+      { elapsedMs: 6000, expected: "1-2", name: "shows both reps during rest" },
+      { elapsedMs: 9000, expected: "2", name: "advances after rest" },
+      { elapsedMs: 12000, expected: "", name: "is blank when the workout is done" },
+    ];
+    for (const { elapsedMs, expected, name } of moments) {
+      test(name, async ({ page }) => {
+        await page.clock.runFor(elapsedMs);
+        await expect(page.locator("#workout-rep-number")).toHaveText(expected);
+      });
+    }
+
+    test("is hidden from screen readers, which get the sentence instead", async ({ page }) => {
+      await expect(page.locator("#workout-rep-number")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    test("is blank after reset", async ({ page }) => {
+      await page.clock.runFor(3000);
+      await page.getByRole("button", { name: "Reset" }).click();
+      await expect(page.locator("#workout-rep-number")).toHaveText("");
+    });
+
+    test("sits to the left of the pie", async ({ page }) => {
+      await page.clock.runFor(3000);
+      const number = await page.locator("#workout-rep-number").boundingBox();
+      const pie = await page.getByRole("progressbar").boundingBox();
+      expect(number!.x + number!.width).toBeLessThanOrEqual(pie!.x);
+    });
+  });
+
   test("the session URL sits above the start button", async ({ page }) => {
     const url = await page.locator("#workout-settings-url").boundingBox();
     const start = await page.getByRole("button", { name: "Start workout" }).boundingBox();
