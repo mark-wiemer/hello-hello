@@ -250,4 +250,12 @@ test.describe("workout timer", () => {
     );
     await expect(page.getByLabel("Speak countdown and work/rest cues")).not.toBeChecked();
   });
+
+  // Text the timer no longer shows
+  const removedCopy = ["Voice cues use"];
+  for (const text of removedCopy) {
+    test(`omits the "${text}" copy`, async ({ page }) => {
+      await expect(page.getByText(text)).toHaveCount(0);
+    });
+  }
 });

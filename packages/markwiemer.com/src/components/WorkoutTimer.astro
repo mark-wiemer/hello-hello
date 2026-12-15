@@ -37,10 +37,6 @@ import NumberStepper from "@/components/NumberStepper.astro";
           <input id="workout-speech" name="speech" type="checkbox" checked />
           <span>Speak countdown and work/rest cues</span>
         </label>
-        <small id="workout-speech-help" class="workout-timer__help workout-timer__speech-help">
-          Voice cues use your browser's speech. The timer cannot
-          reliably pause music or audio from other apps.
-        </small>
       </div>
     </fieldset>
 
@@ -132,7 +128,6 @@ import NumberStepper from "@/components/NumberStepper.astro";
   const progressOutput = requireElement<HTMLDivElement>("#workout-progress");
   const countdownOutput = requireElement<HTMLParagraphElement>("#workout-countdown");
   const announcementOutput = requireElement<HTMLParagraphElement>("#workout-announcement");
-  const speechHelp = requireElement<HTMLElement>("#workout-speech-help");
   const shareUrlInput = requireElement<HTMLInputElement>("#workout-settings-url");
   const copyUrlButton = requireElement<HTMLButtonElement>("#workout-copy-url");
   const shareStatus = requireElement<HTMLParagraphElement>("#workout-share-status");
@@ -144,8 +139,6 @@ import NumberStepper from "@/components/NumberStepper.astro";
   if (!speechSupported) {
     speechCheckbox.checked = false;
     speechCheckbox.disabled = true;
-    speechHelp.textContent =
-      "Speech cues are not available in this browser. The visual countdown still works.";
   }
 
   let speechPreference = speechCheckbox.checked;
@@ -577,10 +570,6 @@ import NumberStepper from "@/components/NumberStepper.astro";
     flex: 0 0 auto;
     height: 1.25rem;
     width: 1.25rem;
-  }
-
-  .workout-timer__speech-help {
-    grid-column: 1 / -1;
   }
 
   .workout-timer__actions {
