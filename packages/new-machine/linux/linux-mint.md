@@ -82,9 +82,9 @@ Linux Mint Cinnamon has been my main operating system since August 2025. It's ve
    Version=1.0
    Type=Application
    Terminal=false
-   Exec=/home/markw/my-stuff/apps/Godot_v4.3-stable_linux.x86_64
+   Exec=/home/markw/..me/apps/Godot_v4.3-stable_linux.x86_64
    Name=Godot 4.3
-   Icon=/home/markw/my-stuff/apps/godot.svg
+   Icon=/home/markw/..me/apps/godot.svg
    ```
    > SVG from https://godotengine.org/assets/press/icon_color.svg, works fine without it, just nice QoL
 5. Run from typing "Godot" in home menu as a sanity check
@@ -110,7 +110,7 @@ Linux Mint Cinnamon has been my main operating system since August 2025. It's ve
 ## Scripts
 
 ```sh
-mkdir -p /home/markw/my-stuff/scripts/
-ln -s $HOME/my-stuff/hello-hello/packages/new-machine/linux/discord-update.sh /home/markw/my-stuff/scripts/discord-update
-ln -s $HOME/my-stuff/hello-hello/packages/new-machine/linux/vscode-update.sh /home/markw/my-stuff/scripts/vscode-update
+mkdir -p /home/markw/..me/scripts/
+ln -s $HOME/..me/hello-hello/packages/new-machine/linux/discord-update.sh /home/markw/..me/scripts/discord-update
+ln -s $HOME/..me/hello-hello/packages/new-machine/linux/vscode-update.sh /home/markw/..me/scripts/vscode-update
 ```

@@ -308,9 +308,9 @@ fi
 export PATH=$HOME/.local/bin:$PATH
 #endregion
 
-#region my-stuff/scripts
+#region ..me/scripts
 # see new-machine/linux
-export PATH="$HOME/my-stuff/scripts:$PATH"
+export PATH="$HOME/..me/scripts:$PATH"
 #endregion
 
 #region opencode
