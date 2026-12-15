@@ -632,6 +632,20 @@ test.describe("todo app", () => {
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
   });
 
+  test("makes only the grip draggable so task text stays selectable", async ({ page }) => {
+    await createTask(page, "Selectable task");
+
+    const draggable = await page.evaluate(() => {
+      const row = document.querySelector<HTMLTableRowElement>(
+        "#todo-active-table tbody tr[data-task-id]",
+      );
+      const grip = row?.querySelector<HTMLElement>(".drag-handle");
+      return { row: row?.draggable, grip: grip?.draggable };
+    });
+
+    expect(draggable).toEqual({ row: false, grip: true });
+  });
+
   test("shows a visible drop marker before the row where a task will land", async ({ page }) => {
     await createTask(page, "First task");
     await createTask(page, "Second task");
@@ -969,7 +983,7 @@ test.describe("todo app", () => {
     const secondTask = page
       .locator("#todo-active-table tbody tr")
       .filter({ hasText: "Second task" });
-    await firstTask.dragTo(secondTask, { targetPosition: { x: 4, y: 2 } });
+    await firstTask.locator(".drag-handle").dragTo(secondTask, { targetPosition: { x: 4, y: 2 } });
     await expect(page.locator("#todo-active-table tbody tr").nth(0)).toContainText("First task");
   });
 });

@@ -103,12 +103,13 @@ export function createTodoTableRenderer({
   function createActiveRow(task: TodoTask): HTMLTableRowElement {
     const row = document.createElement("tr");
     row.dataset.taskId = task.id;
-    row.draggable = true;
 
     const dragCell = row.insertCell();
     const dragHandle = document.createElement("span");
     dragHandle.className = "drag-handle";
     dragHandle.setAttribute("aria-hidden", "true");
+    // Only the grip starts a drag, so text in the row stays selectable for copying.
+    dragHandle.draggable = true;
     dragHandle.textContent = "⠿";
     const reorderControls = document.createElement("div");
     reorderControls.className = "reorder-controls";
