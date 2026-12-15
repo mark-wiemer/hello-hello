@@ -417,3 +417,8 @@ ul {
   padding-left: 20px;
 }
 /* #endregion Elements */
+
+/* Workout timer: an empty share status stays readable by screen readers, but takes no space */
+.workout-timer__share #workout-share-status:empty {
+  position: absolute;
+}

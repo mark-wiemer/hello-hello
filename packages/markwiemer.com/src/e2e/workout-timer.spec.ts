@@ -251,6 +251,38 @@ test.describe("workout timer", () => {
 
 
 
+  test("the session URL sits above the start button", async ({ page }) => {
+    const url = await page.locator("#workout-settings-url").boundingBox();
+    const start = await page.getByRole("button", { name: "Start workout" }).boundingBox();
+    expect(url!.y + url!.height).toBeLessThanOrEqual(start!.y);
+  });
+
+  test("Enter in the session URL does not restart the workout", async ({ page }) => {
+    await page.getByLabel("Prep time (MM:SS)", { exact: true }).fill("00:10");
+    await page.getByRole("button", { name: "Start workout" }).click();
+    await page.clock.runFor(2000);
+    await page.locator("#workout-settings-url").press("Enter");
+    // A restarted workout would still be in prep after these 8.5 s.
+    // Read once: a retrying assertion would wait for the restarted timer to catch up
+    await page.clock.runFor(8500);
+    expect(await page.locator("#workout-phase").textContent()).toBe("Work");
+  });
+
+  test("Enter in the reps field starts the workout", async ({ page }) => {
+    await page.getByLabel("Reps", { exact: true }).press("Enter");
+    await expect(page.locator("#workout-phase")).toHaveText("Prep");
+  });
+
+  test("an empty share status adds no space above the start button", async ({ page }) => {
+    const row = await page.locator(".workout-timer__share-row").boundingBox();
+    const actions = page.locator(".workout-timer__actions");
+    const margin = await actions.evaluate((element) =>
+      parseFloat(getComputedStyle(element).marginTop),
+    );
+    const box = await actions.boundingBox();
+    expect(box!.y - (row!.y + row!.height)).toBeCloseTo(margin, 0);
+  });
+
   // Text the timer no longer shows
   const removedCopy = ["Voice cues use", "Keep this page open", "Bookmark this page"];
   for (const text of removedCopy) {

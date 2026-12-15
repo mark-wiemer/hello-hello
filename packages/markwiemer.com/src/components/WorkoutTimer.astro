@@ -39,13 +39,6 @@ import NumberStepper from "@/components/NumberStepper.astro";
         </label>
       </div>
     </fieldset>
-
-    <div class="workout-timer__actions">
-      <button id="workout-start" type="submit">Start workout</button>
-      <button id="workout-pause" type="button" hidden>Pause</button>
-      <button id="workout-resume" type="button" hidden>Resume</button>
-      <button id="workout-reset" type="button" hidden>Reset</button>
-    </div>
   </form>
 
   <div class="workout-timer__share">
@@ -55,6 +48,13 @@ import NumberStepper from "@/components/NumberStepper.astro";
       <button id="workout-copy-url" type="button">Copy URL</button>
     </div>
     <p id="workout-share-status" role="status"></p>
+  </div>
+
+  <div class="workout-timer__actions">
+    <button id="workout-start" type="submit" form="workout-timer-form">Start workout</button>
+    <button id="workout-pause" type="button" hidden>Pause</button>
+    <button id="workout-resume" type="button" hidden>Resume</button>
+    <button id="workout-reset" type="button" hidden>Reset</button>
   </div>
 
   <div class="workout-timer__display">
