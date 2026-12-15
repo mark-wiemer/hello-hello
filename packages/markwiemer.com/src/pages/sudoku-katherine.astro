@@ -2,6 +2,7 @@
 /** @file Sudoku for Katherine's Arcade. `src/scripts/arcade/ui/sudoku-page.ts` runs the game. */
 import ActivityPanel from "@/components/arcade/ActivityPanel.astro";
 import ArcadeLayout from "@/components/arcade/ArcadeLayout.astro";
+import StylePicker from "@/components/arcade/StylePicker.astro";
 import { copy } from "@/scripts/arcade/copy";
 
 const text = copy.sudoku;
@@ -70,6 +71,7 @@ const difficulties = ["easy", "medium", "hard"] as const;
         <legend>{text.settings.heading}</legend>
         <label><input type="checkbox" id="sudoku-highlight" /> {text.settings.highlightMatches}</label>
         <label><input type="checkbox" id="sudoku-conflicts" /> {text.settings.showConflicts}</label>
+        <StylePicker />
       </fieldset>
 
       <p class="sudoku-help">{text.help}</p>

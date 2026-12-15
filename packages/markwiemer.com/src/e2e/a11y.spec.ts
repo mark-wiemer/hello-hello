@@ -19,6 +19,22 @@ const pages: { name: string; path: string; disableRules?: string[] }[] = [
   { name: "Todo", path: "/todo/" },
 ];
 
+for (const path of ["/arcade-katherine", "/sudoku-katherine"]) {
+  for (const theme of ["light", "dark"]) {
+    test(`${path} in the Bubble Gum style, ${theme} theme, has no a11y violations`, async ({
+      page,
+    }) => {
+      await page.addInitScript((saved) => {
+        localStorage.setItem("katherines-arcade/style/v1", "bubble-gum");
+        localStorage.setItem("theme", saved);
+      }, theme);
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+}
+
 for (const { name, path, disableRules } of pages) {
   test(`${name} (${path}) has no a11y violations`, async ({ page }) => {
     await page.goto(path);

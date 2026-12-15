@@ -102,6 +102,32 @@ test.describe("Katherine's Arcade", () => {
     await expect(glossary.getByRole("term").filter({ hasText: "board" })).toBeVisible();
   });
 
+  test("arcade home page switches to the Bubble Gum style", async ({ page }) => {
+    await page.goto("/arcade-katherine");
+    await page.getByRole("combobox", { name: "Style" }).selectOption("Bubble Gum");
+    await expect(page.locator("html")).toHaveAttribute("data-arcade-style", "bubble-gum");
+  });
+
+  test("Sudoku keeps the Bubble Gum style after a reload", async ({ page }) => {
+    await page.goto("/sudoku-katherine");
+    await page.getByRole("button", { name: "Easy" }).click();
+    await page.getByRole("combobox", { name: "Style" }).selectOption("Bubble Gum");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-arcade-style", "bubble-gum");
+  });
+
+  test("Sudoku shows the saved style in its picker", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("katherines-arcade/style/v1", "bubble-gum"));
+    await page.goto("/sudoku-katherine");
+    await page.getByRole("button", { name: "Easy" }).click();
+    await expect(page.getByRole("combobox", { name: "Style" })).toHaveValue("bubble-gum");
+  });
+
+  test("arcade home page uses the Default style when none is saved", async ({ page }) => {
+    await page.goto("/arcade-katherine");
+    await expect(page.locator("html")).toHaveAttribute("data-arcade-style", "default");
+  });
+
   test("Sudoku disables a digit once all nine are placed", async ({ page }) => {
     await openAlmostSolvedGame(page);
     await expect(page.getByRole("button", { name: "Enter 1" })).toBeDisabled();

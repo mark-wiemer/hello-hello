@@ -26,6 +26,11 @@ export const copy = {
     noGames: "No games available right now, check again later.",
     prototypeBody: "Katherine's Arcade may have bugs. A feedback form is coming soon!",
     prototypeTitle: "Early prototype",
+    /** The arcade style picker; names match `ARCADE_STYLES` in `style.ts`. */
+    style: {
+      label: "Style",
+      names: { "bubble-gum": "Bubble Gum", default: "Default" },
+    },
     title: "Katherine's Arcade",
   },
   credits: {
@@ -69,6 +74,10 @@ export const copy = {
         {
           definition: "Small digits you jot in a cell to track what could go there.",
           term: "notes",
+        },
+        {
+          definition: 'The colors the arcade wears, like "Default" or pink "Bubble Gum".',
+          term: "style",
         },
         {
           definition: 'A button that turns something on or off, like "Notes: On".',

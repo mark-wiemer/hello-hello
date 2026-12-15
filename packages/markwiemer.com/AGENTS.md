@@ -51,3 +51,6 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Run every game reducer through `createSession` so all moves support undo and redo.
 - Keep user-facing arcade text in `src/scripts/arcade/copy.ts`.
 - Use vanilla HTML, CSS and TypeScript. Don't add UI frameworks.
+- Give each arcade style (see `src/scripts/arcade/style.ts`) light and dark colors in `arcade.css`
+  named `--<style>-<role>-<light|dark>`, so `theme.test.ts` can check their contrast.
+- Pull Git LFS files (`git lfs pull`) before `npm run build` in a fresh worktree.

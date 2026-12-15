@@ -1,7 +1,8 @@
 /*
 Styles shared by every Katherine's Arcade page, loaded after /styles.css.
-The arcade uses the site's own colors; the few colors the site lacks are below,
-following the site's -light / -dark pattern. src/scripts/arcade/theme.test.ts checks their contrast.
+The Default style uses the site's own colors; the few colors the site lacks are below,
+following the site's -light / -dark pattern. The Bubble Gum style follows them.
+src/scripts/arcade/theme.test.ts checks every style's contrast.
 */
 
 :root {
@@ -60,6 +61,103 @@ following the site's -light / -dark pattern. src/scripts/arcade/theme.test.ts ch
   --arcade-related: var(--arcade-related-dark);
   --arcade-same-digit: var(--arcade-same-digit-dark);
   --arcade-selected: var(--arcade-selected-dark);
+}
+
+/*
+ * Bubble Gum style: hot pink accents on pink-tinted backgrounds.
+ * ArcadeLayout.astro sets data-arcade-style on the root before paint.
+ * It replaces the site's body, link, and text colors as well as the arcade's own,
+ * so the whole page turns pink, menu included.
+ */
+:root {
+  --bubble-gum-body-dark: #22081a;
+  --bubble-gum-body-light: #fff0f7;
+  --bubble-gum-cell-line-dark: #7a3a5c;
+  --bubble-gum-cell-line-light: #eaa6c9;
+  --bubble-gum-conflict-dark: #ffa3a3;
+  --bubble-gum-conflict-light: #8f0a0a;
+  --bubble-gum-link-dark: #ff69b4;
+  --bubble-gum-link-light: #c2116b;
+  --bubble-gum-muted-dark: #e6a9ca;
+  --bubble-gum-muted-light: #7a2e55;
+  --bubble-gum-notice-background-dark: #3d0f2e;
+  --bubble-gum-notice-background-light: #ffdcee;
+  --bubble-gum-notice-border-dark: #ff69b4;
+  --bubble-gum-notice-border-light: #c2116b;
+  --bubble-gum-player-text-dark: #ff8cc8;
+  --bubble-gum-player-text-light: #a10e59;
+  --bubble-gum-related-dark: #330d26;
+  --bubble-gum-related-light: #ffe4f1;
+  --bubble-gum-same-digit-dark: #5c1842;
+  --bubble-gum-same-digit-light: #ffc4e1;
+  --bubble-gum-selected-dark: #4a1236;
+  --bubble-gum-selected-light: #ffd3e9;
+  --bubble-gum-text-dark: #ffe6f2;
+  --bubble-gum-text-light: #3b0a26;
+}
+
+:root[data-arcade-style="bubble-gum"] {
+  --color-body: var(--bubble-gum-body-light);
+  --color-link-active: var(--bubble-gum-text-light);
+  --color-link-primary: var(--bubble-gum-link-light);
+  --color-link-visited: var(--bubble-gum-link-light);
+  --color-nav: var(--bubble-gum-body-light);
+  --color-text-primary: var(--bubble-gum-text-light);
+  --border-color-img: var(--bubble-gum-text-light);
+  --arcade-cell-line: var(--bubble-gum-cell-line-light);
+  --arcade-conflict: var(--bubble-gum-conflict-light);
+  --arcade-muted: var(--bubble-gum-muted-light);
+  --arcade-notice-background: var(--bubble-gum-notice-background-light);
+  --arcade-notice-border: var(--bubble-gum-notice-border-light);
+  --arcade-player-text: var(--bubble-gum-player-text-light);
+  --arcade-related: var(--bubble-gum-related-light);
+  --arcade-same-digit: var(--bubble-gum-same-digit-light);
+  --arcade-selected: var(--bubble-gum-selected-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-arcade-style="bubble-gum"]:not([data-theme="light"]) {
+    --color-body: var(--bubble-gum-body-dark);
+    --color-link-active: var(--bubble-gum-text-dark);
+    --color-link-primary: var(--bubble-gum-link-dark);
+    --color-link-visited: var(--bubble-gum-link-dark);
+    --color-nav: var(--bubble-gum-body-dark);
+    --color-text-primary: var(--bubble-gum-text-dark);
+    --border-color-img: var(--bubble-gum-text-dark);
+    --arcade-cell-line: var(--bubble-gum-cell-line-dark);
+    --arcade-conflict: var(--bubble-gum-conflict-dark);
+    --arcade-muted: var(--bubble-gum-muted-dark);
+    --arcade-notice-background: var(--bubble-gum-notice-background-dark);
+    --arcade-notice-border: var(--bubble-gum-notice-border-dark);
+    --arcade-player-text: var(--bubble-gum-player-text-dark);
+    --arcade-related: var(--bubble-gum-related-dark);
+    --arcade-same-digit: var(--bubble-gum-same-digit-dark);
+    --arcade-selected: var(--bubble-gum-selected-dark);
+  }
+}
+
+:root[data-arcade-style="bubble-gum"][data-theme="dark"] {
+  --color-body: var(--bubble-gum-body-dark);
+  --color-link-active: var(--bubble-gum-text-dark);
+  --color-link-primary: var(--bubble-gum-link-dark);
+  --color-link-visited: var(--bubble-gum-link-dark);
+  --color-nav: var(--bubble-gum-body-dark);
+  --color-text-primary: var(--bubble-gum-text-dark);
+  --border-color-img: var(--bubble-gum-text-dark);
+  --arcade-cell-line: var(--bubble-gum-cell-line-dark);
+  --arcade-conflict: var(--bubble-gum-conflict-dark);
+  --arcade-muted: var(--bubble-gum-muted-dark);
+  --arcade-notice-background: var(--bubble-gum-notice-background-dark);
+  --arcade-notice-border: var(--bubble-gum-notice-border-dark);
+  --arcade-player-text: var(--bubble-gum-player-text-dark);
+  --arcade-related: var(--bubble-gum-related-dark);
+  --arcade-same-digit: var(--bubble-gum-same-digit-dark);
+  --arcade-selected: var(--bubble-gum-selected-dark);
+}
+
+/* Rounder, bubblier buttons inside the arcade; the site menu keeps its own shape */
+:root[data-arcade-style="bubble-gum"] .arcade {
+  --border-radius-button: 1rem;
 }
 
 .arcade .arcade-button {
@@ -147,6 +245,28 @@ following the site's -light / -dark pattern. src/scripts/arcade/theme.test.ts ch
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.arcade .arcade-style {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.arcade .arcade-style select {
+  min-height: var(--size-button-target);
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-text-primary);
+  border-radius: var(--border-radius-button);
+  background: var(--color-body);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+
+.arcade .arcade-style[hidden] {
+  display: none;
 }
 
 .arcade .arcade-footer {

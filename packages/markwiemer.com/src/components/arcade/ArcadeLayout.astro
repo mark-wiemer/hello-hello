@@ -1,10 +1,12 @@
 ---
 /**
- * @file Shared page shell for Katherine's Arcade: arcade styles and a link back to the arcade home page.
+ * @file Shared page shell for Katherine's Arcade: arcade styles, the saved arcade style,
+ * and a link back to the arcade home page.
  * Styles live in `/arcade-katherine/arcade.css`. The arcade installs as part of the site's own web app.
  */
 import Layout from "@/layouts/Layout.astro";
 import { copy } from "@/scripts/arcade/copy";
+import { ARCADE_STYLES, DEFAULT_STYLE, STYLE_KEY } from "@/scripts/arcade/style";
 
 interface Props {
   pageTitle: string;
@@ -20,6 +22,16 @@ const stylesheets = ["/arcade-katherine/arcade.css", ...(stylesheet ? [styleshee
 ---
 
 <Layout pageTitle={pageTitle} klass="arcade">
+  <script is:inline define:vars={{ fallback: DEFAULT_STYLE, key: STYLE_KEY, styles: ARCADE_STYLES }}>
+    // Apply the saved arcade style before paint; style.ts holds the same rules for later changes
+    let saved = null;
+    try {
+      saved = localStorage.getItem(key);
+    } catch {
+      // Storage is blocked, so keep the default style
+    }
+    document.documentElement.dataset.arcadeStyle = styles.includes(saved) ? saved : fallback;
+  </script>
   {stylesheets.map((href) => <link rel="stylesheet" href={href} />)}
   <slot />
   {
@@ -32,5 +44,6 @@ const stylesheets = ["/arcade-katherine/arcade.css", ...(stylesheet ? [styleshee
 </Layout>
 
 <script>
+  import "../../scripts/arcade/ui/style-picker";
   import "../../scripts/arcade/ui/warm-cache";
 </script>

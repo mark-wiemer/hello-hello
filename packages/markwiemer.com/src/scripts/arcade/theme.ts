@@ -1,21 +1,24 @@
 /**
- * @file Reads the arcade's colors from its CSS file and checks their contrast,
+ * @file Reads each arcade style's colors from its CSS file and checks their contrast,
  * so tests can hold `src/public/arcade-katherine/arcade.css` to WCAG ratios.
  */
 
-/** Arcade colors by role, e.g. `{ muted: "#555555" }`, for one theme. */
+/** Arcade colors by role, e.g. `{ muted: "#555555" }`, for one style and theme. */
 export type Palette = Record<string, string>;
 
 /**
- * Matches `--arcade-<role>-<light|dark>: #rrggbb`.
- * Group 1 is the role, group 2 the theme and group 3 the six hex digits.
+ * Light and dark colors declared in `css` as `--<prefix>-<role>-<light|dark>: #rrggbb`,
+ * with hex in lower case. The prefix picks the style: `arcade` for Default, `bubble-gum` for Bubble Gum.
  */
-const COLOR_PATTERN = /--arcade-([a-z-]+)-(light|dark):\s*#([0-9a-f]{6})\b/gi;
-
-/** Light and dark arcade colors declared in `css`, with hex in lower case. */
-export function parsePalette(css: string): { light: Palette; dark: Palette } {
+export function parsePalette(css: string, prefix = "arcade"): { light: Palette; dark: Palette } {
+  /**
+   * Matches `--<prefix>-<role>-<light|dark>: #rrggbb`.
+   * Group 1 is the role, group 2 the theme and group 3 the six hex digits.
+   * Prefixes are plain lowercase words and hyphens, so they need no escaping.
+   */
+  const pattern = new RegExp(`--${prefix}-([a-z-]+)-(light|dark):\\s*#([0-9a-f]{6})\\b`, "gi");
   const palette = { dark: {} as Palette, light: {} as Palette };
-  for (const [, role, theme, hex] of css.matchAll(COLOR_PATTERN)) {
+  for (const [, role, theme, hex] of css.matchAll(pattern)) {
     palette[theme.toLowerCase() as "light" | "dark"][role] = `#${hex.toLowerCase()}`;
   }
   return palette;
