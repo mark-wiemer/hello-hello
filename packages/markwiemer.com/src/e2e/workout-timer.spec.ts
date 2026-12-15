@@ -67,13 +67,13 @@ test.describe("workout timer", () => {
       "3",
       "2",
       "1",
-      "work, 3",
+      "work 1, 3",
       "2",
       "1",
       "rest, 3",
       "2",
       "1",
-      "work, 3",
+      "work 2, 3",
       "2",
       "1",
       "workout done",
@@ -95,7 +95,7 @@ test.describe("workout timer", () => {
     const cues = await page.evaluate(
       () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
     );
-    expect(cues).toEqual(["work", "3", "2", "1", "workout done"]);
+    expect(cues).toEqual(["work 1", "3", "2", "1", "workout done"]);
   });
 
   test("pause freezes the clock and resume continues it", async ({ page }) => {
@@ -155,7 +155,7 @@ test.describe("workout timer", () => {
     const cues = await page.evaluate(
       () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
     );
-    expect(cues).toEqual(["2", "1", "work, 1", "rest, 2", "1", "work, 1", "workout done"]);
+    expect(cues).toEqual(["2", "1", "work 1, 1", "rest, 2", "1", "work 2, 1", "workout done"]);
   });
 
   test("the rep stepper has large, bounded controls", async ({ page }) => {
@@ -248,8 +248,6 @@ test.describe("workout timer", () => {
     );
     await expect(page.getByLabel("Speak countdown and work/rest cues")).not.toBeChecked();
   });
-
-
 
   test.describe("rep number", () => {
     test.beforeEach(async ({ page }) => {

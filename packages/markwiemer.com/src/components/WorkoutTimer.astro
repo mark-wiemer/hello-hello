@@ -300,6 +300,11 @@ import NumberStepper from "@/components/NumberStepper.astro";
     return `${phase.rep}-${phase.rep + 1}`;
   }
 
+  /** The spoken name of a work or rest phase, e.g. "work 2" or "rest" */
+  function phaseCue(phase: Phase) {
+    return phase.type === "work" ? `work ${phase.rep}` : phase.type;
+  }
+
   function displayPhase(shouldAnnounce: boolean, reps: number) {
     const phase = phases[phaseIndex];
     phaseOutput.textContent =
@@ -312,10 +317,10 @@ import NumberStepper from "@/components/NumberStepper.astro";
 
     if (phase.durationSeconds <= 3 && speechCheckbox.checked) {
       const countdown = Math.ceil(Math.max(0, phaseEndsAt - Date.now()) / 1000);
-      speakCue(`${phase.type}, ${countdown}`);
+      speakCue(`${phaseCue(phase)}, ${countdown}`);
       lastCountdown = countdown;
     } else {
-      speakCue(phase.type);
+      speakCue(phaseCue(phase));
     }
   }
 
