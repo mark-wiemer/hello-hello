@@ -70,3 +70,16 @@ test.describe("site navigation", () => {
     expect(size.height).toBeGreaterThanOrEqual(24);
   });
 });
+
+test.describe("site menu button text", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/glossary");
+  });
+
+  test("uses no breaking spaces", async ({ page }) => {
+    // A regular expression matches the raw text, where a string would treat U+00a0 as a space
+    for (const item of await page.locator("#siteMenu li, #siteMenu button").all()) {
+      await expect.soft(item).not.toHaveText(/ /);
+    }
+  });
+});

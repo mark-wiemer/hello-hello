@@ -8,7 +8,7 @@ export function handleDateFormatToggle() {
   const getStoredFormat = () => localStorage.getItem("dateFormat") || "system";
 
   const updateButton = (format: string) => {
-    if (datetimeFormatToggle) datetimeFormatToggle.textContent = `Dates: ${labels[format]}`;
+    if (datetimeFormatToggle) datetimeFormatToggle.textContent = `Dates:\u00a0${labels[format]}`;
   };
 
   // Initialize button text from current state
