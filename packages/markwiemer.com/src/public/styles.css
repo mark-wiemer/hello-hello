@@ -417,3 +417,21 @@ ul {
   padding-left: 20px;
 }
 /* #endregion Elements */
+
+/* Workout timer: the large rep number beside the progress pie */
+.workout-timer__rep-number {
+  flex-shrink: 0;
+  font-size: clamp(1.75rem, 8vw, 5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+  min-width: 2ch;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Workout timer: an empty share status stays readable by screen readers, but takes no space */
+.workout-timer__share #workout-share-status:empty {
+  position: absolute;
+}

@@ -51,3 +51,16 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Run every game reducer through `createSession` so all moves support undo and redo.
 - Keep user-facing arcade text in `src/scripts/arcade/copy.ts`.
 - Use vanilla HTML, CSS and TypeScript. Don't add UI frameworks.
+
+## Testing gotchas
+
+- Filter e2e runs by path, e.g. `npm run playwright -- e2e/workout-timer`.
+  A bare name can also match a worktree's folder name and run every spec.
+- If `npm run build` fails with `NoImageMetadata`,
+  check whether Git LFS downloaded the images in `src/assets`.
+
+## Workout timer
+
+- Remember settings in `localStorage`. Don't write them to the address bar;
+  offer them as a session link to copy instead.
+- Keep an opened session link in the address until the user changes a setting.

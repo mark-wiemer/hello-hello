@@ -17,5 +17,6 @@
 - Add symbol and file header comments to everything, avoiding "undocumentation"
 - Add CI checks whenever possible, e.g. lint checks for each of these rules, in the relevant subpackage if such checks don't already exist
 - Reflow plaintext on clauses, not just column count. e.g. "We do this, \n and then we do that"
+- Do not add tests for removed copy, e.g. a test that deleted text no longer appears
 - Write one assertion per test. Use soft assertions (e.g. `expect.soft`) only when several checks truly belong together, so one failure doesn't hide the others
 - Always use the Oxford (serial) comma, e.g. "red, white, and blue"
