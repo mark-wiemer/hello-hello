@@ -16,7 +16,7 @@ export function handleThemeToggle() {
   };
 
   const updateButton = (theme: string) => {
-    if (themeToggle) themeToggle.textContent = `Theme:\u00a0${labels[theme]}`;
+    if (themeToggle) themeToggle.textContent = `Theme: ${labels[theme]}`;
   };
 
   // Initialize button text from current state

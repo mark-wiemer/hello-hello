@@ -13,7 +13,7 @@ async function openNavAndGetDateToggle(page: Page) {
 }
 
 const isoRegex = /^\d{4}-\d{2}-\d{2}$/;
-const datetimePrefix = "Dates:\u00a0";
+const datetimePrefix = "Dates: ";
 const system = "System";
 const iso = "ISO";
 const systemLabel = datetimePrefix + system;

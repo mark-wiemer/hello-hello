@@ -108,6 +108,8 @@
   position: fixed;
   top: 0;
   transition: var(--transition-duration-nav);
+  /* Keeps menu text on one line at small widths, including while the menu slides open */
+  white-space: nowrap;
   width: 0;
   z-index: var(--z-index-nav-main);
 
