@@ -81,20 +81,21 @@ import NumberStepper from "@/components/NumberStepper.astro";
 </section>
 
 <script>
+  import {
+    loadSavedQuery,
+    parseSettings,
+    saveQuery,
+    type TimerSettings,
+    withoutSettings,
+    withSettings,
+  } from "@/scripts/workout-timer/settings";
+
   type PhaseType = "prep" | "work" | "rest";
 
   interface Phase {
     type: PhaseType;
     durationSeconds: number;
     rep: number;
-  }
-
-  interface TimerSettings {
-    reps: number;
-    workSeconds: number;
-    prepSeconds: number;
-    setupSeconds: number;
-    speech: boolean;
   }
 
   type TimerState = "ready" | "running" | "paused" | "complete";
@@ -191,74 +192,50 @@ import NumberStepper from "@/components/NumberStepper.astro";
     return { reps, workSeconds, prepSeconds, setupSeconds, speech: speechPreference };
   }
 
-  function readIntegerParameter(value: string | null) {
-    if (value === null || !/^\d+$/.test(value)) return null;
-    const parsed = Number(value);
-    return Number.isSafeInteger(parsed) ? parsed : null;
+  /** Fills the form with whichever settings are given */
+  function applySettings(values: Partial<TimerSettings>) {
+    if (values.reps !== undefined) repsInput.value = String(values.reps);
+    if (values.workSeconds !== undefined) workDurationInput.value = formatTime(values.workSeconds);
+    if (values.prepSeconds !== undefined) prepDurationInput.value = formatTime(values.prepSeconds);
+    if (values.setupSeconds !== undefined) {
+      setupDurationInput.value = formatTime(values.setupSeconds);
+    }
+    if (values.speech !== undefined) {
+      speechPreference = values.speech;
+      if (speechSupported) speechCheckbox.checked = speechPreference;
+    }
   }
 
-  function applySettingsFromUrl() {
-    const url = new URL(window.location.href);
-    let invalidSetting = false;
-    const repsParameter = url.searchParams.get("reps");
-    if (repsParameter !== null) {
-      const reps = readIntegerParameter(repsParameter);
-      if (reps !== null && reps >= Number(repsInput.min) && reps <= Number(repsInput.max)) {
-        repsInput.value = String(reps);
-      } else {
-        invalidSetting = true;
-      }
-    }
+  /**
+   * Applies remembered settings, then any from a session link, and remembers the result.
+   * Returns whether the link held invalid settings.
+   */
+  function restoreSettings() {
+    const saved = loadSavedQuery(() => window.localStorage);
+    applySettings(parseSettings(new URLSearchParams(saved)).settings);
 
-    const applyDurationParameter = (
-      name: string,
-      input: HTMLInputElement,
-      canSkip: boolean,
-    ) => {
-      const parameter = url.searchParams.get(name);
-      if (parameter === null) return;
-      const durationSeconds = readIntegerParameter(parameter);
-      if (
-        durationSeconds !== null &&
-        durationSeconds <= 3599 &&
-        (canSkip || durationSeconds > 0)
-      ) {
-        input.value = formatTime(durationSeconds);
-      } else {
-        invalidSetting = true;
-      }
-    };
-
-    applyDurationParameter("work", workDurationInput, false);
-    applyDurationParameter("prep", prepDurationInput, true);
-    applyDurationParameter("setup", setupDurationInput, true);
-    const speechParameter = url.searchParams.get("speech");
-    if (speechParameter !== null) {
-      if (speechParameter === "0" || speechParameter === "1") {
-        speechPreference = speechParameter === "1";
-        if (speechSupported) speechCheckbox.checked = speechPreference;
-      } else {
-        invalidSetting = true;
-      }
+    const link = parseSettings(new URL(window.location.href).searchParams);
+    applySettings(link.settings);
+    if (Object.keys(link.settings).length > 0) {
+      console.debug("[workout timer] applied a session link", link.settings);
+      const session = getCurrentSettings();
+      if (session) saveQuery(() => window.localStorage, session);
     }
-    return invalidSetting;
+    return link.invalid;
   }
 
-  function updateSavedUrl(session: TimerSettings) {
+  /** Removes a session link's settings from the address, once they no longer match the form */
+  function resetAddress() {
     const url = new URL(window.location.href);
-    url.searchParams.set("reps", String(session.reps));
-    url.searchParams.set("work", String(session.workSeconds));
-    url.searchParams.set("prep", String(session.prepSeconds));
-    url.searchParams.set("setup", String(session.setupSeconds));
-    url.searchParams.set("speech", session.speech ? "1" : "0");
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    const reset = withoutSettings(url);
+    if (reset.search !== url.search) window.history.replaceState(null, "", reset);
+  }
+
+  /** Shows the session link for the current settings, leaving the address alone */
+  function showSessionLink(session: TimerSettings) {
+    const url = withSettings(new URL(window.location.href), session);
     shareUrlInput.value = url.href;
     return url;
-  }
-
-  function syncSavedUrl() {
-    const session = getCurrentSettings();
-    if (session) updateSavedUrl(session);
   }
 
   function validateSettingsForUrl() {
@@ -507,7 +484,11 @@ import NumberStepper from "@/components/NumberStepper.astro";
 
   form.addEventListener("input", () => {
     if (speechSupported) speechPreference = speechCheckbox.checked;
-    syncSavedUrl();
+    const session = getCurrentSettings();
+    if (!session) return;
+    saveQuery(() => window.localStorage, session);
+    resetAddress();
+    showSessionLink(session);
   });
 
   copyUrlButton.addEventListener("click", async () => {
@@ -517,7 +498,7 @@ import NumberStepper from "@/components/NumberStepper.astro";
       return;
     }
 
-    const url = updateSavedUrl(session);
+    const url = showSessionLink(session);
     if (!navigator.clipboard?.writeText) {
       shareUrlInput.focus();
       shareUrlInput.select();
@@ -535,10 +516,11 @@ import NumberStepper from "@/components/NumberStepper.astro";
     }
   });
 
-  if (applySettingsFromUrl()) {
+  if (restoreSettings()) {
     shareStatus.textContent = "Some saved settings were invalid and ignored.";
   }
-  syncSavedUrl();
+  const restored = getCurrentSettings();
+  if (restored) showSessionLink(restored);
 </script>
 
 <style>

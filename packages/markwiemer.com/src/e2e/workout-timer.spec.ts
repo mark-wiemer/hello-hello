@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 test.describe("workout timer", () => {
   test.describe.configure({ timeout: 10000 });
@@ -330,4 +330,75 @@ test.describe("workout timer", () => {
       await expect(page.getByText(text)).toHaveCount(0);
     });
   }
+
+  test.describe("remembered settings", () => {
+    const reps = (page: Page) => page.getByLabel("Reps", { exact: true });
+    // Asked of the page itself: page.url() can lag behind history.replaceState
+    const path = (page: Page) => page.evaluate(() => location.pathname + location.search);
+
+    test("a plain visit leaves the address alone", async ({ page }) => {
+      expect(await path(page)).toBe("/misc/");
+    });
+
+    test("changing a setting leaves the address alone", async ({ page }) => {
+      await reps(page).fill("6");
+      expect(await path(page)).toBe("/misc/");
+    });
+
+    test("reloading restores typed settings", async ({ page }) => {
+      await reps(page).fill("6");
+      await page.reload();
+      await expect(reps(page)).toHaveValue("6");
+    });
+
+    test("returning later restores a stepper change", async ({ page }) => {
+      await page.getByRole("button", { name: "Increase reps" }).click();
+      await page.goto("/");
+      await page.goto("/misc/");
+      await expect(reps(page)).toHaveValue("19");
+    });
+
+    test("a session link overrides saved settings", async ({ page }) => {
+      await reps(page).fill("6");
+      await page.goto("/misc/?reps=3");
+      await expect(reps(page)).toHaveValue("3");
+    });
+
+    test("a session link stays in the address", async ({ page }) => {
+      await page.goto("/misc/?reps=3");
+      expect(await path(page)).toBe("/misc/?reps=3");
+    });
+
+    test("changing a setting resets a session link's address", async ({ page }) => {
+      await page.goto("/misc/?reps=3");
+      await reps(page).fill("7");
+      expect(await path(page)).toBe("/misc/");
+    });
+
+    test("resetting the address keeps other parameters", async ({ page }) => {
+      await page.goto("/misc/?reps=3&other=1");
+      await page.getByRole("button", { name: "Increase reps" }).click();
+      expect(await path(page)).toBe("/misc/?other=1");
+    });
+
+    test("opening a session link again replaces later changes", async ({ page }) => {
+      await page.goto("/misc/?reps=3");
+      await reps(page).fill("7");
+      await page.goto("/misc/?reps=3");
+      await expect(reps(page)).toHaveValue("3");
+    });
+
+    test("settings from a session link are remembered", async ({ page }) => {
+      await page.goto("/misc/?reps=3");
+      await page.goto("/misc/");
+      await expect(reps(page)).toHaveValue("3");
+    });
+
+    test("a change made after opening a session link survives a reload", async ({ page }) => {
+      await page.goto("/misc/?reps=3");
+      await reps(page).fill("7");
+      await page.reload();
+      await expect(reps(page)).toHaveValue("7");
+    });
+  });
 });
