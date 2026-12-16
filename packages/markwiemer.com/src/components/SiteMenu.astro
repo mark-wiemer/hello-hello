@@ -1,4 +1,8 @@
 ---
+import { handleDateFormatToggle } from "@/scripts/site-menu/handle-date-format-toggle";
+import { handleThemeToggle } from "@/scripts/site-menu/handle-theme-toggle";
+import { inlineScript } from "@/scripts/inline";
+import { handleNavToggle } from "@/scripts/site-menu/handle-nav-toggle";
 import NavEntry from "@/components/NavEntry.astro";
 ---
 
@@ -40,94 +44,13 @@ import NavEntry from "@/components/NavEntry.astro";
         text="Website source"
       />
     </ul>
-    <script is:inline data-notes="handle nav toggle">
-      const toggleButton = document.querySelector("#toggleMenu");
-      const siteMenu = document.querySelector("#siteMenu");
-      toggleButton?.addEventListener("click", () => {
-        if (toggleButton.getAttribute("aria-expanded") === "true") {
-          toggleButton.setAttribute("aria-expanded", "false");
-          siteMenu.setAttribute("inert", "");
-          document.body.classList.remove("nav-open");
-          return;
-        } else {
-          toggleButton.setAttribute("aria-expanded", "true");
-          siteMenu.removeAttribute("inert");
-          document.body.classList.add("nav-open");
-        }
-      });
-    </script>
+    <script is:inline data-notes="handle nav toggle" set:html={inlineScript(handleNavToggle)} />
   </nav>
   <h2>Settings</h2>
   <button id="themeToggle" class="toggle" aria-live="polite">Error</button>
-  <script is:inline data-notes="handle theme toggle">
-    (() => {
-      const themeToggle = document.querySelector("#themeToggle");
-      const themes = ["system", "light", "dark"];
-      const labels = { system: "System", light: "Light", dark: "Dark" };
-
-      const getStoredTheme = () => localStorage.getItem("theme") || "system";
-
-      const applyTheme = (theme) => {
-        if (theme === "system") {
-          document.documentElement.removeAttribute("data-theme");
-        } else {
-          document.documentElement.setAttribute("data-theme", theme);
-        }
-      };
-
-      const updateButton = (theme) => {
-        if (themeToggle) themeToggle.textContent = `Theme: ${labels[theme]}`;
-      };
-
-      // Initialize button text from current state
-      const current = getStoredTheme();
-      updateButton(current);
-
-      themeToggle?.addEventListener("click", () => {
-        const current = getStoredTheme();
-        const nextIndex = (themes.indexOf(current) + 1) % themes.length;
-        const next = themes[nextIndex];
-        if (next === "system") {
-          localStorage.removeItem("theme");
-        } else {
-          localStorage.setItem("theme", next);
-        }
-        applyTheme(next);
-        updateButton(next);
-      });
-    })();
-  </script>
+  <script is:inline data-notes="handle theme toggle" set:html={inlineScript(handleThemeToggle)} />
 
   <button id="datetimeFormatToggle" class="toggle" aria-live="polite">Error</button>
   <!-- RE de-duping: https://github.com/mark-wiemer/hello-hello/issues/113 -->
-  <script is:inline data-notes="handle date format toggle">
-    (() => {
-      const datetimeFormatToggle = document.querySelector("#datetimeFormatToggle");
-      const formats = ["system", "iso"];
-      const labels = { system: "System", iso: "ISO" };
-
-      const getStoredFormat = () => localStorage.getItem("dateFormat") || "system";
-
-      const updateButton = (format) => {
-        if (datetimeFormatToggle) datetimeFormatToggle.textContent = `Dates: ${labels[format]}`;
-      };
-
-      // Initialize button text from current state
-      const current = getStoredFormat();
-      updateButton(current);
-
-      datetimeFormatToggle?.addEventListener("click", () => {
-        const current = getStoredFormat();
-        const nextIndex = (formats.indexOf(current) + 1) % formats.length;
-        const next = formats[nextIndex];
-        if (next === "system") {
-          localStorage.removeItem("dateFormat");
-        } else {
-          localStorage.setItem("dateFormat", next);
-        }
-        updateButton(next);
-        window.dispatchEvent(new Event("dateformat-changed"));
-      });
-    })();
-  </script>
+  <script is:inline data-notes="handle date format toggle" set:html={inlineScript(handleDateFormatToggle)} />
 </div>

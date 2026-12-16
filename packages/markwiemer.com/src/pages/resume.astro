@@ -1,4 +1,6 @@
 ---
+import { inlineScript } from "@/scripts/inline";
+import { equalizeColophonWidths } from "@/scripts/resume/equalize-colophon-widths";
 import Layout from "@/layouts/Layout.astro";
 import "@/assets/resume.css";
 
@@ -105,25 +107,7 @@ const projects: ProjectEntry[] = [
 ];
 ---
 
-<script define:vars={{ id: colophonId }} is:inline>
-  function equalizeColophonElWidths() {
-    const left = document.getElementById(`${id}-left`);
-    const right = document.getElementById(`${id}-right`);
-    if (!left || !right) return;
-
-    // Reset widths to auto to measure natural sizes
-    left.style.width = "auto";
-    right.style.width = "auto";
-
-    // add a 2px buffer to prevent wrapping
-    const maxWidth = Math.max(left.offsetWidth, right.offsetWidth) + 2;
-    left.style.width = `${maxWidth}px`;
-    right.style.width = `${maxWidth}px`;
-  }
-
-  document.addEventListener("DOMContentLoaded", equalizeColophonElWidths);
-  window.addEventListener("resize", equalizeColophonElWidths);
-</script>
+<script is:inline data-notes="equalize colophon widths" set:html={inlineScript(equalizeColophonWidths, colophonId)} />
 
 <Layout pageTitle="Resume" klass="resume" customHeading>
   <h1>Mark Wiemer</h1>
