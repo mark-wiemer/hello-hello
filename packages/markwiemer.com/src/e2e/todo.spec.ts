@@ -632,6 +632,43 @@ test.describe("todo app", () => {
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
   });
 
+  test("makes only the grip draggable so task text stays selectable", async ({ page }) => {
+    await createTask(page, "Selectable task");
+
+    const draggable = await page.evaluate(() => {
+      const row = document.querySelector<HTMLTableRowElement>(
+        "#todo-active-table tbody tr[data-task-id]",
+      );
+      const grip = row?.querySelector<HTMLElement>(".drag-handle");
+      return { row: row?.draggable, grip: grip?.draggable };
+    });
+
+    expect(draggable).toEqual({ row: false, grip: true });
+  });
+
+  test("shows a hand cursor over the grip", async ({ page }) => {
+    await createTask(page, "Grabbable task");
+
+    await expect(page.locator("#todo-active-table .drag-handle")).toHaveCSS("cursor", "grab");
+  });
+
+  test("leaves equal blank space on both sides of the grip", async ({ page }) => {
+    await createTask(page, "Spaced task");
+
+    const difference = await page
+      .locator("#todo-active-table tbody td")
+      .first()
+      .evaluate((cell) => {
+        const grip = cell.querySelector(".drag-handle")!.getBoundingClientRect();
+        const button = cell.querySelector("button")!.getBoundingClientRect();
+        const left = grip.left - cell.getBoundingClientRect().left;
+        return Math.abs(left - (button.left - grip.right));
+      });
+
+    // Collapsed table borders put half a pixel of border inside the cell's bounds.
+    expect(difference).toBeLessThan(1);
+  });
+
   test("shows a visible drop marker before the row where a task will land", async ({ page }) => {
     await createTask(page, "First task");
     await createTask(page, "Second task");
@@ -969,7 +1006,7 @@ test.describe("todo app", () => {
     const secondTask = page
       .locator("#todo-active-table tbody tr")
       .filter({ hasText: "Second task" });
-    await firstTask.dragTo(secondTask, { targetPosition: { x: 4, y: 2 } });
+    await firstTask.locator(".drag-handle").dragTo(secondTask, { targetPosition: { x: 4, y: 2 } });
     await expect(page.locator("#todo-active-table tbody tr").nth(0)).toContainText("First task");
   });
 });
