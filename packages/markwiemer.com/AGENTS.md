@@ -44,8 +44,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Avoid passive voice
 - Avoid overspecifying things like "for this tab" or "for this browser."
 - Prefix every displayed error with `Something went wrong: `
-- Use non-breaking spaces in site menu button and link text, written as `\u00a0` in source.
-  `npm run check:nbsp` rejects the literal character.
+- Write site menu text with normal spaces. CSS keeps it from wrapping.
 
 ## Katherine's Arcade
 

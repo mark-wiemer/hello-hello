@@ -71,15 +71,29 @@ test.describe("site navigation", () => {
   });
 });
 
-test.describe("site menu button text", () => {
+test.describe("site menu text", () => {
   test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
     await page.goto("/glossary");
   });
 
-  test("uses no breaking spaces", async ({ page }) => {
-    // A regular expression matches the raw text, where a string would treat U+00a0 as a space
+  // The closed menu has no width, so any text that can wrap does
+  test("never wraps", async ({ page }) => {
     for (const item of await page.locator("#siteMenu li, #siteMenu button").all()) {
-      await expect.soft(item).not.toHaveText(/ /);
+      const lines = await item.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+      });
+      expect.soft(lines, await item.innerText()).toBe(1);
     }
+  });
+
+  test("fits in the open menu", async ({ page }) => {
+    await page.locator("#toggleMenu").click();
+    const menu = page.locator("#siteMenu");
+    await expect
+      .poll(() => menu.evaluate((element) => element.scrollWidth - element.clientWidth))
+      .toBeLessThanOrEqual(0);
   });
 });
