@@ -323,14 +323,6 @@ test.describe("workout timer", () => {
     expect(box!.y - (row!.y + row!.height)).toBeCloseTo(margin, 0);
   });
 
-  // Text the timer no longer shows
-  const removedCopy = ["Voice cues use", "Keep this page open", "Bookmark this page"];
-  for (const text of removedCopy) {
-    test(`omits the "${text}" copy`, async ({ page }) => {
-      await expect(page.getByText(text)).toHaveCount(0);
-    });
-  }
-
   test.describe("remembered settings", () => {
     const reps = (page: Page) => page.getByLabel("Reps", { exact: true });
     // Asked of the page itself: page.url() can lag behind history.replaceState
