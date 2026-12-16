@@ -652,6 +652,23 @@ test.describe("todo app", () => {
     await expect(page.locator("#todo-active-table .drag-handle")).toHaveCSS("cursor", "grab");
   });
 
+  test("leaves equal blank space on both sides of the grip", async ({ page }) => {
+    await createTask(page, "Spaced task");
+
+    const difference = await page
+      .locator("#todo-active-table tbody td")
+      .first()
+      .evaluate((cell) => {
+        const grip = cell.querySelector(".drag-handle")!.getBoundingClientRect();
+        const button = cell.querySelector("button")!.getBoundingClientRect();
+        const left = grip.left - cell.getBoundingClientRect().left;
+        return Math.abs(left - (button.left - grip.right));
+      });
+
+    // Collapsed table borders put half a pixel of border inside the cell's bounds.
+    expect(difference).toBeLessThan(1);
+  });
+
   test("shows a visible drop marker before the row where a task will land", async ({ page }) => {
     await createTask(page, "First task");
     await createTask(page, "Second task");
