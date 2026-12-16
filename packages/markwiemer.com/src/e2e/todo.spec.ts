@@ -646,6 +646,12 @@ test.describe("todo app", () => {
     expect(draggable).toEqual({ row: false, grip: true });
   });
 
+  test("shows a hand cursor over the grip", async ({ page }) => {
+    await createTask(page, "Grabbable task");
+
+    await expect(page.locator("#todo-active-table .drag-handle")).toHaveCSS("cursor", "grab");
+  });
+
   test("shows a visible drop marker before the row where a task will land", async ({ page }) => {
     await createTask(page, "First task");
     await createTask(page, "Second task");
