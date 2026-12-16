@@ -231,14 +231,12 @@ async function startTone(): Promise<void> {
   updateControls();
   clearError();
 
-  let context: AudioContext | null = null;
-
   try {
     if (typeof window.AudioContext !== "function") {
       throw new Error("This browser does not support Web Audio.");
     }
 
-    context = new window.AudioContext();
+    const context = new window.AudioContext();
     audioContext = context;
     volumeGain = context.createGain();
     volumeGain.gain.value = getOutputGain();
