@@ -42,6 +42,7 @@ E2E: `npm run e2e:auth` starts all three servers and runs [`src/e2e/auth`](../sr
    - Post logout URIs: `http://localhost:4321/`, `https://markwiemer.com/`
    - Turn on **Development Mode** to allow the `http://localhost` URIs
    - Token settings: **Auth Token Type** `JWT`
+   - Grant types: tick **Refresh Token**, so users stay logged in after the access token expires
 1. Login settings ([docs](https://zitadel.com/docs/guides/manage/console/default-settings)):
    - Allow user registration
    - **Force MFA for local authenticated users**
