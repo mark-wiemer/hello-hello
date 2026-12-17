@@ -373,6 +373,25 @@ test.describe("todo app", () => {
     await expect(page.getByRole("button", { name: "Edit task: Review report" })).toBeFocused();
   });
 
+  test("focuses the next task's delete button after deleting a task", async ({ page }) => {
+    await createTask(page, "First task");
+    await createTask(page, "Second task");
+
+    await page.getByRole("button", { name: "Delete task: First task" }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Delete task: Second task" })).toBeFocused();
+  });
+
+  test("focuses New task after deleting the last task", async ({ page }) => {
+    await createTask(page, "Only task");
+
+    await page.getByRole("button", { name: "Delete task: Only task" }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "New task" })).toBeFocused();
+  });
+
   test("keeps the scroll position when deleting a task", async ({ page }) => {
     // Short enough that the New task button starts below the fold
     await page.setViewportSize({ width: 1280, height: 400 });
