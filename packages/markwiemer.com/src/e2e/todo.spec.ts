@@ -363,6 +363,50 @@ test.describe("todo app", () => {
       .toBe("[]");
   });
 
+  test("returns focus to the edit button after saving an edit", async ({ page }) => {
+    await createTask(page, "Write report");
+
+    await page.getByRole("button", { name: "Edit task: Write report" }).click();
+    await page.getByLabel("Title", { exact: true }).fill("Review report");
+    await page.getByRole("button", { name: "Save task" }).click();
+
+    await expect(page.getByRole("button", { name: "Edit task: Review report" })).toBeFocused();
+  });
+
+  test("focuses the next task's delete button after deleting a task", async ({ page }) => {
+    await createTask(page, "First task");
+    await createTask(page, "Second task");
+
+    await page.getByRole("button", { name: "Delete task: First task" }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Delete task: Second task" })).toBeFocused();
+  });
+
+  test("focuses New task after deleting the last task", async ({ page }) => {
+    await createTask(page, "Only task");
+
+    await page.getByRole("button", { name: "Delete task: Only task" }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "New task" })).toBeFocused();
+  });
+
+  test("keeps the scroll position when deleting a task", async ({ page }) => {
+    // Short enough that the New task button starts below the fold
+    await page.setViewportSize({ width: 1280, height: 400 });
+    for (let taskNumber = 1; taskNumber <= 12; taskNumber++) {
+      await createTask(page, `Task ${taskNumber}`);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+
+    await page.getByRole("button", { name: "Delete task: Task 1", exact: true }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.locator("#todo-active-table tbody tr")).toHaveCount(11);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test("closes the task dialog with mouse and keyboard controls", async ({ page }) => {
     const newTaskButton = page.getByRole("button", { name: "New task" });
     const taskDialog = page.getByRole("dialog", { name: "New task" });
