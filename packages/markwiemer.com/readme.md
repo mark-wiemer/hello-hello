@@ -27,6 +27,8 @@ set `E2E_PORT` to its port, e.g. `npx cross-env E2E_PORT=4321 npm run e2e`.
 
 ## Hosting tools
 
+See [admin.md](./admin.md) for how to manage each external service.
+
 - [GitHub Pages](../github/pages/readme.md)
 - [Namecheap](https://www.namecheap.com/)
 
