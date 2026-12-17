@@ -128,6 +128,10 @@ const dialogs = createTodoDialogs(
       if (taskId) {
         tasks = tasks.map((task) => (task.id === taskId ? { ...task, title, recurrence } : task));
         saveTasks(fillTodoCopy(todoCopy.status.updatedTask, { title }));
+        // The re-render replaced the edit button the dialog would have returned focus to
+        document
+          .querySelector<HTMLButtonElement>(`button[data-edit-task-id="${taskId}"]`)
+          ?.focus({ preventScroll: true });
       } else {
         tasks.push({
           id: crypto.randomUUID(),

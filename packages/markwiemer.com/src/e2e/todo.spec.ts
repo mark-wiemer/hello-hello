@@ -363,6 +363,16 @@ test.describe("todo app", () => {
       .toBe("[]");
   });
 
+  test("returns focus to the edit button after saving an edit", async ({ page }) => {
+    await createTask(page, "Write report");
+
+    await page.getByRole("button", { name: "Edit task: Write report" }).click();
+    await page.getByLabel("Title", { exact: true }).fill("Review report");
+    await page.getByRole("button", { name: "Save task" }).click();
+
+    await expect(page.getByRole("button", { name: "Edit task: Review report" })).toBeFocused();
+  });
+
   test("keeps the scroll position when deleting a task", async ({ page }) => {
     // Short enough that the New task button starts below the fold
     await page.setViewportSize({ width: 1280, height: 400 });

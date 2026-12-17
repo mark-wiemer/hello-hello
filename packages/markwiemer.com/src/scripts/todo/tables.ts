@@ -35,13 +35,14 @@ export function createTodoTableRenderer({
     label: string,
     onClick: () => void,
     ariaLabel = label,
-  ): void {
+  ): HTMLButtonElement {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
     button.setAttribute("aria-label", ariaLabel);
     button.addEventListener("click", onClick);
     parent.append(button);
+    return button;
   }
 
   function createCompletionCell(task: TodoTask): HTMLTableCellElement {
@@ -85,12 +86,14 @@ export function createTodoTableRenderer({
         fillTodoCopy(todoCopy.aria.unsnoozeTask, { title: task.title }),
       );
     }
-    appendButton(
+    const editButton = appendButton(
       actions,
       todoCopy.table.actions.edit,
       () => onEdit(task),
       fillTodoCopy(todoCopy.aria.editTask, { title: task.title }),
     );
+    // Lets the page find this button again after a re-render, to restore focus
+    editButton.dataset.editTaskId = task.id;
     appendButton(
       actions,
       todoCopy.table.actions.delete,
