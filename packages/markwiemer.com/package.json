@@ -46,5 +46,8 @@
     "eslint-plugin-package-json": "^0.91.1",
     "globals": "^17.5.0",
     "typescript-eslint": "^8.59.0"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }
