@@ -2,18 +2,8 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import process from "node:process";
 
-import { runTasks, summarize, type Task } from "./run-tasks.ts";
-
-/** Package scripts to run. Add new validations here. */
-const tasks: Task[] = [
-  { name: "check:conflict-markers" },
-  { name: "check:inline-scripts" },
-  // Waits for the build because both write under `.astro/`
-  { name: "test:ci", needs: ["build"] },
-  { name: "build" },
-  { name: "e2e:install" },
-  { name: "e2e", needs: ["build", "e2e:install"] },
-];
+import { runTasks, summarize } from "./run-tasks.ts";
+import { tasks } from "./validate-tasks.ts";
 
 /** Output so far of each task that is still running, by task name */
 const runningOutput = new Map<string, Buffer[]>();
