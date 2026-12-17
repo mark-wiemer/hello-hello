@@ -151,7 +151,8 @@ export function createTodoDialogs(
     deletingTaskId = null;
     deleteDialog.close();
     callbacks.onDeleteTask(taskId);
-    focusAfterDelete.focus();
+    // The target can be below the table, so don't let focusing it scroll the page
+    focusAfterDelete.focus({ preventScroll: true });
   });
 
   return { openTask, openDelete };
