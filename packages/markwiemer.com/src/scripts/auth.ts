@@ -3,6 +3,7 @@
 // https://github.com/authts/oidc-client-ts
 import { UserManager, WebStorageStateStore, type User } from "oidc-client-ts";
 import { PUBLIC_OIDC_AUTHORITY, PUBLIC_OIDC_CLIENT_ID } from "astro:env/client";
+import { oidcScope } from "@/utils/auth";
 
 export const callbackPath = "/auth/callback";
 
@@ -17,17 +18,40 @@ export function getUserManager(): UserManager {
     client_id: PUBLIC_OIDC_CLIENT_ID,
     redirect_uri: `${location.origin}${callbackPath}`,
     post_logout_redirect_uri: `${location.origin}/`,
-    scope: "openid profile email",
+    scope: oidcScope,
+    // Renews the access token shortly before it expires, with the refresh token when there is one
+    // https://authts.github.io/oidc-client-ts/interfaces/UserManagerSettings.html#automaticsilentrenew
+    automaticSilentRenew: true,
     // Keep the session across tabs and page loads
     userStore: new WebStorageStateStore({ store: localStorage }),
   });
   return userManager;
 }
 
-/** Current non-expired user, or null */
+/** Shared refresh, so callers on one page don't spend the same refresh token twice */
+let refreshing: Promise<User | null> | undefined;
+
+/**
+ * Current non-expired user, or null.
+ * Uses the refresh token when the access token expired while the page was closed or asleep.
+ */
 export async function getUser(): Promise<User | null> {
-  const user = await getUserManager().getUser();
-  return user && !user.expired ? user : null;
+  const manager = getUserManager();
+  const user = await manager.getUser();
+  if (!user) return null;
+  if (!user.expired) return user;
+  if (!user.refresh_token) return null;
+  refreshing ??= manager
+    .signinSilent()
+    .catch(async (error: unknown) => {
+      console.warn("[auth] Refresh failed, logging out locally", error);
+      await manager.removeUser();
+      return null;
+    })
+    .finally(() => {
+      refreshing = undefined;
+    });
+  return refreshing;
 }
 
 export async function logIn(): Promise<void> {
