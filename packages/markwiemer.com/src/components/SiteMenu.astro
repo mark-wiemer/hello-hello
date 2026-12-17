@@ -4,6 +4,8 @@ import { handleThemeToggle } from "@/scripts/site-menu/handle-theme-toggle";
 import { inlineScript } from "@/scripts/inline";
 import { handleNavToggle } from "@/scripts/site-menu/handle-nav-toggle";
 import NavEntry from "@/components/NavEntry.astro";
+import ProfileSection from "@/components/ProfileSection.astro";
+import { PUBLIC_AUTH_ENABLED } from "astro:env/client";
 ---
 
 <button
@@ -44,6 +46,7 @@ import NavEntry from "@/components/NavEntry.astro";
     </ul>
     <script is:inline data-notes="handle nav toggle" set:html={inlineScript(handleNavToggle)} />
   </nav>
+  {PUBLIC_AUTH_ENABLED && <ProfileSection />}
   <h2>Settings</h2>
   <button id="themeToggle" class="toggle" aria-live="polite">Error</button>
   <script is:inline data-notes="handle theme toggle" set:html={inlineScript(handleThemeToggle)} />

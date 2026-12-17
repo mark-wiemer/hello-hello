@@ -18,6 +18,10 @@ o
 
 `o` while the `dev` script is running prompts Vite to **o**pen a browser tab with your page.
 
+## User accounts
+
+See [docs/accounts.md](./docs/accounts.md).
+
 ## End-to-end tests
 
 `npm run e2e:ci` builds the site and serves it on a free port,
