@@ -94,12 +94,14 @@ export function createTodoTableRenderer({
     );
     // Lets the page find this button again after a re-render, to restore focus
     editButton.dataset.editTaskId = task.id;
-    appendButton(
+    const deleteButton = appendButton(
       actions,
       todoCopy.table.actions.delete,
       () => onDelete(task),
       fillTodoCopy(todoCopy.aria.deleteTask, { title: task.title }),
     );
+    // Lets the page find the next task's delete button to restore focus after a delete
+    deleteButton.dataset.deleteTaskId = task.id;
     return actions;
   }
 

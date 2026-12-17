@@ -21,7 +21,6 @@ interface TodoDialogElements {
   deleteMessage: HTMLParagraphElement;
   cancelDeleteButton: HTMLButtonElement;
   confirmDeleteButton: HTMLButtonElement;
-  focusAfterDelete: HTMLElement;
 }
 
 interface TodoDialogCallbacks {
@@ -52,7 +51,6 @@ export function createTodoDialogs(
     deleteMessage,
     cancelDeleteButton,
     confirmDeleteButton,
-    focusAfterDelete,
   } = elements;
   let editingTaskId: string | null = null;
   let deletingTaskId: string | null = null;
@@ -151,8 +149,6 @@ export function createTodoDialogs(
     deletingTaskId = null;
     deleteDialog.close();
     callbacks.onDeleteTask(taskId);
-    // The target can be below the table, so don't let focusing it scroll the page
-    focusAfterDelete.focus({ preventScroll: true });
   });
 
   return { openTask, openDelete };
