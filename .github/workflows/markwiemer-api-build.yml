@@ -26,3 +26,6 @@ jobs:
         run: npm ci
       - name: Run validate:ci
         run: npm run validate:ci
+      # Checks cloudflare.config.ts without credentials, https://developers.cloudflare.com/cf/ci/
+      - name: Dry-run deploy
+        run: npx cf deploy --dry-run
