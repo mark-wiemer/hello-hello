@@ -34,3 +34,19 @@ and the API only for automation.
   is the closest thing.
 - Note: a custom API domain such as `api.markwiemer.com` on Cloudflare requires
   moving DNS from Namecheap to Cloudflare (see below).
+
+## Zitadel: accounts, login, and 2FA
+
+Status: planned in [PR 208](https://github.com/mark-wiemer/hello-hello/pull/208), not yet live.
+
+- What: [Zitadel Cloud](https://zitadel.com/docs) is the OIDC provider. It hosts sign-up,
+  login, and MFA, and issues the JWT access tokens the API checks.
+- Best way: **website** (Zitadel Console) for the one-time setup of the project, app,
+  redirect URIs, and login policy. See `docs/accounts.md` in PR 208 for the exact settings.
+- Infrastructure as code: the [Terraform provider](https://zitadel.com/docs/guides/manage/terraform-provider)
+  if the setup ever needs to be reproducible.
+- API: [Zitadel APIs](https://zitadel.com/docs/apis/introduction) (REST and gRPC),
+  e.g. to script user admin.
+- No CLI for Zitadel Cloud. The [`zitadel` CLI](https://zitadel.com/docs/self-hosting/manage/cli/overview)
+  is only for self-hosting.
+- Local dev doesn't touch Zitadel: `npm run mock-idp` serves a mock OIDC provider.
