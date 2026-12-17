@@ -21,3 +21,16 @@ and the API only for automation.
   also callable as `gh api`.
 - Config: [`markwiemer.com-deploy.yml`](../../.github/workflows/markwiemer.com-deploy.yml)
   (daily, or on demand), [`markwiemer.com-build.yml`](../../.github/workflows/markwiemer.com-build.yml).
+
+## Namecheap: domain registrar and DNS
+
+- What: registers `markwiemer.com` and points it at GitHub Pages.
+- Best way: **website** ([Domain List > Manage > Advanced DNS](https://www.namecheap.com/support/knowledgebase/article.aspx/9739/2208/how-to-connect-a-domain-to-a-server-or-hosting/)).
+  DNS changes are rare, so the dashboard is simplest.
+- API: the [Namecheap API](https://www.namecheap.com/support/api/intro/) needs a whitelisted IPv4 address,
+  and the account must [qualify](https://www.namecheap.com/support/knowledgebase/article.aspx/9739/63/api-faq/)
+  (20+ domains, $50+ balance, or $50+ spent in 2 years). There's no official CLI;
+  the [Terraform provider](https://www.namecheap.com/support/knowledgebase/article.aspx/10502/2208/namecheap-terraform-provider)
+  is the closest thing.
+- Note: a custom API domain such as `api.markwiemer.com` on Cloudflare requires
+  moving DNS from Namecheap to Cloudflare (see below).
