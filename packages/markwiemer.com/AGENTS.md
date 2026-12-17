@@ -44,7 +44,6 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Avoid passive voice
 - Avoid overspecifying things like "for this tab" or "for this browser."
 - Prefix every displayed error with `Something went wrong: `
-- Write site menu text with normal spaces. CSS keeps it from wrapping.
 
 ## Katherine's Arcade
 
