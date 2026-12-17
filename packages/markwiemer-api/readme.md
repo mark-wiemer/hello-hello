@@ -2,7 +2,9 @@
 
 API for [markwiemer.com](../markwiemer.com/readme.md) user data, starting with todo sync.
 [Cloudflare Workers](https://developers.cloudflare.com/workers/) +
-[D1](https://developers.cloudflare.com/d1/) + [Hono](https://hono.dev).
+[D1](https://developers.cloudflare.com/d1/) + [Hono](https://hono.dev),
+configured in [`cloudflare.config.ts`](cloudflare.config.ts) for the
+[`cf` CLI](https://developers.cloudflare.com/cf/).
 
 ## Design
 
@@ -32,11 +34,12 @@ Start the mock IdP from `../markwiemer.com` with `npm run mock-idp`.
 ## Cloudflare setup (one time)
 
 1. Create a Cloudflare account
-1. `npx wrangler d1 create markwiemer-todo` and copy the `database_id` into
-   [`wrangler.jsonc`](wrangler.jsonc)
-1. Fill in the `REPLACE-ME` values in `wrangler.jsonc` from Zitadel:
+1. Create the D1 database `markwiemer-todo` and put its ID in
+   [`cloudflare.config.ts`](cloudflare.config.ts) and the deploy workflow (done)
+1. Fill in the `REPLACE-ME` values in `cloudflare.config.ts` from Zitadel:
    issuer URL, JWKS URL (`<issuer>/oauth/v2/keys`), and project ID (access token audience)
 1. Create an API token with **Workers Scripts: Edit** and **D1: Edit**
+   ([`cf` in CI](https://developers.cloudflare.com/cf/ci/))
 1. Add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 1. Run the "markwiemer-api - Deploy" workflow
 1. Optional: a custom domain such as `api.markwiemer.com` needs the domain's DNS on Cloudflare.
