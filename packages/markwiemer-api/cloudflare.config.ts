@@ -53,7 +53,7 @@ export default defineConfig((ctx) => {
             ALLOWED_ORIGINS: bindings.text("https://markwiemer.com"),
             DB: bindings.d1({
               name: "markwiemer-todo",
-              id: "00000000-0000-0000-0000-000000000000",
+              id: "8844de60-cb5a-4942-afef-cf506343bf8e",
             }),
             RATE_LIMITER: bindings.rateLimit({
               namespace: "1001",
