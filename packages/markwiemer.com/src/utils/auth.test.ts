@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { getDisplayName } from "./auth";
+import { getDisplayName, oidcScope } from "./auth";
 
 describe("getDisplayName", () => {
   test.each([
@@ -11,5 +11,11 @@ describe("getDisplayName", () => {
     [{}, "friend"],
   ])("%o -> %s", (profile, expected) => {
     expect(getDisplayName(profile)).toBe(expected);
+  });
+});
+
+describe("oidcScope", () => {
+  test("asks for a refresh token", () => {
+    expect(oidcScope.split(" ")).toEqual(["openid", "profile", "email", "offline_access"]);
   });
 });
