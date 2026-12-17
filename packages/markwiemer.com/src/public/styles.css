@@ -136,6 +136,13 @@
   color: var(--color-text-primary);
 }
 
+/* Keeps menu text on one line at small widths, including while the menu slides open.
+   Set on each item so the buttons themselves can still wrap onto separate lines. */
+#siteMenu li,
+#siteMenu button {
+  white-space: nowrap;
+}
+
 body.nav-open #siteMenu {
   width: var(--width-nav-open);
   border-right: 1px solid var(--color-text-primary);

@@ -37,11 +37,9 @@ import NavEntry from "@/components/NavEntry.astro";
     <ul aria-label="External links">
       <NavEntry href="https://ahkpp.com" text="AHK++" />
       <NavEntry href="https://mochajs.org" text="Mocha" />
-      <!-- invisible char U+00a0 is non-breaking space -->
-      <!-- https://en.wikipedia.org/wiki/Non-breaking_space -->
       <NavEntry
         href="https://github.com/mark-wiemer/hello-hello/tree/main/packages/markwiemer.com"
-        text="Website source"
+        text="Website source"
       />
     </ul>
     <script is:inline data-notes="handle nav toggle" set:html={inlineScript(handleNavToggle)} />
