@@ -79,6 +79,13 @@ Set these in the repo's **Settings > Secrets and variables > Actions**
 - `APP_PRIVATE_KEY`: that app's private key (the whole `.pem` file).
   Generate one on the same page under **Private keys**
   ([GitHub docs](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps)).
+- `CLOUDFLARE_API_TOKEN`: lets the `markwiemer-api` deploy workflow publish the Worker and run D1 migrations.
+  Create it in the Cloudflare dashboard under **My Profile > API Tokens**
+  with **Workers Scripts: Edit** and **D1: Edit**, limited to this account
+  ([Cloudflare docs](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)).
+- `CLOUDFLARE_ACCOUNT_ID`: copy it from **Workers & Pages > Account Details**,
+  or press `Ctrl+K` and search `Copy account ID`
+  ([Cloudflare docs](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/)).
 
 ## Commit messages
 
