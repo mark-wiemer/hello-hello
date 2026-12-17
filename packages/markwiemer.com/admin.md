@@ -50,3 +50,23 @@ Status: planned in [PR 208](https://github.com/mark-wiemer/hello-hello/pull/208)
 - No CLI for Zitadel Cloud. The [`zitadel` CLI](https://zitadel.com/docs/self-hosting/manage/cli/overview)
   is only for self-hosting.
 - Local dev doesn't touch Zitadel: `npm run mock-idp` serves a mock OIDC provider.
+
+## Cloudflare: todo API (Workers and D1)
+
+Status: planned in [PR 208](https://github.com/mark-wiemer/hello-hello/pull/208), not yet live.
+
+- What: [Workers](https://developers.cloudflare.com/workers/) run `markwiemer-api`,
+  and [D1](https://developers.cloudflare.com/d1/) stores todo tasks.
+- Best way: **CLI** ([Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/)),
+  run from `packages/markwiemer-api`.
+  - Create the database: `npx wrangler d1 create markwiemer-todo`
+  - Run migrations: `npx wrangler d1 migrations apply DB --remote`
+    ([D1 commands](https://developers.cloudflare.com/d1/wrangler-commands/))
+  - Read live logs: `npx wrangler tail`
+  - Normal deploys run in the "markwiemer-api - Deploy" GitHub Actions workflow.
+- Website: the [Cloudflare dashboard](https://dash.cloudflare.com/) to create the account
+  and [API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
+  (Workers Scripts: Edit, D1: Edit).
+- API: the [Cloudflare API](https://developers.cloudflare.com/api/), only if Wrangler can't do it.
+- Coming: [`cf`](https://blog.cloudflare.com/cf-cli-local-explorer), a CLI for all of Cloudflare,
+  is in technical preview and will merge with Wrangler. Stick with Wrangler for now.
