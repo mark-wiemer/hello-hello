@@ -35,7 +35,7 @@ Start the mock IdP from `../markwiemer.com` with `npm run mock-idp`.
 
 1. Create a Cloudflare account
 1. Create the D1 database `markwiemer-todo` and put its ID in
-   [`cloudflare.config.ts`](cloudflare.config.ts) and the deploy workflow
+   [`cloudflare.config.ts`](cloudflare.config.ts) and the deploy workflow (done)
 1. Fill in the `REPLACE-ME` values in `cloudflare.config.ts` from Zitadel:
    issuer URL, JWKS URL (`<issuer>/oauth/v2/keys`), and project ID (access token audience)
 1. Create an API token with **Workers Scripts: Edit** and **D1: Edit**
