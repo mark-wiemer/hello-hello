@@ -30,7 +30,8 @@ jobs:
         run: npm ci
       - name: Validate
         run: npm run validate:ci
+      # https://developers.cloudflare.com/cf/ci/
       - name: Apply D1 migrations
-        run: npx wrangler d1 migrations apply DB --remote
+        run: npx cf d1 migrations apply 8844de60-cb5a-4942-afef-cf506343bf8e
       - name: Deploy Worker
-        run: npx wrangler deploy
+        run: npx cf deploy
