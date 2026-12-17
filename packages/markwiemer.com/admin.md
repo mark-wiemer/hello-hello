@@ -57,8 +57,12 @@ Status: planned in [PR 208](https://github.com/mark-wiemer/hello-hello/pull/208)
 
 - What: [Workers](https://developers.cloudflare.com/workers/) run `markwiemer-api`,
   and [D1](https://developers.cloudflare.com/d1/) stores todo tasks.
-- Best way: **CLI** ([Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/)),
-  run from `packages/markwiemer-api`.
+- Best way: **CLI**. [`cf`](https://developers.cloudflare.com/cf/) 1.0 has been
+  Cloudflare's recommended default CLI since
+  [December 8, 2026](https://developers.cloudflare.com/changelog/product/cf/).
+  `markwiemer-api` still uses
+  [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/) and `wrangler.jsonc`,
+  so run these from `packages/markwiemer-api`:
   - Create the database: `npx wrangler d1 create markwiemer-todo`
   - Run migrations: `npx wrangler d1 migrations apply DB --remote`
     ([D1 commands](https://developers.cloudflare.com/d1/wrangler-commands/))
@@ -68,5 +72,8 @@ Status: planned in [PR 208](https://github.com/mark-wiemer/hello-hello/pull/208)
   and [API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
   (Workers Scripts: Edit, D1: Edit).
 - API: the [Cloudflare API](https://developers.cloudflare.com/api/), only if Wrangler can't do it.
-- Coming: [`cf`](https://blog.cloudflare.com/cf-cli-local-explorer), a CLI for all of Cloudflare,
-  is in technical preview and will merge with Wrangler. Stick with Wrangler for now.
+- Moving to `cf`: `cf dev` and `cf deploy` need `cloudflare.config.ts` in place of `wrangler.jsonc`.
+  Preview the change with `cf migrate --dry-run`, then run `cf migrate`
+  ([guide](https://developers.cloudflare.com/cf/wrangler/migrate/),
+  [command map](https://developers.cloudflare.com/cf/wrangler/reference/)).
+  The deploy workflow must switch at the same time.
