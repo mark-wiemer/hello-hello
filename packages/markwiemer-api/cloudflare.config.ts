@@ -3,7 +3,6 @@ import { bindings, defineConfig } from "cf/config";
 // https://developers.cloudflare.com/cf/wrangler/migrate/
 // Production is the default. `--mode dev` uses local D1 and the mock IdP from markwiemer.com.
 // D1 migrations live in ./migrations, the `cf d1 migrations apply` default.
-// TODO: fill in the REPLACE-ME values after Zitadel setup, see readme.md
 
 export default defineConfig((ctx) => {
   switch (ctx.mode) {
@@ -47,9 +46,11 @@ export default defineConfig((ctx) => {
             enabled: true,
           },
           env: {
-            OIDC_ISSUER: bindings.text("https://REPLACE-ME.zitadel.cloud"),
-            OIDC_JWKS_URL: bindings.text("https://REPLACE-ME.zitadel.cloud/oauth/v2/keys"),
-            OIDC_AUDIENCE: bindings.text("REPLACE-ME-zitadel-project-id"),
+            OIDC_ISSUER: bindings.text("https://mark-wiemer-instance-02p2cu.us1.zitadel.cloud"),
+            OIDC_JWKS_URL: bindings.text(
+              "https://mark-wiemer-instance-02p2cu.us1.zitadel.cloud/oauth/v2/keys",
+            ),
+            OIDC_AUDIENCE: bindings.text("404304618152141851"),
             ALLOWED_ORIGINS: bindings.text("https://markwiemer.com"),
             DB: bindings.d1({
               name: "markwiemer-todo",
