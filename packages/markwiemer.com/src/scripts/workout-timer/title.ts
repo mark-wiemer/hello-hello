@@ -8,3 +8,8 @@ export function phaseTitle({ type, rep }: { type: PhaseType; rep: number }) {
   if (type === "work") return `Work ${rep}`;
   return `Rest ${rep}-${rep + 1}`;
 }
+
+/** The visible title once the final rep ends, e.g. "Completed 18" */
+export function completedTitle(reps: number) {
+  return `Completed ${reps}`;
+}

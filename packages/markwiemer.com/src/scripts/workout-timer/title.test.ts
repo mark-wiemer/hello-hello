@@ -1,6 +1,6 @@
 /** @file Tests the workout timer's phase titles. */
 import { describe, expect, test } from "vitest";
-import { phaseTitle } from "./title";
+import { completedTitle, phaseTitle } from "./title";
 
 describe("phase title", () => {
   const cases = [
@@ -13,4 +13,10 @@ describe("phase title", () => {
       expect(phaseTitle({ type, rep })).toBe(expected);
     });
   }
+});
+
+describe("completed title", () => {
+  test("counts the completed reps", () => {
+    expect(completedTitle(18)).toBe("Completed 18");
+  });
 });

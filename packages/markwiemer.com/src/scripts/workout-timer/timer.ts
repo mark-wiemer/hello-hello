@@ -7,7 +7,7 @@ import {
   withoutSettings,
   withSettings,
 } from "@/scripts/workout-timer/settings";
-import { phaseTitle, type PhaseType } from "@/scripts/workout-timer/title";
+import { completedTitle, phaseTitle, type PhaseType } from "@/scripts/workout-timer/title";
 
 interface Phase {
   type: PhaseType;
@@ -233,7 +233,7 @@ function completeWorkout(reps: number) {
   pauseButton.hidden = true;
   resumeButton.hidden = true;
   resetButton.hidden = true;
-  phaseOutput.textContent = "Workout done";
+  phaseOutput.textContent = completedTitle(reps);
   clockOutput.textContent = "00:00";
   setProgress(1);
   countdownOutput.textContent = "";
