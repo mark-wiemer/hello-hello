@@ -1,0 +1,10 @@
+/** @file Names the workout timer's phases for its display. */
+
+export type PhaseType = "prep" | "work" | "rest";
+
+/** The visible title of a phase: "Prep", "Work 2", or "Rest 2-3" between reps 2 and 3 */
+export function phaseTitle({ type, rep }: { type: PhaseType; rep: number }) {
+  if (type === "prep") return "Prep";
+  if (type === "work") return `Work ${rep}`;
+  return `Rest ${rep}-${rep + 1}`;
+}
