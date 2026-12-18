@@ -56,7 +56,7 @@ test.describe("workout timer", () => {
     await expect(page.locator("#workout-announcement")).toHaveText("Work, rep 2 of 2.");
 
     await page.clock.runFor(3000);
-    await expect(phase).toHaveText("Workout done");
+    await expect(phase).toHaveText("Completed 2");
     await expect(clock).toHaveText("00:00");
     await expect(page.locator("#workout-announcement")).toHaveText(
       "Workout done. 2 reps completed.",
@@ -92,7 +92,7 @@ test.describe("workout timer", () => {
     await expect(page.locator("#workout-phase")).toHaveText("Work 1");
     await expect(page.locator("#workout-clock")).toHaveText("00:04");
     await page.clock.runFor(4000);
-    await expect(page.locator("#workout-phase")).toHaveText("Workout done");
+    await expect(page.locator("#workout-phase")).toHaveText("Completed 1");
 
     const cues = await page.evaluate(
       () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
@@ -152,7 +152,7 @@ test.describe("workout timer", () => {
     await expect(page.locator("#workout-phase")).toHaveText("Work 2");
     await expect(page.locator("#workout-countdown")).toHaveText("1");
     await page.clock.runFor(1000);
-    await expect(page.locator("#workout-phase")).toHaveText("Workout done");
+    await expect(page.locator("#workout-phase")).toHaveText("Completed 2");
 
     const cues = await page.evaluate(
       () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
@@ -268,7 +268,7 @@ test.describe("workout timer", () => {
 
     // The narrowest supported width, the site's breakpoints, and a wide screen
     for (const width of [320, 480, 640, 1280]) {
-      for (const title of ["Rest 99-100", "Workout done"]) {
+      for (const title of ["Rest 99-100", "Completed 100"]) {
         test.describe(`"${title}" at ${width}px`, () => {
           test.beforeEach(async ({ page }) => {
             await page.setViewportSize({ width, height: 800 });
@@ -280,7 +280,7 @@ test.describe("workout timer", () => {
             // 99 reps of work and 98 rests reach the last rest; a week passes the end
             const lastRestMs = (99 + 98 * 3599) * 1000;
             await page.clock.fastForward(
-              title === "Workout done" ? 7 * 24 * 3600 * 1000 : lastRestMs,
+              title === "Completed 100" ? 7 * 24 * 3600 * 1000 : lastRestMs,
             );
             await expect(page.locator("#workout-phase")).toHaveText(title);
           });
