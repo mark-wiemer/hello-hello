@@ -4,7 +4,7 @@ import { phaseTitle } from "./title";
 
 describe("phase title", () => {
   const cases = [
-    { type: "prep", rep: 0, expected: "Prep" },
+    { type: "prep", rep: 0, expected: "Prepare" },
     { type: "work", rep: 2, expected: "Work 2" },
     { type: "rest", rep: 22, expected: "Rest 22-23" },
   ] as const;

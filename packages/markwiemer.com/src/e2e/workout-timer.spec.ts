@@ -40,7 +40,7 @@ test.describe("workout timer", () => {
 
     const phase = page.locator("#workout-phase");
     const clock = page.locator("#workout-clock");
-    await expect(phase).toHaveText("Prep");
+    await expect(phase).toHaveText("Prepare");
     await expect(clock).toHaveText("00:03");
 
     await page.clock.runFor(3000);
@@ -138,7 +138,7 @@ test.describe("workout timer", () => {
     await page.getByLabel("Rest between reps (MM:SS)", { exact: true }).fill("00:02");
     await page.getByRole("button", { name: "Start workout" }).click();
 
-    await expect(page.locator("#workout-phase")).toHaveText("Prep");
+    await expect(page.locator("#workout-phase")).toHaveText("Prepare");
     await expect(page.locator("#workout-countdown")).toHaveText("2");
     await page.clock.runFor(1000);
     await expect(page.locator("#workout-countdown")).toHaveText("1");
@@ -335,7 +335,7 @@ test.describe("workout timer", () => {
 
   test("Enter in the reps field starts the workout", async ({ page }) => {
     await page.getByLabel("Reps", { exact: true }).press("Enter");
-    await expect(page.locator("#workout-phase")).toHaveText("Prep");
+    await expect(page.locator("#workout-phase")).toHaveText("Prepare");
   });
 
   test("an empty share status adds no space above the start button", async ({ page }) => {
