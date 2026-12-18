@@ -59,7 +59,10 @@ import NumberStepper from "@/components/NumberStepper.astro";
 
   <div class="workout-timer__display">
     <div class="workout-timer__clock-row">
-      <p id="workout-rep-number" class="workout-timer__rep-number" aria-hidden="true"></p>
+      <div class="workout-timer__clock-content">
+        <h3 id="workout-phase">Ready</h3>
+        <p id="workout-clock" role="timer" aria-label="Time remaining" aria-live="off">00:00</p>
+      </div>
       <div
         id="workout-progress"
         class="workout-timer__progress-pie"
@@ -69,14 +72,9 @@ import NumberStepper from "@/components/NumberStepper.astro";
         aria-valuemax="100"
         aria-valuenow="0"
       ></div>
-      <div class="workout-timer__clock-content">
-        <h3 id="workout-phase">Ready</h3>
-        <p id="workout-clock" role="timer" aria-label="Time remaining" aria-live="off">00:00</p>
-        <p id="workout-repetition"></p>
-        <p id="workout-countdown" aria-live="polite"></p>
-      </div>
     </div>
   </div>
+  <p id="workout-countdown" class="workout-timer__visually-hidden" aria-live="polite"></p>
   <p id="workout-announcement" class="workout-timer__visually-hidden" role="status"></p>
 </section>
 
@@ -191,63 +189,6 @@ import NumberStepper from "@/components/NumberStepper.astro";
   .workout-timer__actions button:disabled {
     cursor: not-allowed;
     opacity: 0.6;
-  }
-
-  .workout-timer__display {
-    border-top: 1px solid currentColor;
-    margin-top: 1rem;
-    padding-top: 1rem;
-  }
-
-  .workout-timer__clock-row {
-    align-items: center;
-    display: flex;
-    gap: clamp(0.5rem, 3vw, 1.5rem);
-    justify-content: center;
-  }
-
-  .workout-timer__progress-pie {
-    aspect-ratio: 1;
-    --workout-progress-angle: 0deg;
-    background: conic-gradient(
-      from 0deg,
-      var(--color-link-primary) 0deg var(--workout-progress-angle),
-      var(--color-code) var(--workout-progress-angle) 360deg
-    );
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    flex: 0 0 clamp(4rem, 18vw, 7rem);
-    width: clamp(4rem, 18vw, 7rem);
-  }
-
-  .workout-timer__clock-content {
-    min-width: 0;
-    text-align: left;
-  }
-
-  .workout-timer__display h3 {
-    margin: 0;
-  }
-
-  #workout-clock {
-    font-size: clamp(2.5rem, 13vw, 5rem);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-    margin: 0.25rem 0;
-    white-space: nowrap;
-  }
-
-  #workout-repetition {
-    margin: 0.25rem 0;
-  }
-
-  #workout-countdown {
-    font-size: 2rem;
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    line-height: 1;
-    margin: 0.5rem 0 0;
-    min-height: 1em;
   }
 
   .workout-timer__visually-hidden {

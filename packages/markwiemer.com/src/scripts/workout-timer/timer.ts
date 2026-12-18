@@ -7,8 +7,7 @@ import {
   withoutSettings,
   withSettings,
 } from "@/scripts/workout-timer/settings";
-
-type PhaseType = "prep" | "work" | "rest";
+import { phaseTitle, type PhaseType } from "@/scripts/workout-timer/title";
 
 interface Phase {
   type: PhaseType;
@@ -37,10 +36,8 @@ const startButton = requireElement<HTMLButtonElement>("#workout-start");
 const pauseButton = requireElement<HTMLButtonElement>("#workout-pause");
 const resumeButton = requireElement<HTMLButtonElement>("#workout-resume");
 const resetButton = requireElement<HTMLButtonElement>("#workout-reset");
-const repNumberOutput = requireElement<HTMLParagraphElement>("#workout-rep-number");
 const phaseOutput = requireElement<HTMLHeadingElement>("#workout-phase");
 const clockOutput = requireElement<HTMLElement>("#workout-clock");
-const repetitionOutput = requireElement<HTMLParagraphElement>("#workout-repetition");
 const progressOutput = requireElement<HTMLDivElement>("#workout-progress");
 const countdownOutput = requireElement<HTMLParagraphElement>("#workout-countdown");
 const announcementOutput = requireElement<HTMLParagraphElement>("#workout-announcement");
@@ -188,13 +185,6 @@ function currentPhaseMessage(phase: Phase, reps: number) {
   return `Rest between reps ${phase.rep} and ${phase.rep + 1}.`;
 }
 
-/** The large rep number: "2" during work, "1-2" during rest, blank during prep */
-function repNumber(phase: Phase) {
-  if (phase.type === "prep") return "";
-  if (phase.type === "work") return String(phase.rep);
-  return `${phase.rep}-${phase.rep + 1}`;
-}
-
 /** The spoken name of a work or rest phase, e.g. "work 2" or "rest" */
 function phaseCue(phase: Phase) {
   return phase.type === "work" ? `work ${phase.rep}` : phase.type;
@@ -202,10 +192,7 @@ function phaseCue(phase: Phase) {
 
 function displayPhase(shouldAnnounce: boolean, reps: number) {
   const phase = phases[phaseIndex];
-  phaseOutput.textContent =
-    phase.type === "prep" ? "Prep" : phase.type === "work" ? "Work" : "Rest";
-  repetitionOutput.textContent = currentPhaseMessage(phase, reps);
-  repNumberOutput.textContent = repNumber(phase);
+  phaseOutput.textContent = phaseTitle(phase);
   announcementOutput.textContent = currentPhaseMessage(phase, reps);
 
   if (!shouldAnnounce || phase.type === "prep") return;
@@ -248,8 +235,6 @@ function completeWorkout(reps: number) {
   resetButton.hidden = true;
   phaseOutput.textContent = "Workout done";
   clockOutput.textContent = "00:00";
-  repetitionOutput.textContent = `Completed ${reps} reps.`;
-  repNumberOutput.textContent = "";
   setProgress(1);
   countdownOutput.textContent = "";
   announcementOutput.textContent = `Workout done. ${reps} reps completed.`;
@@ -335,8 +320,6 @@ function resetTimer() {
   resetButton.hidden = true;
   phaseOutput.textContent = "Ready";
   clockOutput.textContent = "00:00";
-  repetitionOutput.textContent = "";
-  repNumberOutput.textContent = "";
   setProgress(0);
   countdownOutput.textContent = "";
   announcementOutput.textContent = "Ready.";

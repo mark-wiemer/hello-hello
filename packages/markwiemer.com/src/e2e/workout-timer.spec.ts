@@ -44,21 +44,23 @@ test.describe("workout timer", () => {
     await expect(clock).toHaveText("00:03");
 
     await page.clock.runFor(3000);
-    await expect(phase).toHaveText("Work");
-    await expect(page.locator("#workout-repetition")).toHaveText("Work, rep 1 of 2.");
+    await expect(phase).toHaveText("Work 1");
+    await expect(page.locator("#workout-announcement")).toHaveText("Work, rep 1 of 2.");
 
     await page.clock.runFor(3000);
-    await expect(phase).toHaveText("Rest");
-    await expect(page.locator("#workout-repetition")).toHaveText("Rest between reps 1 and 2.");
+    await expect(phase).toHaveText("Rest 1-2");
+    await expect(page.locator("#workout-announcement")).toHaveText("Rest between reps 1 and 2.");
 
     await page.clock.runFor(3000);
-    await expect(phase).toHaveText("Work");
-    await expect(page.locator("#workout-repetition")).toHaveText("Work, rep 2 of 2.");
+    await expect(phase).toHaveText("Work 2");
+    await expect(page.locator("#workout-announcement")).toHaveText("Work, rep 2 of 2.");
 
     await page.clock.runFor(3000);
     await expect(phase).toHaveText("Workout done");
     await expect(clock).toHaveText("00:00");
-    await expect(page.locator("#workout-repetition")).toHaveText("Completed 2 reps.");
+    await expect(page.locator("#workout-announcement")).toHaveText(
+      "Workout done. 2 reps completed.",
+    );
 
     const cues = await page.evaluate(
       () => JSON.parse(localStorage.getItem("__spokenWorkoutCues") ?? "[]") as string[],
@@ -87,7 +89,7 @@ test.describe("workout timer", () => {
     await page.getByLabel("Rest between reps (MM:SS)", { exact: true }).fill("00:00");
     await page.getByRole("button", { name: "Start workout" }).click();
 
-    await expect(page.locator("#workout-phase")).toHaveText("Work");
+    await expect(page.locator("#workout-phase")).toHaveText("Work 1");
     await expect(page.locator("#workout-clock")).toHaveText("00:04");
     await page.clock.runFor(4000);
     await expect(page.locator("#workout-phase")).toHaveText("Workout done");
@@ -114,7 +116,7 @@ test.describe("workout timer", () => {
 
     await page.getByRole("button", { name: "Resume" }).click();
     await page.clock.runFor(8000);
-    await expect(page.locator("#workout-phase")).toHaveText("Work");
+    await expect(page.locator("#workout-phase")).toHaveText("Work 1");
   });
 
   test("reset returns the timer to ready and keeps the selected settings", async ({ page }) => {
@@ -141,13 +143,13 @@ test.describe("workout timer", () => {
     await page.clock.runFor(1000);
     await expect(page.locator("#workout-countdown")).toHaveText("1");
     await page.clock.runFor(1000);
-    await expect(page.locator("#workout-phase")).toHaveText("Work");
+    await expect(page.locator("#workout-phase")).toHaveText("Work 1");
     await expect(page.locator("#workout-countdown")).toHaveText("1");
     await page.clock.runFor(1000);
-    await expect(page.locator("#workout-phase")).toHaveText("Rest");
+    await expect(page.locator("#workout-phase")).toHaveText("Rest 1-2");
     await expect(page.locator("#workout-countdown")).toHaveText("2");
     await page.clock.runFor(2000);
-    await expect(page.locator("#workout-phase")).toHaveText("Work");
+    await expect(page.locator("#workout-phase")).toHaveText("Work 2");
     await expect(page.locator("#workout-countdown")).toHaveText("1");
     await page.clock.runFor(1000);
     await expect(page.locator("#workout-phase")).toHaveText("Workout done");
@@ -249,45 +251,68 @@ test.describe("workout timer", () => {
     await expect(page.getByLabel("Speak countdown and work/rest cues")).not.toBeChecked();
   });
 
-  test.describe("rep number", () => {
-    test.beforeEach(async ({ page }) => {
-      await page.getByLabel("Reps", { exact: true }).fill("2");
-      await page.getByLabel("Time per rep (MM:SS)", { exact: true }).fill("00:03");
-      await page.getByLabel("Prep time (MM:SS)", { exact: true }).fill("00:03");
-      await page.getByLabel("Rest between reps (MM:SS)", { exact: true }).fill("00:03");
-      await page.getByRole("button", { name: "Start workout" }).click();
-    });
-
-    // What the rep number shows at each point of a 2-rep session with 3 s phases
-    const moments = [
-      { elapsedMs: 0, expected: "", name: "is blank during prep" },
-      { elapsedMs: 3000, expected: "1", name: "shows the rep during work" },
-      { elapsedMs: 6000, expected: "1-2", name: "shows both reps during rest" },
-      { elapsedMs: 9000, expected: "2", name: "advances after rest" },
-      { elapsedMs: 12000, expected: "", name: "is blank when the workout is done" },
-    ];
-    for (const { elapsedMs, expected, name } of moments) {
-      test(name, async ({ page }) => {
-        await page.clock.runFor(elapsedMs);
-        await expect(page.locator("#workout-rep-number")).toHaveText(expected);
+  test.describe("display layout", () => {
+    /** The rendered text's box, which can spill past its element's box */
+    const textBox = (page: Page, selector: string) =>
+      page.locator(selector).evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const { left, right, top, bottom } = range.getBoundingClientRect();
+        return { left, right, top, bottom };
       });
+    const box = (page: Page, selector: string) =>
+      page.locator(selector).evaluate((element) => {
+        const { left, right, top, bottom } = element.getBoundingClientRect();
+        return { left, right, top, bottom };
+      });
+
+    // The narrowest supported width, the site's breakpoints, and a wide screen
+    for (const width of [320, 480, 640, 1280]) {
+      for (const title of ["Rest 99-100", "Workout done"]) {
+        test.describe(`"${title}" at ${width}px`, () => {
+          test.beforeEach(async ({ page }) => {
+            await page.setViewportSize({ width, height: 800 });
+            await page.getByLabel("Reps", { exact: true }).fill("100");
+            await page.getByLabel("Time per rep (MM:SS)", { exact: true }).fill("00:01");
+            await page.getByLabel("Prep time (MM:SS)", { exact: true }).fill("00:00");
+            await page.getByLabel("Rest between reps (MM:SS)", { exact: true }).fill("59:59");
+            await page.getByRole("button", { name: "Start workout" }).click();
+            // 99 reps of work and 98 rests reach the last rest; a week passes the end
+            const lastRestMs = (99 + 98 * 3599) * 1000;
+            await page.clock.fastForward(
+              title === "Workout done" ? 7 * 24 * 3600 * 1000 : lastRestMs,
+            );
+            await expect(page.locator("#workout-phase")).toHaveText(title);
+          });
+
+          for (const selector of ["#workout-phase", "#workout-clock"]) {
+            test(`keeps ${selector} inside the display and left of the pie`, async ({ page }) => {
+              const text = await textBox(page, selector);
+              const display = await box(page, ".workout-timer__display");
+              const pie = await box(page, "#workout-progress");
+              expect.soft(text.left).toBeGreaterThanOrEqual(display.left);
+              expect.soft(text.right).toBeLessThanOrEqual(pie.left);
+            });
+          }
+
+          test("keeps the pie inside the display", async ({ page }) => {
+            const display = await box(page, ".workout-timer__display");
+            const pie = await box(page, "#workout-progress");
+            expect(pie.right).toBeLessThanOrEqual(display.right);
+          });
+        });
+      }
     }
 
-    test("is hidden from screen readers, which get the sentence instead", async ({ page }) => {
-      await expect(page.locator("#workout-rep-number")).toHaveAttribute("aria-hidden", "true");
+    test("hides the countdown visually, leaving it to screen readers", async ({ page }) => {
+      const countdown = await box(page, "#workout-countdown");
+      expect(countdown.right - countdown.left).toBeLessThanOrEqual(1);
     });
 
-    test("is blank after reset", async ({ page }) => {
-      await page.clock.runFor(3000);
-      await page.getByRole("button", { name: "Reset" }).click();
-      await expect(page.locator("#workout-rep-number")).toHaveText("");
-    });
-
-    test("sits to the left of the pie", async ({ page }) => {
-      await page.clock.runFor(3000);
-      const number = await page.locator("#workout-rep-number").boundingBox();
-      const pie = await page.getByRole("progressbar").boundingBox();
-      expect(number!.x + number!.width).toBeLessThanOrEqual(pie!.x);
+    test("puts the title above the clock", async ({ page }) => {
+      const title = await box(page, "#workout-phase");
+      const clock = await box(page, "#workout-clock");
+      expect(title.bottom).toBeLessThanOrEqual(clock.top);
     });
   });
 
@@ -305,7 +330,7 @@ test.describe("workout timer", () => {
     // A restarted workout would still be in prep after these 8.5 s.
     // Read once: a retrying assertion would wait for the restarted timer to catch up
     await page.clock.runFor(8500);
-    expect(await page.locator("#workout-phase").textContent()).toBe("Work");
+    expect(await page.locator("#workout-phase").textContent()).toBe("Work 1");
   });
 
   test("Enter in the reps field starts the workout", async ({ page }) => {

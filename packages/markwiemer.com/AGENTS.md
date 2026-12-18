@@ -68,6 +68,9 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Remember settings in `localStorage`. Don't write them to the address bar;
   offer them as a session link to copy instead.
 - Keep an opened session link in the address until the user changes a setting.
+- The display has two columns: the phase title above the clock, then the progress pie.
+  Text must never reach the pie or the border, even at 320px with `Rest 99-100`.
+- The 3-2-1 countdown stays visually hidden, but screen readers still announce it.
 
 ## CI validation
 
