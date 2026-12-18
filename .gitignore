@@ -45,3 +45,6 @@ temp/
 
 # Krita
 *-autosave.kra
+
+# Claude Code local files
+.claude/
