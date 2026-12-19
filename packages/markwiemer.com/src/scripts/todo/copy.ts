@@ -6,7 +6,8 @@ export const todoCopy = {
     label: "In sandbox mode",
     exitButton: "Exit sandbox mode",
   },
-  reorderHelp: 'Use the "move up" and "move down" buttons or drag a task row to reorder it.',
+  reorderHelp:
+    'Use the "move up" and "move down" buttons or drag the grip on the left of a task row to reorder it.',
   ready: {
     sectionLabel: "Ready tasks",
     regionLabel: "Ready tasks table",
@@ -109,7 +110,7 @@ export const todoCopy = {
     organizingIntro:
       'The tasks table shows items that are ready to work on. Use "snooze" to hide a task until tomorrow. Use "show hidden tasks" to see completed or snoozed items and when they will return. A completed task has the "mark incomplete" action, and a snoozed task has the "unsnooze" action to bring it back right away.',
     organizingReorder:
-      'Use the "move up" or "move down" buttons to reorder tasks. Alternatively, drag a task row to reorder it; a line marks where it will land.',
+      'Use the "move up" or "move down" buttons to reorder tasks. Alternatively, drag the grip on the left of a task row to reorder it; a line marks where it will land.',
     sandboxHeading: "Sandbox testing",
     sandboxIntro:
       'Sandbox mode uses a separate task list, so you can experiment without changing your tasks. Use "simulate next day" to advance the sandbox date by one day. Use "reset sandbox" to return the sandbox date to today and mark every sandbox task incomplete. Use "exit sandbox mode" to return to your non-sandbox tasks.',
@@ -204,6 +205,10 @@ export const todoCopy = {
     sandboxDateRestoreError: "Could not restore sandbox date. It is using the current date.",
     sandboxModeSaveError: "Could not save sandbox mode.",
     sandboxDateSaveError: "Could not save sandbox date.",
+  },
+  sync: {
+    loggedOut: "Log in again to sync tasks. Your changes stay on this device until then.",
+    failed: "Couldn't sync tasks. Your changes stay on this device and sync will retry.",
   },
 };
 

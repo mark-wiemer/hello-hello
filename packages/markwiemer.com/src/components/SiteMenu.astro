@@ -4,6 +4,8 @@ import { handleThemeToggle } from "@/scripts/site-menu/handle-theme-toggle";
 import { inlineScript } from "@/scripts/inline";
 import { handleNavToggle } from "@/scripts/site-menu/handle-nav-toggle";
 import NavEntry from "@/components/NavEntry.astro";
+import ProfileSection from "@/components/ProfileSection.astro";
+import { PUBLIC_AUTH_ENABLED } from "astro:env/client";
 ---
 
 <button
@@ -32,20 +34,20 @@ import NavEntry from "@/components/NavEntry.astro";
       <NavEntry href="/misc" text="Miscellaneous" />
       <NavEntry href="/resume" text="Resume" />
       <NavEntry href="/software" text="Software" />
+      <NavEntry href="/terms" text="Terms and privacy" />
     </ul>
     <h2>Elsewhere</h2>
     <ul aria-label="External links">
       <NavEntry href="https://ahkpp.com" text="AHK++" />
       <NavEntry href="https://mochajs.org" text="Mocha" />
-      <!-- invisible char U+00a0 is non-breaking space -->
-      <!-- https://en.wikipedia.org/wiki/Non-breaking_space -->
       <NavEntry
         href="https://github.com/mark-wiemer/hello-hello/tree/main/packages/markwiemer.com"
-        text="Website source"
+        text="Website source"
       />
     </ul>
     <script is:inline data-notes="handle nav toggle" set:html={inlineScript(handleNavToggle)} />
   </nav>
+  {PUBLIC_AUTH_ENABLED && <ProfileSection />}
   <h2>Settings</h2>
   <button id="themeToggle" class="toggle" aria-live="polite">Error</button>
   <script is:inline data-notes="handle theme toggle" set:html={inlineScript(handleThemeToggle)} />

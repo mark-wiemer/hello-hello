@@ -1,3 +1,4 @@
+import { PUBLIC_AUTH_ENABLED } from "astro:env/client";
 import { getCompletionDueDate, getNextLocalDay, getSnoozeDueDate } from "../utils/todo";
 import {
   loadTasks,
@@ -94,6 +95,16 @@ function formatTaskCount(count: number): string {
   );
 }
 
+// Dynamic import keeps sync code out of the bundle when accounts are disabled
+const cloudTodos = PUBLIC_AUTH_ENABLED
+  ? await import("./todo/cloud").then(({ createCloudTodos }) =>
+      createCloudTodos({
+        onTasksChanged: reloadRegularTasks,
+        onError: (message) => setStatus(message, true),
+      }),
+    )
+  : null;
+
 const initialSandboxMode = readSandboxMode();
 let sandboxModeEnabled = initialSandboxMode.enabled;
 const initialSandboxDate = sandboxModeEnabled ? readSandboxDate() : null;
@@ -121,13 +132,16 @@ const dialogs = createTodoDialogs(
     deleteMessage,
     cancelDeleteButton,
     confirmDeleteButton,
-    focusAfterDelete: newTaskButton,
   },
   {
     onSaveTask(taskId, title, recurrence) {
       if (taskId) {
         tasks = tasks.map((task) => (task.id === taskId ? { ...task, title, recurrence } : task));
         saveTasks(fillTodoCopy(todoCopy.status.updatedTask, { title }));
+        // The re-render replaced the edit button the dialog would have returned focus to
+        document
+          .querySelector<HTMLButtonElement>(`button[data-edit-task-id="${taskId}"]`)
+          ?.focus({ preventScroll: true });
       } else {
         tasks.push({
           id: crypto.randomUUID(),
@@ -146,13 +160,41 @@ const dialogs = createTodoDialogs(
         setStatus(todoCopy.status.deletedTaskDne, true);
         return;
       }
+      const nextTaskId = findNextTaskId(taskId);
       tasks = tasks.filter((task) => task.id !== taskId);
       saveTasks(fillTodoCopy(todoCopy.status.deletedTask, { title: deletedTask.title }));
+      // The deleted row's buttons are gone, so the dialog can't return focus to them.
+      // The next task's delete button is near the deleted row, so focus there to keep
+      // the user's place, or fall back to New task when no task follows.
+      const nextDeleteButton = nextTaskId
+        ? document.querySelector<HTMLButtonElement>(`button[data-delete-task-id="${nextTaskId}"]`)
+        : null;
+      (nextDeleteButton ?? newTaskButton).focus({ preventScroll: true });
     },
   },
 );
+/** Returns the id of the task whose row follows the given task's row in its table, if any. */
+function findNextTaskId(taskId: string): string | null {
+  const deleteButton = document.querySelector(`button[data-delete-task-id="${taskId}"]`);
+  const nextRow = deleteButton?.closest("tr")?.nextElementSibling;
+  return nextRow?.querySelector<HTMLElement>("[data-delete-task-id]")?.dataset.deleteTaskId ?? null;
+}
+
 function getCurrentStorageKey(): string {
-  return sandboxModeEnabled ? sandboxStorageKey : storageKey;
+  return sandboxModeEnabled ? sandboxStorageKey : getRegularStorageKey();
+}
+
+/** Non-sandbox tasks: the logged-in user's synced list, or this device's list */
+function getRegularStorageKey(): string {
+  return cloudTodos?.storageKey ?? storageKey;
+}
+
+function reloadRegularTasks(): void {
+  if (sandboxModeEnabled) return;
+  const taskLoadResult = loadTasks(getRegularStorageKey());
+  tasks = taskLoadResult.tasks;
+  render();
+  if (taskLoadResult.error) setStatus(taskLoadResult.error, true);
 }
 
 function getCurrentDate(): Date {
@@ -179,7 +221,7 @@ function setBackupStatus(message: string, isError = false): void {
 }
 
 function exportRegularTasks(): void {
-  const taskLoadResult = loadTasks(storageKey);
+  const taskLoadResult = loadTasks(getRegularStorageKey());
   if (taskLoadResult.error) {
     setBackupStatus(taskLoadResult.error, true);
     return;
@@ -238,7 +280,7 @@ function confirmTaskImport(): void {
     ...task,
     position,
   }));
-  const saveError = saveTasksToStorage(storageKey, importedTasks);
+  const saveError = saveTasksToStorage(getRegularStorageKey(), importedTasks);
   if (saveError) {
     setBackupStatus(saveError, true);
     return;
@@ -606,3 +648,5 @@ if (startupErrors.length > 0) {
     }),
   );
 }
+
+cloudTodos?.start();

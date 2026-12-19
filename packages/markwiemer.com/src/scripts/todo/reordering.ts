@@ -79,6 +79,8 @@ export function createTodoReordering({
     if (event.dataTransfer) {
       event.dataTransfer.effectAllowed = "move";
       event.dataTransfer.setData("text/plain", taskId);
+      // The grip starts the drag, but the whole row should look like it is moving.
+      if (row) event.dataTransfer.setDragImage(row, 0, row.offsetHeight / 2);
     }
     clearDropMarker();
   });

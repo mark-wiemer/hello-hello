@@ -44,6 +44,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Avoid passive voice
 - Avoid overspecifying things like "for this tab" or "for this browser."
 - Prefix every displayed error with `Something went wrong: `
+- Write site menu text with normal spaces. CSS keeps it from wrapping.
 
 ## Katherine's Arcade
 
@@ -67,3 +68,15 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Remember settings in `localStorage`. Don't write them to the address bar;
   offer them as a session link to copy instead.
 - Keep an opened session link in the address until the user changes a setting.
+
+## User data
+
+- Include every piece of data stored about a user in "download my data":
+  add it to the `/v1/export` route in `packages/markwiemer-api/src/index.ts`,
+  with a test in `packages/markwiemer-api/test/app.test.ts`.
+- List new user data in the "Privacy" section of `src/pages/terms.astro`.
+
+## CI validation
+
+- `npm run validate:ci` runs `scripts/validate.ts`, which runs package scripts in parallel.
+  Add new validations to its task list, with `needs` only for the tasks they depend on.

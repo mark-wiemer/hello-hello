@@ -1,0 +1,30 @@
+---
+// Rendered only when `PUBLIC_AUTH_ENABLED` is true, see SiteMenu.astro
+---
+
+<section id="profile" aria-labelledby="profileHeading">
+  <h2 id="profileHeading">Profile</h2>
+  <div id="profileContent" hidden>
+    <p id="profileGreeting" hidden></p>
+    <p id="profileComingSoon" hidden>More profile features coming soon.</p>
+    <div id="profileConsent" hidden>
+      <p>
+        Accounts are experimental. Your data may be lost at any time and can't be recovered.
+      </p>
+      <label>
+        <input id="profileAcceptTerms" type="checkbox" />
+        I accept the <a href="/terms">terms</a>
+      </label>
+      <label>
+        <input id="profileConsentPrivacy" type="checkbox" />
+        I consent to storing my account details and todo tasks, as the
+        <a href="/terms#privacy">privacy notice</a> describes
+      </label>
+    </div>
+    <button id="profileDownload" class="toggle" type="button" hidden>Download my data</button>
+    <button id="profileAction" class="toggle" type="button">Log in</button>
+  </div>
+  <p id="profileError" role="alert" hidden></p>
+</section>
+
+<script src="../scripts/profile-section.ts"></script>

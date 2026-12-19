@@ -98,6 +98,24 @@
 /* #endregion Pseudoelements */
 
 /* #region IDs */
+/* Profile section in the site menu, see ProfileSection.astro */
+#profile {
+  /* reserve space for one paragraph and the button to avoid layout shift */
+  min-height: 5.5rem;
+  padding-top: 8px;
+}
+#profile p {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  margin: 4px 0 0;
+}
+#profileConsent label {
+  display: block;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  margin: 4px 0;
+}
+
 #siteMenu {
   box-sizing: border-box;
   height: 100%;
@@ -134,6 +152,13 @@
 
   background-color: var(--color-nav);
   color: var(--color-text-primary);
+}
+
+/* Keeps menu text on one line at small widths, including while the menu slides open.
+   Set on each item so the buttons themselves can still wrap onto separate lines. */
+#siteMenu li,
+#siteMenu button {
+  white-space: nowrap;
 }
 
 body.nav-open #siteMenu {
