@@ -25,6 +25,17 @@ Status: in development. Gated by `PUBLIC_AUTH_ENABLED`
   Logging out switches back to the device's own list.
 - Sandbox tasks never sync.
 
+## Terms, privacy, and data export
+
+- [`/terms`](../src/pages/terms.astro) holds the terms and the privacy notice on one page.
+  The site menu links to it as "Terms and privacy", which includes the word "privacy" for
+  [CalOPPA](https://law.justia.com/codes/california/code-bpc/division-8/chapter-22/section-22577/).
+- Login asks users to accept the terms and to consent to data storage with two separate checkboxes,
+  so consent isn't bundled with the terms ([GDPR Article 7(2)](https://gdpr-text.com/en/read/article-7/)).
+- "Download my data" in the profile section saves the API's `GET /v1/export` response as JSON
+  ([GDPR Article 20](https://gdpr-text.com/en/read/article-20/)).
+  Every new kind of user data must go in that export, see [AGENTS.md](../AGENTS.md#user-data).
+
 ## Local development
 
 `npm run dev` uses a mock IdP at `http://localhost:8911` and the API at `http://localhost:8787`.

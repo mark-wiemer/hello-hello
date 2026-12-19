@@ -16,6 +16,7 @@ configured in [`cloudflare.config.ts`](cloudflare.config.ts) for the
 - Sync: `POST /v1/sync {cursor, changes}` returns `{changes, cursor}`.
   Per-task last-write-wins on `updatedAt`. Deletes are tombstones. The cursor is a per-user
   server revision.
+- Export: `GET /v1/export` returns everything stored about the user, for "download my data".
 - Guards: CORS allowlist, per-user [rate limit binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/),
   body, task, and per-user count limits ([`src/sync-request.ts`](src/sync-request.ts)).
 

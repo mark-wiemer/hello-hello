@@ -69,6 +69,13 @@ Start each response with `markwiemer.com:` and any other required prefixes.
   offer them as a session link to copy instead.
 - Keep an opened session link in the address until the user changes a setting.
 
+## User data
+
+- Include every piece of data stored about a user in "download my data":
+  add it to the `/v1/export` route in `packages/markwiemer-api/src/index.ts`,
+  with a test in `packages/markwiemer-api/test/app.test.ts`.
+- List new user data in the "Privacy" section of `src/pages/terms.astro`.
+
 ## CI validation
 
 - `npm run validate:ci` runs `scripts/validate.ts`, which runs package scripts in parallel.
