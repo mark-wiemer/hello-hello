@@ -33,7 +33,7 @@ export function createApp(deps: AppDeps = defaultDeps) {
     const allowed = c.env.ALLOWED_ORIGINS.split(",").map((origin) => origin.trim());
     return cors({
       origin: (origin) => (allowed.includes(origin) ? origin : null),
-      allowMethods: ["POST", "OPTIONS"],
+      allowMethods: ["GET", "POST", "OPTIONS"],
       allowHeaders: ["Authorization", "Content-Type"],
       maxAge: 600,
     })(c, next);
@@ -82,6 +82,20 @@ export function createApp(deps: AppDeps = defaultDeps) {
       return c.json(await repository.changesSince(user, cursor));
     },
   );
+
+  // Everything stored about the user, for the site's "Download my data" button.
+  // Add any new user data here, see AGENTS.md.
+  app.get("/v1/export", async (c) => {
+    const user = c.get("user");
+    const { changes } = await deps.repository(c.env).changesSince(user, 0);
+    return c.json({
+      format: "markwiemer.account",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      account: { issuer: user.iss, subject: user.sub },
+      todo: { tasks: changes.flatMap((change) => (change.task ? [change.task] : [])) },
+    });
+  });
 
   return app;
 }

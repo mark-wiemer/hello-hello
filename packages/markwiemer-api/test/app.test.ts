@@ -136,3 +136,37 @@ describe("CORS", () => {
     expect(res.headers.get("Access-Control-Allow-Origin")).toBeNull();
   });
 });
+
+describe("GET /v1/export", () => {
+  async function exportData(sub = "alice") {
+    return app.request(
+      "/v1/export",
+      {
+        headers: { Authorization: `Bearer ${await testKeys.sign({ sub })}`, Origin: origin },
+      },
+      env,
+    );
+  }
+
+  test("returns the user's account and live tasks", async () => {
+    await sync({ cursor: 0, changes: [change("a"), change("b")] });
+    await sync({ cursor: 0, changes: [{ id: "b", updatedAt: 2, deleted: true, task: null }] });
+    await sync({ cursor: 0, changes: [change("bob's")] }, "bob");
+
+    const res = await exportData();
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as Record<string, unknown>;
+    expect(body).toEqual({
+      format: "markwiemer.account",
+      version: 1,
+      exportedAt: expect.any(String),
+      account: { issuer, subject: "alice" },
+      todo: { tasks: [{ id: "a", title: "a" }] },
+    });
+  });
+
+  test("rejects requests without a valid token", async () => {
+    const res = await app.request("/v1/export", { headers: { Origin: origin } }, env);
+    expect(res.status).toBe(401);
+  });
+});
