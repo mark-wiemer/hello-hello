@@ -1,10 +1,15 @@
-/** @file Shows the profile section's login state and its Log in or Log out button */
+/** @file Shows the profile section's login state, login consent, and its Log in or Log out button */
 import { getUser, logIn, logOut } from "@/scripts/auth";
 import { getDisplayName } from "@/utils/auth";
 
 const content = document.querySelector<HTMLElement>("#profileContent")!;
 const greeting = document.querySelector<HTMLElement>("#profileGreeting")!;
 const comingSoon = document.querySelector<HTMLElement>("#profileComingSoon")!;
+const consent = document.querySelector<HTMLElement>("#profileConsent")!;
+const consentBoxes = [
+  document.querySelector<HTMLInputElement>("#profileAcceptTerms")!,
+  document.querySelector<HTMLInputElement>("#profileConsentPrivacy")!,
+];
 const action = document.querySelector<HTMLButtonElement>("#profileAction")!;
 const errorText = document.querySelector<HTMLElement>("#profileError")!;
 
@@ -22,11 +27,20 @@ try {
     greeting.hidden = false;
     comingSoon.hidden = false;
     action.textContent = "Log out";
+  } else {
+    // Terms and privacy consent are separate, so consent isn't bundled with the terms
+    // https://gdpr-text.com/en/read/article-7/
+    const updateAction = () => {
+      action.disabled = !consentBoxes.every((box) => box.checked);
+    };
+    for (const box of consentBoxes) box.addEventListener("change", updateAction);
+    updateAction();
+    consent.hidden = false;
   }
   action.addEventListener("click", () => {
     action.disabled = true;
     (user ? logOut() : logIn()).catch((error) => {
-      action.disabled = false;
+      action.disabled = !user && !consentBoxes.every((box) => box.checked);
       showError(error);
     });
   });

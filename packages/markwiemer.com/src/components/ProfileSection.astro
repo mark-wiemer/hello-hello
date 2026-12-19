@@ -7,6 +7,20 @@
   <div id="profileContent" hidden>
     <p id="profileGreeting" hidden></p>
     <p id="profileComingSoon" hidden>More profile features coming soon.</p>
+    <div id="profileConsent" hidden>
+      <p>
+        Accounts are experimental. Your data may be lost at any time and can't be recovered.
+      </p>
+      <label>
+        <input id="profileAcceptTerms" type="checkbox" />
+        I accept the <a href="/terms">terms</a>
+      </label>
+      <label>
+        <input id="profileConsentPrivacy" type="checkbox" />
+        I consent to storing my account details and todo tasks, as the
+        <a href="/terms#privacy">privacy notice</a> describes
+      </label>
+    </div>
     <button id="profileAction" class="toggle" type="button">Log in</button>
   </div>
   <p id="profileError" role="alert" hidden></p>

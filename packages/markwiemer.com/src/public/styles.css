@@ -109,6 +109,12 @@
   line-height: var(--line-height-small);
   margin: 4px 0 0;
 }
+#profileConsent label {
+  display: block;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  margin: 4px 0;
+}
 
 #siteMenu {
   box-sizing: border-box;
