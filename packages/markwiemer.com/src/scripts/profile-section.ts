@@ -1,4 +1,5 @@
-/** @file Shows the profile section's login state, login consent, and its Log in or Log out button */
+/** @file Shows the profile section's login state, login consent, and its buttons */
+import { canDownloadMyData, downloadMyData } from "@/scripts/account-export";
 import { getUser, logIn, logOut } from "@/scripts/auth";
 import { getDisplayName } from "@/utils/auth";
 
@@ -10,6 +11,7 @@ const consentBoxes = [
   document.querySelector<HTMLInputElement>("#profileAcceptTerms")!,
   document.querySelector<HTMLInputElement>("#profileConsentPrivacy")!,
 ];
+const download = document.querySelector<HTMLButtonElement>("#profileDownload")!;
 const action = document.querySelector<HTMLButtonElement>("#profileAction")!;
 const errorText = document.querySelector<HTMLElement>("#profileError")!;
 
@@ -27,6 +29,15 @@ try {
     greeting.hidden = false;
     comingSoon.hidden = false;
     action.textContent = "Log out";
+    download.hidden = !canDownloadMyData;
+    download.addEventListener("click", () => {
+      download.disabled = true;
+      downloadMyData()
+        .catch(showError)
+        .finally(() => {
+          download.disabled = false;
+        });
+    });
   } else {
     // Terms and privacy consent are separate, so consent isn't bundled with the terms
     // https://gdpr-text.com/en/read/article-7/
