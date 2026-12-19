@@ -363,6 +363,50 @@ test.describe("todo app", () => {
       .toBe("[]");
   });
 
+  test("returns focus to the edit button after saving an edit", async ({ page }) => {
+    await createTask(page, "Write report");
+
+    await page.getByRole("button", { name: "Edit task: Write report" }).click();
+    await page.getByLabel("Title", { exact: true }).fill("Review report");
+    await page.getByRole("button", { name: "Save task" }).click();
+
+    await expect(page.getByRole("button", { name: "Edit task: Review report" })).toBeFocused();
+  });
+
+  test("focuses the next task's delete button after deleting a task", async ({ page }) => {
+    await createTask(page, "First task");
+    await createTask(page, "Second task");
+
+    await page.getByRole("button", { name: "Delete task: First task" }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Delete task: Second task" })).toBeFocused();
+  });
+
+  test("focuses New task after deleting the last task", async ({ page }) => {
+    await createTask(page, "Only task");
+
+    await page.getByRole("button", { name: "Delete task: Only task" }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "New task" })).toBeFocused();
+  });
+
+  test("keeps the scroll position when deleting a task", async ({ page }) => {
+    // Short enough that the New task button starts below the fold
+    await page.setViewportSize({ width: 1280, height: 400 });
+    for (let taskNumber = 1; taskNumber <= 12; taskNumber++) {
+      await createTask(page, `Task ${taskNumber}`);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+
+    await page.getByRole("button", { name: "Delete task: Task 1", exact: true }).click();
+    await page.getByRole("button", { name: "Delete task", exact: true }).click();
+
+    await expect(page.locator("#todo-active-table tbody tr")).toHaveCount(11);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test("closes the task dialog with mouse and keyboard controls", async ({ page }) => {
     const newTaskButton = page.getByRole("button", { name: "New task" });
     const taskDialog = page.getByRole("dialog", { name: "New task" });
@@ -630,6 +674,43 @@ test.describe("todo app", () => {
     await page.setViewportSize({ width: 320, height: 800 });
     await expect(unit).toBeVisible();
     await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
+  });
+
+  test("makes only the grip draggable so task text stays selectable", async ({ page }) => {
+    await createTask(page, "Selectable task");
+
+    const draggable = await page.evaluate(() => {
+      const row = document.querySelector<HTMLTableRowElement>(
+        "#todo-active-table tbody tr[data-task-id]",
+      );
+      const grip = row?.querySelector<HTMLElement>(".drag-handle");
+      return { row: row?.draggable, grip: grip?.draggable };
+    });
+
+    expect(draggable).toEqual({ row: false, grip: true });
+  });
+
+  test("shows a hand cursor over the grip", async ({ page }) => {
+    await createTask(page, "Grabbable task");
+
+    await expect(page.locator("#todo-active-table .drag-handle")).toHaveCSS("cursor", "grab");
+  });
+
+  test("leaves equal blank space on both sides of the grip", async ({ page }) => {
+    await createTask(page, "Spaced task");
+
+    const difference = await page
+      .locator("#todo-active-table tbody td")
+      .first()
+      .evaluate((cell) => {
+        const grip = cell.querySelector(".drag-handle")!.getBoundingClientRect();
+        const button = cell.querySelector("button")!.getBoundingClientRect();
+        const left = grip.left - cell.getBoundingClientRect().left;
+        return Math.abs(left - (button.left - grip.right));
+      });
+
+    // Collapsed table borders put half a pixel of border inside the cell's bounds.
+    expect(difference).toBeLessThan(1);
   });
 
   test("shows a visible drop marker before the row where a task will land", async ({ page }) => {
@@ -969,7 +1050,7 @@ test.describe("todo app", () => {
     const secondTask = page
       .locator("#todo-active-table tbody tr")
       .filter({ hasText: "Second task" });
-    await firstTask.dragTo(secondTask, { targetPosition: { x: 4, y: 2 } });
+    await firstTask.locator(".drag-handle").dragTo(secondTask, { targetPosition: { x: 4, y: 2 } });
     await expect(page.locator("#todo-active-table tbody tr").nth(0)).toContainText("First task");
   });
 });

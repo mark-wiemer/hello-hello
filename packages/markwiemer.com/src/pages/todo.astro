@@ -434,14 +434,6 @@ import { todoCopy } from "@/scripts/todo/copy";
     overflow-wrap: anywhere;
   }
 
-  tr[draggable="true"] {
-    cursor: grab;
-  }
-
-  tr[draggable="true"]:active {
-    cursor: grabbing;
-  }
-
   #todo-active-table tr.todo-row--drop-before > td {
     box-shadow: inset 0 3px 0 var(--color-link-primary);
   }
@@ -455,7 +447,14 @@ import { todoCopy } from "@/scripts/todo/copy";
     color: var(--todo-completed-foreground);
   }
 
+  .drag-handle:active {
+    cursor: grabbing;
+  }
+
   .drag-handle {
+    /* With the 2px flex gap, this matches the 4px cell padding on the left. */
+    margin-inline-end: 2px;
+    cursor: grab;
     display: block;
     font-size: 1.25rem;
     line-height: 1;

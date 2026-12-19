@@ -35,13 +35,14 @@ export function createTodoTableRenderer({
     label: string,
     onClick: () => void,
     ariaLabel = label,
-  ): void {
+  ): HTMLButtonElement {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
     button.setAttribute("aria-label", ariaLabel);
     button.addEventListener("click", onClick);
     parent.append(button);
+    return button;
   }
 
   function createCompletionCell(task: TodoTask): HTMLTableCellElement {
@@ -85,30 +86,35 @@ export function createTodoTableRenderer({
         fillTodoCopy(todoCopy.aria.unsnoozeTask, { title: task.title }),
       );
     }
-    appendButton(
+    const editButton = appendButton(
       actions,
       todoCopy.table.actions.edit,
       () => onEdit(task),
       fillTodoCopy(todoCopy.aria.editTask, { title: task.title }),
     );
-    appendButton(
+    // Lets the page find this button again after a re-render, to restore focus
+    editButton.dataset.editTaskId = task.id;
+    const deleteButton = appendButton(
       actions,
       todoCopy.table.actions.delete,
       () => onDelete(task),
       fillTodoCopy(todoCopy.aria.deleteTask, { title: task.title }),
     );
+    // Lets the page find the next task's delete button to restore focus after a delete
+    deleteButton.dataset.deleteTaskId = task.id;
     return actions;
   }
 
   function createActiveRow(task: TodoTask): HTMLTableRowElement {
     const row = document.createElement("tr");
     row.dataset.taskId = task.id;
-    row.draggable = true;
 
     const dragCell = row.insertCell();
     const dragHandle = document.createElement("span");
     dragHandle.className = "drag-handle";
     dragHandle.setAttribute("aria-hidden", "true");
+    // Only the grip starts a drag, so text in the row stays selectable for copying.
+    dragHandle.draggable = true;
     dragHandle.textContent = "⠿";
     const reorderControls = document.createElement("div");
     reorderControls.className = "reorder-controls";

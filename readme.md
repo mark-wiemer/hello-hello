@@ -67,6 +67,26 @@ Use Node.js 26, then run `npm install` at the repo root.
 
 The root `package.json` defines the npm workspace packages and can be treated as my minimal recommendations for any JS package. Although this repo isn't limited to JS, that's where I spend a plurality of my time.
 
+## Repository secrets
+
+Set these in the repo's **Settings > Secrets and variables > Actions**
+([GitHub docs](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)).
+
+- `APP_ID`: ID of the GitHub App that adds new issues to [Mark Wiemer's work](https://github.com/orgs/mark-wiemer-org/projects/1),
+  used by [`_global-add-to-project.yml`](./.github/workflows/_global-add-to-project.yml).
+  Find it on the app's **General** settings page, under **Developer settings > GitHub Apps**
+  ([GitHub docs](https://docs.github.com/en/apps/maintaining-github-apps/modifying-a-github-app-registration)).
+- `APP_PRIVATE_KEY`: that app's private key (the whole `.pem` file).
+  Generate one on the same page under **Private keys**
+  ([GitHub docs](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps)).
+- `CLOUDFLARE_API_TOKEN`: lets the `markwiemer-api` deploy workflow publish the Worker and run D1 migrations.
+  Create it in the Cloudflare dashboard under **My Profile > API Tokens**
+  with **Workers Scripts: Edit** and **D1: Edit**, limited to this account
+  ([Cloudflare docs](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)).
+- `CLOUDFLARE_ACCOUNT_ID`: copy it from **Workers & Pages > Account Details**,
+  or press `Ctrl+K` and search `Copy account ID`
+  ([Cloudflare docs](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/)).
+
 ## Commit messages
 
 I follow a simple "Use imperative, keep it short" approach.
