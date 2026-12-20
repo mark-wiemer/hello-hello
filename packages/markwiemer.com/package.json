@@ -25,7 +25,7 @@
     "test:ci": "npm run test -- --run",
     "trigger-deploy": "bash ../../scripts/trigger-markwiemer-deploy.sh",
     "upgrade": "npx @astrojs/upgrade",
-    "validate:ci": "npm run check:conflict-markers && npm run check:inline-scripts && npm run test:ci && npm run e2e:ci && echo All CI validations passed, ready to deploy",
+    "validate:ci": "node scripts/validate.ts",
     "validate:fix": "sort-package-json"
   },
   "dependencies": {
@@ -46,5 +46,8 @@
     "eslint-plugin-package-json": "^0.91.1",
     "globals": "^17.5.0",
     "typescript-eslint": "^8.59.0"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

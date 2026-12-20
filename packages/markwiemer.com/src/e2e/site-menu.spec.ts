@@ -70,3 +70,30 @@ test.describe("site navigation", () => {
     expect(size.height).toBeGreaterThanOrEqual(24);
   });
 });
+
+test.describe("site menu text", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/glossary");
+  });
+
+  // The closed menu has no width, so any text that can wrap does
+  test("never wraps", async ({ page }) => {
+    for (const item of await page.locator("#siteMenu li, #siteMenu button").all()) {
+      const lines = await item.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+      });
+      expect.soft(lines, await item.innerText()).toBe(1);
+    }
+  });
+
+  test("fits in the open menu", async ({ page }) => {
+    await page.locator("#toggleMenu").click();
+    const menu = page.locator("#siteMenu");
+    await expect
+      .poll(() => menu.evaluate((element) => element.scrollWidth - element.clientWidth))
+      .toBeLessThanOrEqual(0);
+  });
+});

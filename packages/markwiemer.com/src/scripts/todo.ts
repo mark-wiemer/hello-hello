@@ -121,13 +121,16 @@ const dialogs = createTodoDialogs(
     deleteMessage,
     cancelDeleteButton,
     confirmDeleteButton,
-    focusAfterDelete: newTaskButton,
   },
   {
     onSaveTask(taskId, title, recurrence) {
       if (taskId) {
         tasks = tasks.map((task) => (task.id === taskId ? { ...task, title, recurrence } : task));
         saveTasks(fillTodoCopy(todoCopy.status.updatedTask, { title }));
+        // The re-render replaced the edit button the dialog would have returned focus to
+        document
+          .querySelector<HTMLButtonElement>(`button[data-edit-task-id="${taskId}"]`)
+          ?.focus({ preventScroll: true });
       } else {
         tasks.push({
           id: crypto.randomUUID(),
@@ -146,11 +149,26 @@ const dialogs = createTodoDialogs(
         setStatus(todoCopy.status.deletedTaskDne, true);
         return;
       }
+      const nextTaskId = findNextTaskId(taskId);
       tasks = tasks.filter((task) => task.id !== taskId);
       saveTasks(fillTodoCopy(todoCopy.status.deletedTask, { title: deletedTask.title }));
+      // The deleted row's buttons are gone, so the dialog can't return focus to them.
+      // The next task's delete button is near the deleted row, so focus there to keep
+      // the user's place, or fall back to New task when no task follows.
+      const nextDeleteButton = nextTaskId
+        ? document.querySelector<HTMLButtonElement>(`button[data-delete-task-id="${nextTaskId}"]`)
+        : null;
+      (nextDeleteButton ?? newTaskButton).focus({ preventScroll: true });
     },
   },
 );
+/** Returns the id of the task whose row follows the given task's row in its table, if any. */
+function findNextTaskId(taskId: string): string | null {
+  const deleteButton = document.querySelector(`button[data-delete-task-id="${taskId}"]`);
+  const nextRow = deleteButton?.closest("tr")?.nextElementSibling;
+  return nextRow?.querySelector<HTMLElement>("[data-delete-task-id]")?.dataset.deleteTaskId ?? null;
+}
+
 function getCurrentStorageKey(): string {
   return sandboxModeEnabled ? sandboxStorageKey : storageKey;
 }

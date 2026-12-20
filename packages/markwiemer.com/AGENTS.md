@@ -67,3 +67,8 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Remember settings in `localStorage`. Don't write them to the address bar;
   offer them as a session link to copy instead.
 - Keep an opened session link in the address until the user changes a setting.
+
+## CI validation
+
+- `npm run validate:ci` runs `scripts/validate.ts`, which runs package scripts in parallel.
+  Add new validations to its task list, with `needs` only for the tasks they depend on.
