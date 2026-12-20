@@ -1,4 +1,4 @@
-# Hello GitHub REST API (GHRA)
+# Hello GitHub REST API
 
 [GitHub REST API docs](https://docs.github.com/en/rest?apiVersion=2022-11-28) works via `curl` or `gh api`
 
@@ -26,3 +26,9 @@ const response = await octokit.request(
   },
 );
 ```
+
+## Repositories - List repository activities
+
+Even after force pushing a branch, you can view the old tip of that branch for later reference, among other things.
+
+- [REST API endpoints for repositories](https://docs.github.com/en/rest/repos/repos?apiVersion=2026-03-10#list-repository-activities)
