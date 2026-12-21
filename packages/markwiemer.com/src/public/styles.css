@@ -425,17 +425,53 @@ ul {
 }
 /* #endregion Elements */
 
-/* Workout timer: the large rep number beside the progress pie */
-.workout-timer__rep-number {
-  flex-shrink: 0;
-  font-size: clamp(1.75rem, 8vw, 5rem);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  line-height: 1;
+/* Workout timer: the phase title and clock in the left column, the progress pie in the right.
+   Sizes follow the display's width (cqi), so text never reaches the pie or the border */
+.workout-timer__display {
+  border-top: 1px solid currentColor;
+  container-type: inline-size;
+  margin: 1rem auto 0;
+  max-width: 32rem;
+  padding-top: 1rem;
+}
+
+.workout-timer__clock-row {
+  align-items: center;
+  column-gap: 4cqi;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(30cqi, 10rem);
+}
+
+.workout-timer__clock-content {
+  text-align: center;
+}
+
+.workout-timer__clock-content #workout-phase {
+  font-size: min(8cqi, 2.5rem);
+  line-height: 1.2;
   margin: 0;
-  min-width: 2ch;
-  text-align: right;
   white-space: nowrap;
+}
+
+.workout-timer__clock-content #workout-clock {
+  font-size: min(20cqi, 5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.workout-timer__progress-pie {
+  --workout-progress-angle: 0deg;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-link-primary) 0deg var(--workout-progress-angle),
+    var(--color-code) var(--workout-progress-angle) 360deg
+  );
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
 }
 
 /* Workout timer: an empty share status stays readable by screen readers, but takes no space */
