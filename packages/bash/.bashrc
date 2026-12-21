@@ -248,34 +248,14 @@ fnc() {
     npm run format:fix -- --no-config
 }
 
-new_project() {
-    pnpm init
-    pnpm add -D sort-package-json
-    json_edit '.author="Mark Wiemer"'
-    json_edit '.scripts."validate:fix"="sort-package-json"'
-    local dir_name=$(basename "$PWD")
-    json_edit ".name = \"@mark-wiemer/$dir_name\""
-    pnpm run validate:fix
-}
-
 # Node Index
 ni() {
     node index.js
 }
 
-# Node Start
-ns() {
-    pnpm start
-}
-
-reset_project() {
-    rm package.json
-    new_project
-}
-
 # VaLidate and Fix
 vlf() {
-    pnpm run validate:fix
+    npm run validate:fix
 }
 #endregion
 
@@ -317,21 +297,12 @@ export PATH="$HOME/..me/scripts:$PATH"
 export PATH=/home/markw/.opencode/bin:$PATH
 #endregion
 
-#region pnpm
-export PNPM_HOME="/home/markw/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-#endregion
-
 #region Rust (language)
 . "$HOME/.cargo/env"
 #endregion
 
 
 #endregion packages
-
 
 #region path deduplication (must be last region)
 # Remove duplicate entries from PATH
