@@ -32,7 +32,7 @@ it("covers the arcade home page and every game", () => {
 });
 
 it("keeps the page where the installed app opens, plus the arcade", () => {
-  expect(OFFLINE_PAGES).toEqual(["/", "/arcade-katherine", "/sudoku-katherine"]);
+  expect(OFFLINE_PAGES).toEqual(["/", ...ARCADE_PAGES]);
 });
 
 describe("moduleImports", () => {
