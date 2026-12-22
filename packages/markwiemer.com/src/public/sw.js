@@ -34,6 +34,30 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// GitHub Pages redirects `/page` to `/page/`, so a page may be cached under only one of them.
+function otherSlashUrl(url) {
+  const other = new URL(url);
+  other.pathname = other.pathname.endsWith("/")
+    ? other.pathname.slice(0, -1)
+    : `${other.pathname}/`;
+  return other.href;
+}
+
+// Finds the cached copy of a request, with or without a trailing slash.
+// Browsers refuse to open a page from a response that followed a redirect (Safari says
+// "Response served by service worker has redirections"), so we rebuild those responses.
+// ignoreVary: a script cached by fetch() must still match the browser's module request,
+// which adds an Origin header that a `Vary: Origin` response would otherwise reject.
+async function matchCached(cache, request) {
+  const cached =
+    (await cache.match(request, { ignoreVary: true })) ??
+    (await cache.match(otherSlashUrl(request.url), { ignoreVary: true }));
+  if (!cached) return Response.error();
+  if (!cached.redirected) return cached;
+  const { headers, status, statusText } = cached;
+  return new Response(cached.body, { headers, status, statusText });
+}
+
 //* Fetch: Intercepts every network request the page makes.
 // Strategy: "network-first with cache fallback"
 //   1. Try to fetch from the network.
@@ -49,11 +73,15 @@ self.addEventListener("fetch", (event) => {
       fetch(request)
         // Clone the response because a Response body can only be consumed once:
         // one copy goes into the cache, the original is returned to the browser.
-        .then((response) => cache.put(request, response.clone()).then(() => response))
+        // Skip bare redirects, which have no content and would replace a cached page. The browser's
+        // HTTP cache can replay one even offline, so this also prevents an offline redirect loop.
+        .then((response) =>
+          response.type === "opaqueredirect"
+            ? response
+            : cache.put(request, response.clone()).then(() => response),
+        )
         // Network failed — try to serve from cache so the site works offline.
-        // ignoreVary: a script cached by fetch() must still match the browser's module request,
-        // which adds an Origin header that a `Vary: Origin` response would otherwise reject.
-        .catch(() => cache.match(request, { ignoreVary: true })),
+        .catch(() => matchCached(cache, request)),
     ),
   );
 });

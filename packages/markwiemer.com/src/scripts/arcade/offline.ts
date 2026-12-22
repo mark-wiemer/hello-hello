@@ -7,6 +7,9 @@ import { GAMES } from "./games";
 /** Every arcade page, home page first. */
 export const ARCADE_PAGES = ["/arcade-katherine", ...GAMES.map((game) => game.href)];
 
+/** Pages to keep for offline play: the arcade, plus the site home page where the installed app opens. */
+export const OFFLINE_PAGES = ["/", ...ARCADE_PAGES];
+
 /**
  * Matches `<script ... src="/path">` and `<link ... href="/path">` with a site-relative path.
  * Group 1 is the path. Paths must start with a single `/`, so other sites (`https:`, `//`) are skipped.

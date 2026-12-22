@@ -1,6 +1,8 @@
 /** @file End-to-end tests for Katherine's Arcade pages. */
 import { expect, test, type Page } from "@playwright/test";
 
+import { startGitHubPagesServer } from "./github-pages-server";
+
 /** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
 function filledCell(page: Page, position: string) {
   return page.getByRole("gridcell", { name: new RegExp(`^5, .*${position}$`) });
@@ -139,3 +141,36 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   await expect(page.getByRole("button", { name: "Easy" })).toBeVisible();
   await context.setOffline(false);
 });
+
+for (const firstPage of ["/arcade-katherine", "/sudoku-katherine"]) {
+  test(`Every arcade URL opens offline on GitHub Pages after one visit to ${firstPage}`, async ({
+    page,
+  }) => {
+    const server = await startGitHubPagesServer();
+    try {
+      const cached = page.waitForEvent("console", {
+        predicate: (message) => message.text().includes("for offline play"),
+        timeout: 5000,
+      });
+      await page.goto(server.url + firstPage);
+      await cached;
+    } finally {
+      // Stopping the server takes the site offline for the service worker too
+      await server.close();
+    }
+
+    await page.goto(server.url + "/sudoku-katherine");
+    await page.getByRole("button", { name: "Easy" }).click();
+    await expect(page.getByRole("gridcell").first()).toBeVisible();
+    // The game in progress is still there at the other form of the URL
+    await page.goto(server.url + "/sudoku-katherine/");
+    await expect(page.getByRole("gridcell").first()).toBeVisible();
+    for (const path of ["/arcade-katherine", "/arcade-katherine/"]) {
+      await page.goto(server.url + path);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Katherine's Arcade");
+    }
+    // The installed app opens at the manifest's `start_url`
+    await page.goto(server.url + "/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+}
