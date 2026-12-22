@@ -33,6 +33,9 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Start each URL with a word no other page's URL starts with.
 - Serve the page at its short URL directly,
   and add redirects in `config/astro.config.mjs` only for old or alternate URLs.
+- End every internal link's path with a slash, e.g. `/blog/` or `/glossary/#boxel`,
+  because GitHub Pages redirects `/page` to `/page/`.
+  `npm run check:trailing-slashes` enforces this on the built site.
 
 ## Copy (user-facing text)
 

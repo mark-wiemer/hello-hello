@@ -46,14 +46,14 @@ test.describe("Katherine's Arcade", () => {
     await page.goto("/games/");
     await expect(page.getByRole("link", { name: "Katherine's Arcade" })).toHaveAttribute(
       "href",
-      "/arcade-katherine",
+      "/arcade-katherine/",
     );
   });
 
   test("arcade home page links to Sudoku", async ({ page }) => {
     await page.goto("/arcade-katherine");
     await page.getByRole("link", { name: /^Sudoku/ }).click();
-    await expect(page).toHaveURL(/\/sudoku-katherine$/);
+    await expect(page).toHaveURL(/\/sudoku-katherine\/$/);
   });
 
   test("Sudoku places a digit and undoes it", async ({ page }) => {
@@ -129,13 +129,13 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
     predicate: (message) => message.text().includes("for offline play"),
     timeout: 5000,
   });
-  await page.goto("/arcade-katherine");
+  await page.goto("/arcade-katherine/");
   await cached;
 
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Katherine's Arcade");
-  await page.goto("/sudoku-katherine");
+  await page.goto("/sudoku-katherine/");
   await expect(page.getByRole("button", { name: "Easy" })).toBeVisible();
   await context.setOffline(false);
 });

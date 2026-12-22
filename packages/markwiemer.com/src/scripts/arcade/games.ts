@@ -6,7 +6,7 @@ export type ArcadeGame = {
   title: string;
   description: string;
   emoji: string;
-  /** Short canonical URL at the site root */
+  /** Short canonical URL at the site root, with a closing slash */
   href: string;
 };
 
@@ -15,7 +15,7 @@ export const GAMES: ArcadeGame[] = [
   {
     description: copy.sudoku.description,
     emoji: "🧩",
-    href: "/sudoku-katherine",
+    href: "/sudoku-katherine/",
     title: copy.sudoku.title,
   },
 ];

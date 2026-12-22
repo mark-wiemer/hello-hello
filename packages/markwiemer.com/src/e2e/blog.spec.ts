@@ -22,7 +22,7 @@ async function getListedPosts(page: Page): Promise<string[]> {
       .map(([, el]) => el.getAttribute("href"));
     return Array.from(hrefIterator)
       .filter((href) => href !== null)
-      .map((href) => href.slice("/blog/".length));
+      .map((href) => href.slice("/blog/".length).replace(/\/$/, ""));
   });
 }
 

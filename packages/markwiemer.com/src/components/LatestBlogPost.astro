@@ -12,7 +12,7 @@ const latestPost = (await getCollection("blog"))
 {
   latestPost && (
     <>
-      <a href={`/blog/${latestPost.id}`}>{latestPost.data.postTitle}</a>
+      <a href={`/blog/${latestPost.id}/`}>{latestPost.data.postTitle}</a>
       {" ("}
       <CustomDate date={latestPost.data.postDate} />
       {latestPost.data.lastUpdated && (

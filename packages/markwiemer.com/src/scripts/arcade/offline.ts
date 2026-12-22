@@ -5,7 +5,7 @@
 import { GAMES } from "./games";
 
 /** Every arcade page, home page first. */
-export const ARCADE_PAGES = ["/arcade-katherine", ...GAMES.map((game) => game.href)];
+export const ARCADE_PAGES = ["/arcade-katherine/", ...GAMES.map((game) => game.href)];
 
 /**
  * Matches `<script ... src="/path">` and `<link ... href="/path">` with a site-relative path.

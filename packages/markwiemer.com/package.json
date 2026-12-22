@@ -9,6 +9,7 @@
     "check": "astro check --config config/astro.config.mjs",
     "check:conflict-markers": "node scripts/check-conflict-markers.js",
     "check:inline-scripts": "bash scripts/check-inline-scripts.sh",
+    "check:trailing-slashes": "node scripts/check-trailing-slashes.ts",
     "dev": "astro dev --config config/astro.config.mjs",
     "e2e": "npm run playwright",
     "e2e:ci": "npm run build && npm run e2e:install && npm run e2e",

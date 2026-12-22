@@ -8,6 +8,8 @@ export const tasks: Task[] = [
   // Waits for the build because both write under `.astro/`
   { name: "test:ci", needs: ["build"] },
   { name: "build" },
+  // Reads the built pages in `dist`
+  { name: "check:trailing-slashes", needs: ["build"] },
   { name: "e2e:install" },
   { name: "e2e", needs: ["build", "e2e:install"] },
 ];

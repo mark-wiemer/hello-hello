@@ -25,7 +25,7 @@ test.describe("todo app", () => {
     await expect(miscWidgetsItem).toContainText("widgets");
     await expect(miscWidgetsItem.getByRole("link", { name: "a todo app" })).toHaveAttribute(
       "href",
-      "/todo",
+      "/todo/",
     );
   });
 
@@ -228,7 +228,7 @@ test.describe("todo app", () => {
   test("links back to miscellaneous widgets from the page footer", async ({ page }) => {
     const parentLink = page.getByRole("link", { name: "Miscellaneous - markwiemer.com" });
 
-    await expect(parentLink).toHaveAttribute("href", "/misc");
+    await expect(parentLink).toHaveAttribute("href", "/misc/");
     expect(
       await parentLink.evaluate((link) => {
         const paragraph = link.parentElement;

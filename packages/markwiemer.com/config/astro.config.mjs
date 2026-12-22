@@ -14,17 +14,17 @@ export default defineConfig({
   // Don't add more `/s/___` entries, use `/___` from now on. `/___` is cleaner and conflicts are very unlikely.
   // Also update ../src/pages/s.astro
   redirects: {
-    "/about": "/blog/who-am-i",
+    "/about": "/blog/who-am-i/",
     "/ai-instructions": "https://github.com/mark-wiemer/hello-hello/blob/main/packages/markwiemer.com/docs/guidelines.md#ai-instructions",
     "/ahkpp": "https://ahkpp.com",
-    "/blog/war-in-iran": "/blog/2026-war-in-iran",
-    "/luanti": "/software/luanti",
-    "/mocha": "/software/mocha",
-    "/mocha12": "/software/mocha/v12",
-    "/s/about": "/blog/who-am-i",
-    "/s/luanti": "/software/luanti",
-    "/s/mocha": "/software/mocha",
-    "/s/mocha12": "/software/mocha/v12",
+    "/blog/war-in-iran": "/blog/2026-war-in-iran/",
+    "/luanti": "/software/luanti/",
+    "/mocha": "/software/mocha/",
+    "/mocha12": "/software/mocha/v12/",
+    "/s/about": "/blog/who-am-i/",
+    "/s/luanti": "/software/luanti/",
+    "/s/mocha": "/software/mocha/",
+    "/s/mocha12": "/software/mocha/v12/",
   },
   vite: {
     plugins: [
