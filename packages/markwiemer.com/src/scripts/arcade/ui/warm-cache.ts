@@ -2,7 +2,7 @@
  * @file Once the service worker controls an arcade page, fetches every offline page and its files
  * so the service worker caches them and the whole arcade works offline.
  */
-import { OFFLINE_PAGES, assetUrls, moduleImports } from "../offline";
+import { OFFLINE_PAGES, OFFLINE_READY, assetUrls, moduleImports } from "../offline";
 
 async function waitForController(): Promise<void> {
   if (navigator.serviceWorker.controller) return;
@@ -35,7 +35,7 @@ export async function warmArcadeCache(): Promise<void> {
     }
   }
   console.debug(
-    `[arcade] cached ${OFFLINE_PAGES.length} pages and ${files.size} files for offline play in ${Math.round(performance.now() - started)} ms`,
+    `[arcade] cached ${OFFLINE_PAGES.length} pages and ${files.size} files ${OFFLINE_READY} in ${Math.round(performance.now() - started)} ms`,
   );
 }
 

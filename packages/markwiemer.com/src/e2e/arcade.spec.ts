@@ -1,6 +1,8 @@
 /** @file End-to-end tests for Katherine's Arcade pages. */
 import { expect, test, type Page } from "@playwright/test";
 
+import { copy } from "../scripts/arcade/copy";
+import { ARCADE_PAGES, OFFLINE_READY } from "../scripts/arcade/offline";
 import { startGitHubPagesServer } from "./github-pages-server";
 
 /** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
@@ -128,7 +130,7 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   page,
 }) => {
   const cached = page.waitForEvent("console", {
-    predicate: (message) => message.text().includes("for offline play"),
+    predicate: (message) => message.text().includes(OFFLINE_READY),
     timeout: 5000,
   });
   await page.goto("/arcade-katherine");
@@ -142,14 +144,17 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   await context.setOffline(false);
 });
 
-for (const firstPage of ["/arcade-katherine", "/sudoku-katherine"]) {
+/** The arcade home page and Sudoku, without closing slashes, so GitHub Pages redirects them */
+const [arcadePath, sudokuPath] = ARCADE_PAGES.map((path) => path.replace(/\/$/, ""));
+
+for (const firstPage of [arcadePath, sudokuPath]) {
   test(`Every arcade URL opens offline on GitHub Pages after one visit to ${firstPage}`, async ({
     page,
   }) => {
     const server = await startGitHubPagesServer();
     try {
       const cached = page.waitForEvent("console", {
-        predicate: (message) => message.text().includes("for offline play"),
+        predicate: (message) => message.text().includes(OFFLINE_READY),
         timeout: 5000,
       });
       await page.goto(server.url + firstPage);
@@ -159,15 +164,15 @@ for (const firstPage of ["/arcade-katherine", "/sudoku-katherine"]) {
       await server.close();
     }
 
-    await page.goto(server.url + "/sudoku-katherine");
+    await page.goto(server.url + sudokuPath);
     await page.getByRole("button", { name: "Easy" }).click();
     await expect(page.getByRole("gridcell").first()).toBeVisible();
     // The game in progress is still there at the other form of the URL
-    await page.goto(server.url + "/sudoku-katherine/");
+    await page.goto(`${server.url}${sudokuPath}/`);
     await expect(page.getByRole("gridcell").first()).toBeVisible();
-    for (const path of ["/arcade-katherine", "/arcade-katherine/"]) {
+    for (const path of [arcadePath, `${arcadePath}/`]) {
       await page.goto(server.url + path);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Katherine's Arcade");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(copy.app.title);
     }
     // The installed app opens at the manifest's `start_url`
     await page.goto(server.url + "/");

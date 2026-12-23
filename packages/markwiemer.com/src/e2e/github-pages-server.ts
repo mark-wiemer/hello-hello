@@ -11,6 +11,8 @@ const CONTENT_TYPES: Record<string, string> = {
   ".webmanifest": "application/manifest+json",
 };
 
+const HOST = "localhost";
+
 const isDirectory = (path: string) =>
   stat(path).then(
     (stats) => stats.isDirectory(),
@@ -20,7 +22,7 @@ const isDirectory = (path: string) =>
 /** Starts a server on a free port. Like GitHub Pages, it redirects `/page` to `/page/`. */
 export async function startGitHubPagesServer(root = "dist") {
   const server = createServer(async (request, response) => {
-    const { pathname } = new URL(request.url ?? "/", "http://localhost");
+    const { pathname } = new URL(request.url ?? "/", `http://${HOST}`);
     let file = join(root, pathname);
     if (await isDirectory(file)) {
       if (!pathname.endsWith("/")) {
@@ -37,9 +39,9 @@ export async function startGitHubPagesServer(root = "dist") {
       response.writeHead(404).end();
     }
   });
-  await new Promise<void>((resolve) => server.listen(0, "localhost", resolve));
+  await new Promise<void>((resolve) => server.listen(0, HOST, resolve));
   return {
-    url: `http://localhost:${(server.address() as AddressInfo).port}`,
+    url: `http://${HOST}:${(server.address() as AddressInfo).port}`,
     close: () => {
       server.closeAllConnections();
       return new Promise((resolve) => server.close(resolve));
