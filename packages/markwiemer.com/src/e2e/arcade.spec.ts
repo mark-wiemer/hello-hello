@@ -1,4 +1,5 @@
 /** @file End-to-end tests for Katherine's Arcade pages. */
+import { PATHS } from "../scripts/paths";
 import { expect, test, type Page } from "@playwright/test";
 
 /** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
@@ -8,7 +9,7 @@ function filledCell(page: Page, position: string) {
 
 /** Starts an easy game, types 5 into the first empty cell in box 1, and returns its position. */
 async function placeFiveInEmptyCell(page: Page): Promise<string> {
-  await page.goto("/sudoku-katherine");
+  await page.goto(PATHS.sudoku);
   await page.getByRole("button", { name: "Easy" }).click();
   const empty = page.getByRole("gridcell", { name: /^Empty, box 1/ }).first();
   const position = ((await empty.getAttribute("aria-label")) ?? "").replace("Empty, ", "");
@@ -38,22 +39,22 @@ async function openAlmostSolvedGame(page: Page) {
       won: false,
     }),
   );
-  await page.goto("/sudoku-katherine");
+  await page.goto(PATHS.sudoku);
 }
 
 test.describe("Katherine's Arcade", () => {
   test("games page links to the arcade", async ({ page }) => {
-    await page.goto("/games/");
+    await page.goto(PATHS.games);
     await expect(page.getByRole("link", { name: "Katherine's Arcade" })).toHaveAttribute(
       "href",
-      "/arcade-katherine/",
+      PATHS.arcade,
     );
   });
 
   test("arcade home page links to Sudoku", async ({ page }) => {
-    await page.goto("/arcade-katherine");
+    await page.goto(PATHS.arcade);
     await page.getByRole("link", { name: /^Sudoku/ }).click();
-    await expect(page).toHaveURL(/\/sudoku-katherine\/$/);
+    await expect(page).toHaveURL(PATHS.sudoku);
   });
 
   test("Sudoku places a digit and undoes it", async ({ page }) => {
@@ -71,7 +72,7 @@ test.describe("Katherine's Arcade", () => {
   });
 
   test("Sudoku notes switch keeps its size when toggled", async ({ page }) => {
-    await page.goto("/sudoku-katherine");
+    await page.goto(PATHS.sudoku);
     await page.getByRole("button", { name: "Easy" }).click();
     const notes = page.getByRole("switch", { name: "Notes" });
     const digit = page.locator('[data-digit="1"]');
@@ -87,7 +88,7 @@ test.describe("Katherine's Arcade", () => {
   });
 
   test("Sudoku notes switch shows only its current label", async ({ page }) => {
-    await page.goto("/sudoku-katherine");
+    await page.goto(PATHS.sudoku);
     await page.getByRole("button", { name: "Easy" }).click();
     const notes = page.getByRole("switch", { name: "Notes" });
     await notes.click();
@@ -97,7 +98,7 @@ test.describe("Katherine's Arcade", () => {
   });
 
   test("Sudoku page defines its terms in a glossary", async ({ page }) => {
-    await page.goto("/sudoku-katherine");
+    await page.goto(PATHS.sudoku);
     const glossary = page.getByRole("region", { name: "Glossary" });
     await expect(glossary.getByRole("term").filter({ hasText: "board" })).toBeVisible();
   });
@@ -129,13 +130,13 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
     predicate: (message) => message.text().includes("for offline play"),
     timeout: 5000,
   });
-  await page.goto("/arcade-katherine/");
+  await page.goto(PATHS.arcade);
   await cached;
 
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Katherine's Arcade");
-  await page.goto("/sudoku-katherine/");
+  await page.goto(PATHS.sudoku);
   await expect(page.getByRole("button", { name: "Easy" })).toBeVisible();
   await context.setOffline(false);
 });

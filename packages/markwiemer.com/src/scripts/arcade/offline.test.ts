@@ -1,5 +1,6 @@
 /** @file Tests for finding the files an arcade page needs offline. */
 import { describe, expect, it } from "vitest";
+import { PATHS } from "../paths";
 
 import { ARCADE_PAGES, assetUrls, moduleImports } from "./offline";
 
@@ -28,7 +29,7 @@ describe("assetUrls", () => {
 });
 
 it("covers the arcade home page and every game", () => {
-  expect(ARCADE_PAGES).toEqual(["/arcade-katherine/", "/sudoku-katherine/"]);
+  expect(ARCADE_PAGES).toEqual([PATHS.arcade, PATHS.sudoku]);
 });
 
 describe("moduleImports", () => {

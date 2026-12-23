@@ -4,6 +4,7 @@ import ArcadeLayout from "@/components/arcade/ArcadeLayout.astro";
 import { copy } from "@/scripts/arcade/copy";
 import { CREDITS } from "@/scripts/arcade/credits";
 import { GAMES } from "@/scripts/arcade/games";
+import { PATHS } from "@/scripts/paths";
 ---
 
 <ArcadeLayout pageTitle={copy.app.title} backLink={false}>
@@ -53,6 +54,6 @@ import { GAMES } from "@/scripts/arcade/games";
   </section>
 
   <footer class="arcade-footer">
-    <a href="/games/">{copy.app.backToSiteGames}</a>
+    <a href={PATHS.games}>{copy.app.backToSiteGames}</a>
   </footer>
 </ArcadeLayout>

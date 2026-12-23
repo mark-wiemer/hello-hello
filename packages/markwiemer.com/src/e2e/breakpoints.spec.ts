@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 /** Returns the number of columns in a CSS grid element */
 async function getColumnCount(page: Page, selector: string): Promise<number> {
   return await page.evaluate((sel) => {
@@ -26,7 +28,7 @@ test.describe("modern app chart", () => {
     max: number,
     expected: [number, number],
   ) => {
-    await page.goto("/software");
+    await page.goto(PATHS.software);
     const viewportWidths = [min, Math.floor((max + min) / 2), max];
     for (let i = 0; i < 15; i++) {
       viewportWidths.push(Math.floor(Math.random() * (max - min) + min));

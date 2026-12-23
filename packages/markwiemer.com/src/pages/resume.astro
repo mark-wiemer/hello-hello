@@ -3,6 +3,7 @@ import { inlineScript } from "@/scripts/inline";
 import { equalizeColophonWidths } from "@/scripts/resume/equalize-colophon-widths";
 import Layout from "@/layouts/Layout.astro";
 import "@/assets/resume.css";
+import { PATHS } from "@/scripts/paths";
 
 const colophonId = "colophon";
 const rowClass = "row";
@@ -112,7 +113,7 @@ const projects: ProjectEntry[] = [
 <Layout pageTitle="Resume" klass="resume" customHeading>
   <h1>Mark Wiemer</h1>
   <div id={colophonId}>
-    <span id={`${colophonId}-left`}><a href="/">markwiemer.com</a></span>
+    <span id={`${colophonId}-left`}><a href={PATHS.home}>markwiemer.com</a></span>
     <p>March 2026</p>
     <p id={`${colophonId}-right`}>markwiemer at outlook 🤓</p>
   </div>

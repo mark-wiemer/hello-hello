@@ -1,8 +1,10 @@
 import { test, expect } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 test.describe("site navigation", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+    await page.goto(PATHS.home);
   });
 
   test("names the navigation landmark and exposes the toggle relationship", async ({ page }) => {
@@ -74,7 +76,7 @@ test.describe("site navigation", () => {
 test.describe("site menu text", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto("/glossary");
+    await page.goto(PATHS.glossary);
   });
 
   // The closed menu has no width, so any text that can wrap does

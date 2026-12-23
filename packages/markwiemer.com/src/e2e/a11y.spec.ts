@@ -1,22 +1,24 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+import { PATHS } from "../scripts/paths";
+
 const pages: { name: string; path: string; disableRules?: string[] }[] = [
-  { name: "Home page", path: "/" },
-  { name: "Katherine's Arcade", path: "/arcade-katherine" },
-  { name: "Sudoku", path: "/sudoku-katherine" },
+  { name: "Home page", path: PATHS.home },
+  { name: "Katherine's Arcade", path: PATHS.arcade },
+  { name: "Sudoku", path: PATHS.sudoku },
   {
     name: "Snake game",
-    path: "/games/snake/",
+    path: `${PATHS.games}snake/`,
     // Standalone game page without standard page landmarks or headings
     disableRules: ["landmark-one-main", "page-has-heading-one", "region"],
   },
-  { name: "About page", path: "/blog/who-am-i/" },
-  { name: "Glossary", path: "/glossary/" },
-  { name: "Miscellaneous", path: "/misc/" },
-  { name: "Resume", path: "/resume/" },
-  { name: "Software", path: "/software/" },
-  { name: "Todo", path: "/todo/" },
+  { name: "About page", path: PATHS.about },
+  { name: "Glossary", path: PATHS.glossary },
+  { name: "Miscellaneous", path: PATHS.misc },
+  { name: "Resume", path: PATHS.resume },
+  { name: "Software", path: PATHS.software },
+  { name: "Todo", path: PATHS.todo },
 ];
 
 for (const { name, path, disableRules } of pages) {

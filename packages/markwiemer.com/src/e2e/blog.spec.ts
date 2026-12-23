@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 /** Returns the number of columns in a CSS grid element */
 // async function getColumnCount(page: Page, selector: string): Promise<number> {
 //   return await page.evaluate((sel) => {
@@ -15,20 +17,20 @@ import { test, expect, type Page } from "@playwright/test";
  * @returns all hrefs to `/blog/*` at the current URL in the `main` element
  */
 async function getListedPosts(page: Page): Promise<string[]> {
-  return await page.evaluate(() => {
+  return await page.evaluate((blogPath) => {
     const hrefIterator = document
-      .querySelectorAll(`main a[href^="/blog/"`)
+      .querySelectorAll(`main a[href^="${blogPath}"]`)
       .entries()
       .map(([, el]) => el.getAttribute("href"));
     return Array.from(hrefIterator)
       .filter((href) => href !== null)
-      .map((href) => href.slice("/blog/".length).replace(/\/$/, ""));
-  });
+      .map((href) => href.slice(blogPath.length).replace(/\/$/, ""));
+  }, PATHS.blog);
 }
 
 test.describe("blog index", () => {
   test("lists all blog posts", async ({ page }) => {
-    await page.goto("/blog");
+    await page.goto(PATHS.blog);
 
     /** All blog entries in order, oldest first */
     const expectedListedBlogIds = [

@@ -1,9 +1,11 @@
 import { test, expect } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 test.describe("shared button accessibility", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("theme", "light"));
-    await page.goto("/");
+    await page.goto(PATHS.home);
   });
 
   test("menu and settings buttons have 44px targets", async ({ page }) => {

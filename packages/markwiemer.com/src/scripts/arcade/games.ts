@@ -1,4 +1,5 @@
 /** @file Registry of games shown on the Katherine's Arcade home page. */
+import { PATHS } from "../paths";
 import { copy } from "./copy";
 
 /** One game card on the arcade home page. */
@@ -15,7 +16,7 @@ export const GAMES: ArcadeGame[] = [
   {
     description: copy.sudoku.description,
     emoji: "🧩",
-    href: "/sudoku-katherine/",
+    href: PATHS.sudoku,
     title: copy.sudoku.title,
   },
 ];

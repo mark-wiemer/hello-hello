@@ -2,10 +2,11 @@
  * @file Lists the pages and files Katherine's Arcade needs offline,
  * so any arcade page can fetch them once and let the service worker cache them.
  */
+import { PATHS } from "../paths";
 import { GAMES } from "./games";
 
 /** Every arcade page, home page first. */
-export const ARCADE_PAGES = ["/arcade-katherine/", ...GAMES.map((game) => game.href)];
+export const ARCADE_PAGES = [PATHS.arcade, ...GAMES.map((game) => game.href)];
 
 /**
  * Matches `<script ... src="/path">` and `<link ... href="/path">` with a site-relative path.

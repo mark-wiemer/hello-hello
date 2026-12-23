@@ -4,6 +4,7 @@ import Dropdown from "@/components/Dropdown.astro";
 import NumberStepper from "@/components/NumberStepper.astro";
 import TextInput from "@/components/TextInput.astro";
 import { todoCopy } from "@/scripts/todo/copy";
+import { PATHS } from "@/scripts/paths";
 ---
 
 <Layout pageTitle={todoCopy.pageTitle}>
@@ -283,7 +284,7 @@ import { todoCopy } from "@/scripts/todo/copy";
 
     <hr />
     <p>
-      {todoCopy.footer.seeAlso} <a href="/misc/">{todoCopy.footer.linkText}</a>
+      {todoCopy.footer.seeAlso} <a href={PATHS.misc}>{todoCopy.footer.linkText}</a>
     </p>
   </div>
 </Layout>
