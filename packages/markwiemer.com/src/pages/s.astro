@@ -1,18 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-
-// Ref ../config/astro.config.mjs
-const links: [string, string][] = [
-  ["about", "/blog/who-am-i"],
-  [
-    "ai-instructions",
-    "https://github.com/mark-wiemer/hello-hello/blob/main/packages/markwiemer.com/docs/guidelines.md#ai-instructions",
-  ],
-  ["ahkpp", "https://ahkpp.com"],
-  ["luanti", "/software/luanti"],
-  ["mocha", "/software/mocha"],
-  ["mocha12", "/software/mocha/v12"],
-];
+import { PATHS } from "@/scripts/paths";
+import { SHORT_LINKS } from "@/scripts/short-links";
 ---
 
 <Layout pageTitle="Short links">
@@ -26,13 +15,13 @@ const links: [string, string][] = [
       <th>Short link</th>
       <th>Full slug</th>
     </thead>
-    {links.map((linkRow) => (
+    {Object.entries(SHORT_LINKS).map(([name, destination]) => (
       <tr>
         <td>
-          <a href={`/${linkRow[0]}`}>{linkRow[0]}</a>
+          <a href={`/${name}/`}>{name}</a>
         </td>
         <td>
-          <code>{linkRow[1]}</code>
+          <code>{destination}</code>
         </td>
       </tr>
     ))}
@@ -49,6 +38,6 @@ const links: [string, string][] = [
   <hr />
 
   <p>
-    See also <a href="/">Home - markwiemer.com</a>
+    See also <a href={PATHS.home}>Home - markwiemer.com</a>
   </p>
 </Layout>

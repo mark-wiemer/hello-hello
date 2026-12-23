@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { PATHS } from "@/scripts/paths";
 
 /*
 We're using the lens "parts of a system" not "actions to manage a system"
@@ -121,7 +122,7 @@ const modernAppBottomSections = [
   </div>
   <h2>Luanti</h2>
   <p>
-    <a href="/software/luanti">Luanti</a> is an open-source "<a href="/glossary#boxel">boxel</a>"
+    <a href={PATHS.luanti}>Luanti</a> is an open-source "<a href={`${PATHS.glossary}#boxel`}>boxel</a>"
     game creation system including a game engine, distribution site, and application for players.
     I'm currently working on <a href="https://github.com/luanti-org/docs.luanti.org/issues/296"
       >rewriting Luanti's documentation</a
@@ -130,16 +131,16 @@ const modernAppBottomSections = [
   </p>
   <h2>Mocha</h2>
   <p>
-    <a href="/software/mocha">Mocha</a> is the classic, reliable, trusted test framework for Node.js
+    <a href={PATHS.mocha}>Mocha</a> is the classic, reliable, trusted test framework for Node.js
     and the browser that was created in 2011. I've been a maintainer since August 2025, so I'm certainly
     no expert yet, but I've used Mocha significantly for testing <a href="https://ahkpp.com"
       >AHK++</a
     >, a VS Code extension that provides language support for a niche programming language.
   </p>
   <h2>GitHub</h2>
-  <p><a href="/software/github">GitHub</a> has tons of features that I'm learning more about.</p>
+  <p><a href={PATHS.github}>GitHub</a> has tons of features that I'm learning more about.</p>
   <hr />
-  <p>See also <a href="/">Home - markwiemer.com</a></p>
+  <p>See also <a href={PATHS.home}>Home - markwiemer.com</a></p>
 </Layout>
 
 <style>

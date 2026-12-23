@@ -2,6 +2,7 @@
 import CustomDate from "@/components/CustomDate.astro";
 import { oldestFirst } from "@/utils/date";
 import { getCollection } from "astro:content";
+import { blogPostPath } from "@/scripts/paths";
 
 const latestPost = (await getCollection("blog"))
   .filter((post) => post.data.listed ?? true)
@@ -12,7 +13,7 @@ const latestPost = (await getCollection("blog"))
 {
   latestPost && (
     <>
-      <a href={`/blog/${latestPost.id}`}>{latestPost.data.postTitle}</a>
+      <a href={blogPostPath(latestPost.id)}>{latestPost.data.postTitle}</a>
       {" ("}
       <CustomDate date={latestPost.data.postDate} />
       {latestPost.data.lastUpdated && (

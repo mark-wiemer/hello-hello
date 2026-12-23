@@ -2,6 +2,7 @@
 import { oldestFirst } from "@/utils/date";
 import CustomDate from "@/components/CustomDate.astro";
 import { getCollection, type InferEntrySchema } from 'astro:content';
+import { blogPostPath } from "@/scripts/paths";
 
 type PostListItem = InferEntrySchema<"blog"> & {
   slug: string;
@@ -41,7 +42,7 @@ const posts = (await getCollection('blog'))
   {
     posts.map((post) => (
       <li>
-        <CustomDate date={post.postDate} />{post.postType === "notes" ? " (notes): " : ": "}<a href={`/blog/${post.slug}`}>{post.postTitle}</a>
+        <CustomDate date={post.postDate} />{post.postType === "notes" ? " (notes): " : ": "}<a href={blogPostPath(post.slug)}>{post.postTitle}</a>
         {post.lastUpdated ? (
           <>
             {" "}

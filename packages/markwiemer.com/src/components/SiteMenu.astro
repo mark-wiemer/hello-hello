@@ -4,6 +4,7 @@ import { handleThemeToggle } from "@/scripts/site-menu/handle-theme-toggle";
 import { inlineScript } from "@/scripts/inline";
 import { handleNavToggle } from "@/scripts/site-menu/handle-nav-toggle";
 import NavEntry from "@/components/NavEntry.astro";
+import { PATHS } from "@/scripts/paths";
 ---
 
 <button
@@ -24,14 +25,14 @@ import NavEntry from "@/components/NavEntry.astro";
   <nav aria-label="Site navigation">
     <h2>Here</h2>
     <ul aria-label="Sitemap">
-      <NavEntry href="/" text="Home" />
-      <NavEntry href="/blog/who-am-i" text="About" />
-      <NavEntry href="/blog" text="Blog" />
-      <NavEntry href="/games" text="Games" />
-      <NavEntry href="/glossary" text="Glossary" />
-      <NavEntry href="/misc" text="Miscellaneous" />
-      <NavEntry href="/resume" text="Resume" />
-      <NavEntry href="/software" text="Software" />
+      <NavEntry href={PATHS.home} text="Home" />
+      <NavEntry href={PATHS.about} text="About" />
+      <NavEntry href={PATHS.blog} text="Blog" />
+      <NavEntry href={PATHS.games} text="Games" />
+      <NavEntry href={PATHS.glossary} text="Glossary" />
+      <NavEntry href={PATHS.misc} text="Miscellaneous" />
+      <NavEntry href={PATHS.resume} text="Resume" />
+      <NavEntry href={PATHS.software} text="Software" />
     </ul>
     <h2>Elsewhere</h2>
     <ul aria-label="External links">

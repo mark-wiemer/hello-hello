@@ -1,5 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 
+import { blogPostPath, PATHS } from "../scripts/paths";
+
+/** A post that shows dates */
+const POST_PATH = blogPostPath("testing-accessibility-reflow");
+
 function getTimes(page: Page) {
   return page.locator("time.custom-date");
 }
@@ -21,7 +26,7 @@ const isoLabel = datetimePrefix + iso;
 
 test.describe("CustomDate component", () => {
   test("blog list renders dates in <time> elements", async ({ page }) => {
-    await page.goto("/blog/");
+    await page.goto(PATHS.blog);
     const times = getTimes(page);
     await expect(times.first()).toBeVisible();
     const count = await times.count();
@@ -35,7 +40,7 @@ test.describe("CustomDate component", () => {
   });
 
   test("blog post detail page renders dates in <time> elements", async ({ page }) => {
-    await page.goto("/blog/testing-accessibility-reflow/");
+    await page.goto(POST_PATH);
     const times = getTimes(page);
     await expect(times.first()).toBeVisible();
     const datetime = await times.first().getAttribute("datetime");
@@ -43,7 +48,7 @@ test.describe("CustomDate component", () => {
   });
 
   test("dates are formatted using locale by default (not ISO)", async ({ page }) => {
-    await page.goto("/blog/");
+    await page.goto(PATHS.blog);
     const firstDate = getTimes(page).first();
     await expect(firstDate).toBeVisible();
     const text = await firstDate.textContent();
@@ -53,7 +58,7 @@ test.describe("CustomDate component", () => {
 
 test.describe("Datetimes toggle", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/blog/");
+    await page.goto(PATHS.blog);
     await page.evaluate(() => localStorage.removeItem("dateFormat"));
   });
 
@@ -104,7 +109,7 @@ test.describe("Datetimes toggle", () => {
     await expect(toggle).toHaveText(isoLabel);
 
     // Navigate to a blog post
-    await page.goto("/blog/testing-accessibility-reflow/");
+    await page.goto(POST_PATH);
     toggle = await openNavAndGetDateToggle(page);
     await expect(toggle).toHaveText(isoLabel);
 
@@ -121,7 +126,7 @@ test.describe("Datetimes toggle", () => {
     // Set ISO preference before navigating
     await page.evaluate(() => localStorage.setItem("dateFormat", "iso"));
 
-    await page.goto("/blog/testing-accessibility-reflow/");
+    await page.goto(POST_PATH);
     const firstDate = getTimes(page).first();
     await expect(firstDate).toBeVisible();
     const text = await firstDate.textContent();
@@ -143,7 +148,7 @@ test.describe("Datetimes toggle", () => {
   });
 
   test("home page also shows dates with toggle support", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(PATHS.home);
     const times = getTimes(page);
     const count = await times.count();
     if (count === 0) return; // Home page may not have dates

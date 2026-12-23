@@ -25,14 +25,21 @@ Start each response with `markwiemer.com:` and any other required prefixes.
   `npm run check:inline-scripts` enforces this.
 - Never hardcode a z-index: add it to the z-index table in `src/public/styles.css` and use that variable.
 - Take shared timings, like the loading indicator delay, from CSS variables in `src/public/styles.css`.
+- Don't repeat a string literal: save it as a constant and reference it, in tests too.
+  Exceptions are Markdown and plain HTML, which can't use constants, and a test that pins a published value.
 
 ## URLs
 
+- Link to pages from code with `PATHS` or `blogPostPath` from `src/scripts/paths.ts`,
+  and add short links to `src/scripts/short-links.ts`.
 - Give new pages short canonical URLs at the site root,
   e.g. `/sudoku-katherine`, not `/games/katherines-arcade/sudoku`.
 - Start each URL with a word no other page's URL starts with.
 - Serve the page at its short URL directly,
-  and add redirects in `config/astro.config.mjs` only for old or alternate URLs.
+  and add redirects in `src/scripts/short-links.ts` only for old or alternate URLs.
+- End every internal link's path with a slash, e.g. `/blog/` or `/glossary/#boxel`,
+  because GitHub Pages redirects `/page` to `/page/`.
+  `npm run check:trailing-slashes` enforces this on the built site.
 
 ## Copy (user-facing text)
 
