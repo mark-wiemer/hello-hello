@@ -36,4 +36,9 @@ export const CREDITS: Credit[] = [
     url: "https://www.applevis.com/apps/ios/games/blindfold-sudoku",
     usedFor: "How another accessible Sudoku app exposes row, column, and box.",
   },
+  {
+    title: "Yahtzee instructions - Hasbro",
+    url: "https://instructions.hasbro.com/en-us/instruction/yahtzee-dice-game",
+    usedFor: "Yahtzee scoring, bonuses and the joker rule.",
+  },
 ];
