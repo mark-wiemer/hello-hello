@@ -1,7 +1,7 @@
 /** @file Tests for finding the files an arcade page needs offline. */
 import { describe, expect, it } from "vitest";
 
-import { ARCADE_PAGES, assetUrls, moduleImports } from "./offline";
+import { ARCADE_PAGES, assetUrls, moduleImports, OFFLINE_PAGES } from "./offline";
 
 describe("assetUrls", () => {
   it("finds same-site scripts, stylesheets, icons, and manifests", () => {
@@ -29,6 +29,10 @@ describe("assetUrls", () => {
 
 it("covers the arcade home page and every game", () => {
   expect(ARCADE_PAGES).toEqual(["/arcade-katherine", "/sudoku-katherine"]);
+});
+
+it("keeps the page where the installed app opens, plus the arcade", () => {
+  expect(OFFLINE_PAGES).toEqual(["/", ...ARCADE_PAGES]);
 });
 
 describe("moduleImports", () => {

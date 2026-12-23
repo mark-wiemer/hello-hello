@@ -62,6 +62,9 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - If `npm run build` fails with `NoImageMetadata`,
   check whether Git LFS downloaded the images in `src/assets`.
 
+- GitHub Pages redirects `/page` to `/page/`, but `astro preview` doesn't.
+  Test service worker changes with `startGitHubPagesServer` from `src/e2e/github-pages-server.ts`.
+
 ## Workout timer
 
 - Remember settings in `localStorage`. Don't write them to the address bar;

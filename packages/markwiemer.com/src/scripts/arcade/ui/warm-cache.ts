@@ -1,8 +1,8 @@
 /**
- * @file Once the service worker controls an arcade page, fetches every arcade page and its files
+ * @file Once the service worker controls an arcade page, fetches every offline page and its files
  * so the service worker caches them and the whole arcade works offline.
  */
-import { ARCADE_PAGES, assetUrls, moduleImports } from "../offline";
+import { OFFLINE_PAGES, OFFLINE_READY, assetUrls, moduleImports } from "../offline";
 
 async function waitForController(): Promise<void> {
   if (navigator.serviceWorker.controller) return;
@@ -11,14 +11,14 @@ async function waitForController(): Promise<void> {
   );
 }
 
-/** Fetches arcade pages and their files through the service worker. Safe to call on every visit. */
+/** Fetches offline pages and their files through the service worker. Safe to call on every visit. */
 export async function warmArcadeCache(): Promise<void> {
   if (!("serviceWorker" in navigator) || !navigator.onLine) return;
   await navigator.serviceWorker.ready;
   await waitForController();
   const started = performance.now();
   const files = new Set<string>();
-  for (const page of ARCADE_PAGES) {
+  for (const page of OFFLINE_PAGES) {
     const response = await fetch(page);
     if (response.ok) for (const url of assetUrls(await response.text())) files.add(url);
   }
@@ -35,7 +35,7 @@ export async function warmArcadeCache(): Promise<void> {
     }
   }
   console.debug(
-    `[arcade] cached ${ARCADE_PAGES.length} pages and ${files.size} files for offline play in ${Math.round(performance.now() - started)} ms`,
+    `[arcade] cached ${OFFLINE_PAGES.length} pages and ${files.size} files ${OFFLINE_READY} in ${Math.round(performance.now() - started)} ms`,
   );
 }
 
