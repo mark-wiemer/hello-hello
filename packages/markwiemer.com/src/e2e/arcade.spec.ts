@@ -139,3 +139,36 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   await expect(page.getByRole("button", { name: "Easy" })).toBeVisible();
   await context.setOffline(false);
 });
+
+test.describe("Yahtzee", () => {
+  test("solo: roll, score, then undo", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    await page.getByRole("button", { name: /in Chance$/ }).click();
+    await expect(page.getByRole("button", { name: "Roll (3 left)" })).toBeVisible();
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect(page.getByRole("button", { name: /in Chance$/ })).toBeVisible();
+  });
+
+  test("passes the turn between players and survives a reload", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "2 players" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    await page.getByRole("button", { name: /in Chance$/ }).click();
+    await page.reload();
+    await expect(page.getByText("Player 2's turn")).toBeVisible();
+  });
+
+  test("the robot takes its turn", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Play the robot" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    await page.getByRole("button", { name: /in Chance$/ }).click();
+    await expect(page.getByText("Your turn")).toBeHidden();
+    await expect(page.getByRole("button", { name: "Roll (3 left)" })).toBeEnabled({
+      timeout: 8000,
+    });
+    await expect(page.getByText(/^Robot scored \d+ in /).first()).toBeAttached();
+  });
+});

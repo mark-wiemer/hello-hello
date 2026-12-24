@@ -34,7 +34,7 @@ export type HistoryOptions<S, A> = {
   /** Describe a logged action, e.g. `Placed 4 in row 1, column 3` */
   describe: (action: A, before: S, after: S) => string;
   /** Return false for actions that change state but shouldn't be undoable, like moving a cursor */
-  isLogged?: (action: A) => boolean;
+  isLogged?: (action: A, before: S) => boolean;
   /** Maximum number of undo steps to keep (default 500) */
   limit?: number;
 };
@@ -79,7 +79,7 @@ export function historyReducer<S, A>(
         const { action } = command;
         const next = reducer(history.present, action);
         if (next === history.present) return history;
-        if (!isLogged(action)) return { ...history, present: next };
+        if (!isLogged(action, history.present)) return { ...history, present: next };
         const entry: LogEntry<A> = {
           id: history.nextId,
           action,

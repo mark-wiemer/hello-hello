@@ -1,0 +1,76 @@
+/* Yahtzee page styles, loaded after /styles.css and arcade.css. */
+
+.yahtzee-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.yahtzee-status {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.yahtzee-die {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid var(--color-text-primary);
+  border-radius: var(--border-radius-button);
+  background: var(--color-body);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.yahtzee-die[aria-pressed="true"] {
+  border-color: var(--color-link-primary);
+  background: var(--arcade-same-digit);
+  box-shadow: 0 0 0 3px var(--color-link-primary);
+}
+
+.yahtzee-card {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.yahtzee-card th,
+.yahtzee-card td {
+  padding: 0.25rem;
+  border: 1px solid var(--arcade-cell-line);
+}
+
+.yahtzee-card th[scope="row"] {
+  text-align: left;
+}
+
+.yahtzee-card .yahtzee-current {
+  background: var(--arcade-related);
+}
+
+.arcade .yahtzee-card .arcade-button {
+  width: 100%;
+  padding: 0;
+  color: var(--arcade-player-text);
+}
+
+.yahtzee-new {
+  margin-top: 1rem;
+}
+
+.yahtzee-help {
+  color: var(--arcade-muted);
+}
+
+.yahtzee-glossary dt {
+  font-weight: 700;
+}
+
+.yahtzee-glossary dd {
+  margin: 0 0 0.5rem;
+}

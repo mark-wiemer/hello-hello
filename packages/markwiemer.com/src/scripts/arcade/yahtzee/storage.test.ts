@@ -1,0 +1,22 @@
+/** @file Tests for saving the Yahtzee game. */
+import { expect, it } from "vitest";
+
+import { memoryStore } from "../store";
+import { gameReducer, newGameState } from "./game";
+import { loadGame, saveGame, YAHTZEE_KEY } from "./storage";
+
+it("round-trips a game", () => {
+  const store = memoryStore();
+  const state = gameReducer(newGameState("robot", 2, 3), { type: "roll" });
+  saveGame(state, store);
+  expect(loadGame(store)).toEqual(state);
+});
+
+it("rejects missing or tampered data", () => {
+  const store = memoryStore();
+  expect(loadGame(store)).toBeNull();
+  for (const raw of ["{", "null", JSON.stringify({ ...newGameState("players", 1, 1), turn: 4 })]) {
+    store.setItem(YAHTZEE_KEY, raw);
+    expect(loadGame(store)).toBeNull();
+  }
+});
