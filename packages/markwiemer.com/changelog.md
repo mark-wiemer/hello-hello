@@ -4,6 +4,9 @@
 
 Yahtzee in Katherine's Arcade:
 
+- Score rows are shorter and their text bigger
+- A held die is outlined without a fill
+- Player name fields are dark in dark mode
 - A phone held sideways fits the whole game on one screen
 - Score numbers sit in the vertical middle of their buttons
 - "Upper sum" says 63+ earns the bonus, and "upper bonus" says it is worth 35 points

@@ -341,6 +341,40 @@ test.describe("Yahtzee", () => {
     }
   });
 
+  test("keeps score rows short in portrait", async ({ page }) => {
+    await page.setViewportSize({ height: 800, width: 360 });
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "4 players" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    const row = page.getByRole("row", { name: /^Chance/ });
+    expect((await row.boundingBox())?.height).toBeLessThanOrEqual(28);
+    await expect(row.getByRole("button")).toHaveCSS("font-size", "14px");
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(360);
+  });
+
+  test("outlines a held die without filling it", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    const die = page.getByRole("button", { name: /^Die 1/ });
+    const fill = () => die.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const unheld = await fill();
+    await die.click();
+    await expect(die).toHaveAttribute("aria-pressed", "true");
+    await expect(die).not.toHaveCSS("box-shadow", "none");
+    await page.mouse.move(0, 0);
+    expect(await fill()).toBe(unheld);
+  });
+
+  test("gives name inputs a dark background in dark mode", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/yahtzee-katherine");
+    const input = page.getByRole("textbox").first();
+    // Transparent, so the dark page shows through
+    await expect(input).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  });
+
   test("trims the font's extra space so score digits sit in the middle", async ({ page }) => {
     await page.goto("/yahtzee-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
