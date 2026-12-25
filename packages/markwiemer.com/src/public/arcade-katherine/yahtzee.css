@@ -28,7 +28,6 @@
 
 .yahtzee-die[aria-pressed="true"] {
   border-color: var(--color-link-primary);
-  background: var(--arcade-same-digit);
   box-shadow: 0 0 0 3px var(--color-link-primary);
 }
 
@@ -41,14 +40,15 @@
 
 .yahtzee-card {
   flex: 1;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   border-collapse: collapse;
   text-align: center;
 }
 
 .yahtzee-card th,
 .yahtzee-card td {
-  padding: 0.1rem;
+  padding: 0 0.1rem;
+  line-height: 1.2;
   border: 1px solid var(--arcade-cell-line);
 }
 
@@ -81,7 +81,11 @@
 .arcade .yahtzee-card .arcade-button {
   width: 100%;
   min-width: 1.5rem;
+  /* Shorter than other arcade buttons to keep rows compact, still above the 24px minimum */
+  height: 1.5rem;
+  min-height: 1.5rem;
   padding: 0;
+  font-size: 0.875rem;
   /* Trims the font's extra space, so digits sit in the vertical middle at any button height */
   text-box: trim-both cap alphabetic;
   color: var(--arcade-player-text);
@@ -184,6 +188,9 @@
 }
 
 .yahtzee-names input {
+  /* Follows the page, so the field is dark in dark mode */
+  background: transparent;
+  color: inherit;
   min-height: var(--size-button-target);
   font: inherit;
 }
