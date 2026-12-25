@@ -5,6 +5,7 @@ import {
   emptyCard,
   isYahtzee,
   scoreOptions,
+  SUPER_BONUS,
   YAHTZEE_BONUS,
   type Category,
   type ScoreCard,
@@ -13,11 +14,22 @@ import {
 /** `players` shares one device; `robot` is one person (player 0) against the robot (player 1). */
 export type Mode = "players" | "robot";
 export const MAX_PLAYERS = 4;
+export const MAX_NAME_LENGTH = 12;
 
 export type GameState = {
   mode: Mode;
   cards: ScoreCard[];
   turn: number;
+  /** Custom player names; empty means the default name */
+  names: string[];
+  /** Which color each die wears, so a die keeps its color as it moves */
+  colors: number[];
+  /** Whether this game plays with Super Yahtzee */
+  superRule: boolean;
+  /** Whether unused rolls carry over to the player's later turns */
+  bankRule: boolean;
+  /** This turn's super die, or null before a Yahtzee */
+  superDie: number | null;
   dice: number[];
   held: boolean[];
   /** Rolls used this turn, 0 to 3 */
@@ -29,10 +41,26 @@ export type GameState = {
 };
 
 export type GameAction =
-  { type: "roll" } | { type: "hold"; index: number } | { type: "score"; category: Category };
+  | { type: "roll" }
+  | { type: "hold"; index: number }
+  | { type: "score"; category: Category };
 
-export function newGameState(mode: Mode, players: number, seed: number): GameState {
+export function newGameState(
+  mode: Mode,
+  players: number,
+  seed: number,
+  {
+    names = [],
+    superRule = false,
+    bankRule = false,
+  }: { names?: string[]; superRule?: boolean; bankRule?: boolean } = {},
+): GameState {
   return {
+    colors: [0, 1, 2, 3, 4],
+    names: names.map((name) => name.trim().slice(0, MAX_NAME_LENGTH)),
+    superDie: null,
+    superRule,
+    bankRule,
     cards: Array.from({ length: mode === "robot" ? 2 : players }, emptyCard),
     dice: [1, 2, 3, 4, 5],
     held: new Array(DICE_COUNT).fill(false),
@@ -58,18 +86,46 @@ export const isOver = ({ cards }: GameState) =>
 export const isRobotTurn = (state: GameState) =>
   state.mode === "robot" && state.turn === 1 && !isOver(state);
 
+/** Rolls the current player may still make: three, plus any banked. */
+export const rollsLeft = ({ cards, rolls, turn }: GameState) => 3 + cards[turn].bank - rolls;
+
 export function gameReducer(state: GameState, action: GameAction): GameState {
   if (isOver(state)) return state;
   if (action.type === "roll") {
-    if (state.rolls >= 3 || (state.rolls > 0 && state.held.every(Boolean))) return state;
-    const dice = state.dice.map((die, i) =>
-      state.held[i] ? die : face(state.seed, state.rollCount, i),
+    if (rollsLeft(state) <= 0 || (state.rolls > 0 && state.held.every(Boolean))) return state;
+    // Held dice move to the left in their current order; the rest are rolled after them
+    const kept = state.dice.filter((_, i) => state.held[i]);
+    const dice = state.dice.map((_, i) =>
+      i < kept.length ? kept[i] : face(state.seed, state.rollCount, i),
     );
-    return { ...state, dice, rollCount: state.rollCount + 1, rolls: state.rolls + 1 };
+    const held = dice.map((_, i) => i < kept.length);
+    const colors = [
+      ...state.colors.filter((_, i) => state.held[i]),
+      ...state.colors.filter((_, i) => !state.held[i]),
+    ];
+    let { cards, superDie } = state;
+    // One super die per turn, decided by the seed like every other die
+    if (state.superRule && superDie === null && isYahtzee(dice)) {
+      superDie = face(state.seed, state.rollCount, DICE_COUNT);
+      if (superDie === dice[0]) {
+        cards = cards.map((card, i) =>
+          i === state.turn ? { ...card, superBonus: card.superBonus + SUPER_BONUS } : card,
+        );
+      }
+    }
+    return {
+      ...state,
+      cards,
+      colors,
+      dice,
+      held,
+      rollCount: state.rollCount + 1,
+      rolls: state.rolls + 1,
+      superDie,
+    };
   }
   if (state.rolls === 0) return state;
   if (action.type === "hold") {
-    if (state.rolls >= 3) return state;
     const held = state.held.map((value, i) => (i === action.index ? !value : value));
     return { ...state, held };
   }
@@ -81,6 +137,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   const cards = state.cards.map((other, i) =>
     i === state.turn
       ? {
+          ...card,
+          bank: state.bankRule ? rollsLeft(state) : 0,
           scores: { ...card.scores, [action.category]: points },
           yahtzeeBonus: card.yahtzeeBonus + extra,
         }
@@ -91,6 +149,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     cards,
     held: state.held.map(() => false),
     rolls: 0,
+    superDie: null,
     turn: (state.turn + 1) % cards.length,
   };
 }

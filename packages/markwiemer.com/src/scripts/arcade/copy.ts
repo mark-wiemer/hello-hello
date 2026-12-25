@@ -101,6 +101,9 @@ export const copy = {
   yahtzee: {
     againstRobot: "Play the robot",
     backToGame: "Continue last game",
+    columns: { lower: "Lower", upper: "Upper" },
+    bankedRolls: "Banked rolls",
+    bankRule: "Bank rolls: unused rolls carry over to your later turns",
     chooseMode: "Choose how to play",
     description: "Roll five dice and fill your score card, solo, with friends, or against a robot.",
     dice: "Dice",
@@ -109,6 +112,7 @@ export const copy = {
     glossary: {
       heading: "Glossary",
       terms: [
+        { definition: "An unused roll saved for a later turn.", term: "banked roll" },
         { definition: "One of the 13 rows you can score, used once each.", term: "category" },
         { definition: "A die you keep while you roll the others.", term: "held" },
         {
@@ -120,16 +124,27 @@ export const copy = {
         { definition: "The computer player.", term: "robot" },
         { definition: "A table of each player's points.", term: "score card" },
         {
+          definition:
+            "An optional rule. After a Yahtzee, the dice merge into one super die. A match earns 150 points.",
+          term: "super yahtzee",
+        },
+        {
           definition: "Ones through sixes. Reach 63 points there for a 35 point bonus.",
           term: "upper section",
         },
+        {
+          definition: "Your points in the upper section so far, before the bonus.",
+          term: "upper sum",
+        },
       ],
     },
-    help: 'Use "roll" up to three times each turn. Select dice to hold them, then select points in your column to score. Use Ctrl+Z to undo and Ctrl+Y to redo.',
+    help: 'Use "roll" up to three times each turn. Select dice to hold them; held dice move left when you roll. Then select points in your column to score. Use Ctrl+Z to undo and Ctrl+Y to redo.',
     log: {
       held: (player: string, value: number) => `${player} held a ${value}`,
       released: (player: string, value: number) => `${player} released a ${value}`,
       rolled: (player: string, dice: string) => `${player} rolled ${dice}`,
+      superDie: (value: number, matched: boolean) =>
+        matched ? `Super die ${value}: 150 points!` : `Super die ${value}: no match`,
       scored: (player: string, points: number, category: string) =>
         `${player} scored ${points} in ${category}`,
     },
@@ -148,6 +163,20 @@ export const copy = {
       twos: "Twos",
       yahtzee: "Yahtzee",
     },
+    howToPlay: {
+      heading: "How to play",
+      steps: [
+        'Each game has 13 turns. On your turn, use "roll" up to three times.',
+        "Between rolls, select the dice you want to keep. The others roll again.",
+        "Then select the points for one row in your score card. You use each row once, even if it scores 0.",
+        "Upper rows add up the matching number. Reach 63 there for 35 extra points.",
+        "Lower rows score combinations: three or four of a kind add all dice, full house 25, small straight (four in a row) 30, large straight (five in a row) 40, Yahtzee (all five match) 50, chance adds all dice.",
+        "Optional rules: bank rolls saves the rolls you don't use. Super Yahtzee rolls one bonus die after a Yahtzee, and a match earns 150.",
+        "Each extra Yahtzee after a 50 earns 100 points. The highest total wins.",
+      ],
+    },
+    nameLabel: (number: number) => `Player ${number} name`,
+    namesHeading: "Names (optional)",
     newGame: "New game",
     player: (number: number) => `Player ${number}`,
     players: (count: number) => (count === 1 ? "Solo" : `${count} players`),
@@ -155,14 +184,22 @@ export const copy = {
     robot: "Robot",
     scoreAction: (points: number, category: string) => `Score ${points} in ${category}`,
     scoreCard: "Score card",
+    sections: { lower: "Lower section", upper: "Upper section" },
     status: {
       over: (winners: string, total: number) => `${winners} won with ${total}`,
       soloOver: (total: number) => `Game over. You scored ${total}`,
       turn: (player: string) => `${player}'s turn`,
       yourTurn: "Your turn",
     },
+    superRule: "Super Yahtzee: a bonus die after each Yahtzee",
     title: "Yahtzee",
-    totals: { bonus: "Upper bonus", total: "Total", yahtzeeBonus: "Yahtzee bonus" },
+    totals: {
+      bonus: "Upper bonus",
+      total: "Total",
+      upper: (threshold: number) => `Upper sum (of ${threshold})`,
+      superBonus: "Super bonus",
+      yahtzeeBonus: "Yahtzee bonus",
+    },
     you: "You",
   },
 };

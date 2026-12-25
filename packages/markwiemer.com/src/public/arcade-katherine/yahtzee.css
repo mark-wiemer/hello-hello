@@ -22,9 +22,8 @@
   border-radius: var(--border-radius-button);
   background: var(--color-body);
   color: var(--color-text-primary);
-  font: inherit;
-  font-size: 2.25rem;
-  line-height: 1;
+  display: grid;
+  place-items: center;
 }
 
 .yahtzee-die[aria-pressed="true"] {
@@ -33,19 +32,34 @@
   box-shadow: 0 0 0 3px var(--color-link-primary);
 }
 
+/* Upper and lower sections sit side by side, even on phones */
+.yahtzee-cards {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
 .yahtzee-card {
-  width: 100%;
+  flex: 1;
+  font-size: 0.75rem;
   border-collapse: collapse;
   text-align: center;
 }
 
 .yahtzee-card th,
 .yahtzee-card td {
-  padding: 0.25rem;
+  padding: 0.1rem;
   border: 1px solid var(--arcade-cell-line);
 }
 
+/* The headings are visually hidden, so their row takes no room */
+.yahtzee-card thead th {
+  padding: 0;
+  border: 0;
+}
+
 .yahtzee-card th[scope="row"] {
+  width: 100%;
   text-align: left;
 }
 
@@ -53,8 +67,14 @@
   background: var(--arcade-related);
 }
 
+.yahtzee-card td {
+  min-width: 1.5rem;
+}
+
+/* Narrower than other arcade buttons so four players fit, still above the 24px WCAG minimum */
 .arcade .yahtzee-card .arcade-button {
   width: 100%;
+  min-width: 1.5rem;
   padding: 0;
   color: var(--arcade-player-text);
 }
@@ -73,4 +93,181 @@
 
 .yahtzee-glossary dd {
   margin: 0 0 0.5rem;
+}
+
+/* Dice you can't select still show their value, so don't gray them out */
+.yahtzee-die:disabled {
+  color: var(--color-text-primary);
+  opacity: 1;
+}
+
+/* One color per die, which follows it until the third roll */
+:root {
+  --yahtzee-die-0: #b3261e;
+  --yahtzee-die-1: #8a5300;
+  --yahtzee-die-2: #1b6e20;
+  --yahtzee-die-3: #1d4ed8;
+  --yahtzee-die-4: #7b1fa2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --yahtzee-die-0: #ff8a80;
+    --yahtzee-die-1: #ffb74d;
+    --yahtzee-die-2: #81c784;
+    --yahtzee-die-3: #82b1ff;
+    --yahtzee-die-4: #ea80fc;
+  }
+}
+
+:root[data-theme="dark"] {
+  --yahtzee-die-0: #ff8a80;
+  --yahtzee-die-1: #ffb74d;
+  --yahtzee-die-2: #81c784;
+  --yahtzee-die-3: #82b1ff;
+  --yahtzee-die-4: #ea80fc;
+}
+
+.yahtzee-die[data-color="0"],
+.yahtzee-die[data-color="0"]:disabled {
+  border-color: var(--yahtzee-die-0);
+  color: var(--yahtzee-die-0);
+}
+
+.yahtzee-die[data-color="1"],
+.yahtzee-die[data-color="1"]:disabled {
+  border-color: var(--yahtzee-die-1);
+  color: var(--yahtzee-die-1);
+}
+
+.yahtzee-die[data-color="2"],
+.yahtzee-die[data-color="2"]:disabled {
+  border-color: var(--yahtzee-die-2);
+  color: var(--yahtzee-die-2);
+}
+
+.yahtzee-die[data-color="3"],
+.yahtzee-die[data-color="3"]:disabled {
+  border-color: var(--yahtzee-die-3);
+  color: var(--yahtzee-die-3);
+}
+
+.yahtzee-die[data-color="4"],
+.yahtzee-die[data-color="4"]:disabled {
+  border-color: var(--yahtzee-die-4);
+  color: var(--yahtzee-die-4);
+}
+
+.yahtzee-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius-button);
+}
+
+.yahtzee-names input {
+  min-height: var(--size-button-target);
+  font: inherit;
+}
+
+.yahtzee-option {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.yahtzee-die svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.yahtzee-super[hidden] {
+  display: none;
+}
+
+.yahtzee-super {
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--color-text-primary);
+  border-radius: var(--border-radius-button);
+}
+
+.yahtzee-super svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.yahtzee-die {
+  transition: transform 0.6s ease-in;
+}
+
+/* Slide every die toward the middle one */
+.yahtzee-merging .yahtzee-die:nth-child(1) {
+  transform: translateX(7rem);
+}
+
+.yahtzee-merging .yahtzee-die:nth-child(2) {
+  transform: translateX(3.5rem);
+}
+
+.yahtzee-merging .yahtzee-die:nth-child(4) {
+  transform: translateX(-3.5rem);
+}
+
+.yahtzee-merging .yahtzee-die:nth-child(5) {
+  transform: translateX(-7rem);
+}
+
+.yahtzee-spinning {
+  animation: yahtzee-spin 0.5s linear 3;
+}
+
+@keyframes yahtzee-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yahtzee-die {
+    transition: none;
+  }
+
+  .yahtzee-spinning {
+    animation: none;
+  }
+}
+
+.yahtzee-how {
+  margin-bottom: 1rem;
+}
+
+.yahtzee-how summary {
+  font-weight: 700;
+}
+
+.yahtzee-rolling {
+  animation: yahtzee-spin 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yahtzee-rolling {
+    animation: none;
+  }
+}
+
+/* The dice fade out as they meet, leaving only the super die */
+.yahtzee-merging .yahtzee-die {
+  opacity: 0;
+  transition:
+    transform 0.6s ease-in,
+    opacity 0.3s 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yahtzee-merging .yahtzee-die {
+    transition: none;
+  }
 }

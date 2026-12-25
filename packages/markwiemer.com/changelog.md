@@ -1,0 +1,17 @@
+# Changelog
+
+## 2026-12-24
+
+Yahtzee in Katherine's Arcade:
+
+- Name each player
+- Optional "bank rolls" rule: unused rolls carry over to your later turns
+- Optional Super Yahtzee rule: a matching super die after a Yahtzee earns 150 points
+- Read "how to play" above the game
+- Each die keeps its own color, turning monochrome from the third roll
+- Dice spin and the device vibrates on each roll, where the browser supports it
+- Locked dice move to the left on the next roll, and you can lock after the third roll
+- Dice stay centered and no longer turn gray
+- "Roll" locks for 1 second so a double tap rolls once
+- Upper and lower sections sit side by side in thin columns
+- The score card shows the upper sum and the 63 point bonus threshold

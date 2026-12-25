@@ -17,13 +17,17 @@ export const DICE_COUNT = 5;
 export const UPPER_BONUS_AT = 63;
 export const UPPER_BONUS = 35;
 export const YAHTZEE_BONUS = 100;
+export const SUPER_BONUS = 150;
 
 export type ScoreCard = {
   scores: Partial<Record<Category, number>>;
   yahtzeeBonus: number;
+  superBonus: number;
+  /** Unused rolls saved for later turns */
+  bank: number;
 };
 
-export const emptyCard = (): ScoreCard => ({ scores: {}, yahtzeeBonus: 0 });
+export const emptyCard = (): ScoreCard => ({ bank: 0, scores: {}, superBonus: 0, yahtzeeBonus: 0 });
 
 export const isYahtzee = (dice: number[]) => dice.every((die) => die === dice[0]);
 
@@ -79,11 +83,11 @@ export function scoreOptions(
   return Object.fromEntries(open.map((category) => [category, value(category)]));
 }
 
-export function totals({ scores, yahtzeeBonus }: ScoreCard) {
+export function totals({ scores, superBonus, yahtzeeBonus }: ScoreCard) {
   const add = (list: readonly Category[]) =>
     list.reduce((total, category) => total + (scores[category] ?? 0), 0);
   const upper = add(UPPER);
   const bonus = upper >= UPPER_BONUS_AT ? UPPER_BONUS : 0;
-  const lower = add(LOWER) + yahtzeeBonus;
+  const lower = add(LOWER) + yahtzeeBonus + superBonus;
   return { bonus, lower, total: upper + bonus + lower, upper };
 }

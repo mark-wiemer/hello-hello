@@ -11,9 +11,26 @@ const text = copy.yahtzee;
   <p>{text.description}</p>
   <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
 
+  <details class="yahtzee-how">
+    <summary>{text.howToPlay.heading}</summary>
+    <ol>
+      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </details>
+
   <div id="yahtzee-app" hidden>
     <section id="yahtzee-chooser" aria-labelledby="yahtzee-chooser-heading" hidden>
       <h2 id="yahtzee-chooser-heading">{text.chooseMode}</h2>
+      <fieldset class="yahtzee-names">
+        <legend>{text.namesHeading}</legend>
+        {
+          [1, 2, 3, 4].map((number) => (
+            <input type="text" data-name maxlength="12" autocomplete="off" aria-label={text.nameLabel(number)} placeholder={text.player(number)} />
+          ))
+        }
+      </fieldset>
+      <label class="yahtzee-option"><input type="checkbox" id="yahtzee-bank-rule" /> {text.bankRule}</label>
+      <label class="yahtzee-option"><input type="checkbox" id="yahtzee-super-rule" /> {text.superRule}</label>
       <div class="yahtzee-row">
         {
           [1, 2, 3, 4].map((count) => (
@@ -33,10 +50,14 @@ const text = copy.yahtzee;
       <div class="yahtzee-row" role="group" aria-label={text.dice}>
         {[0, 1, 2, 3, 4].map((i) => <button type="button" class="yahtzee-die" data-die={i} />)}
       </div>
+      <div class="yahtzee-super" id="yahtzee-super" aria-hidden="true" hidden></div>
       <div class="yahtzee-row">
         <button type="button" class="arcade-button" id="yahtzee-roll"></button>
       </div>
-      <table class="yahtzee-card" id="yahtzee-card" aria-label={text.scoreCard}></table>
+      <div class="yahtzee-cards" role="group" aria-label={text.scoreCard}>
+        <table class="yahtzee-card" id="yahtzee-upper" aria-label={text.sections.upper}></table>
+        <table class="yahtzee-card" id="yahtzee-lower" aria-label={text.sections.lower}></table>
+      </div>
       <ActivityPanel />
       <button type="button" class="arcade-button yahtzee-new" id="yahtzee-new">{text.newGame}</button>
       <p class="yahtzee-help">{text.help}</p>

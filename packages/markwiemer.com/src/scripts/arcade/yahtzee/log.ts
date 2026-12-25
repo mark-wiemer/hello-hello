@@ -5,7 +5,8 @@ import { isRobotTurn, type GameAction, type GameState } from "./game";
 
 const text = copy.yahtzee;
 
-export function playerName({ cards, mode }: GameState, player: number): string {
+export function playerName({ cards, mode, names }: GameState, player: number): string {
+  if (names[player]) return names[player];
   if (mode === "robot") return player === 0 ? text.you : text.robot;
   return cards.length === 1 ? text.you : text.player(player + 1);
 }
@@ -13,7 +14,11 @@ export function playerName({ cards, mode }: GameState, player: number): string {
 export const yahtzeeLog: HistoryOptions<GameState, GameAction> = {
   describe: (action, before, after) => {
     const player = playerName(before, before.turn);
-    if (action.type === "roll") return text.log.rolled(player, after.dice.join(", "));
+    if (action.type === "roll") {
+      const rolled = text.log.rolled(player, after.dice.join(", "));
+      if (before.superDie !== null || after.superDie === null) return rolled;
+      return `${rolled}. ${text.log.superDie(after.superDie, after.superDie === after.dice[0])}`;
+    }
     if (action.type === "hold") {
       const value = before.dice[action.index];
       return before.held[action.index]

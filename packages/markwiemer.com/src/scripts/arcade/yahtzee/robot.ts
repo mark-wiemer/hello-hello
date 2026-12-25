@@ -2,7 +2,7 @@
  * @file The robot player. It weighs every way to hold the dice by the average value
  * of one more roll (a one-roll expectimax), then picks the category worth the most.
  */
-import type { GameAction, GameState } from "./game";
+import { rollsLeft, type GameAction, type GameState } from "./game";
 import {
   isYahtzee,
   scoreOptions,
@@ -76,7 +76,7 @@ function bestHold(dice: number[], card: ScoreCard): boolean[] {
 export function robotAction(state: GameState): GameAction {
   if (state.rolls === 0) return { type: "roll" };
   const card = state.cards[state.turn];
-  if (state.rolls < 3) {
+  if (rollsLeft(state) > 0) {
     const held = bestHold(state.dice, card);
     if (!held.every(Boolean)) {
       const index = held.findIndex((keep, i) => keep !== state.held[i]);

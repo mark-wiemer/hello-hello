@@ -1,6 +1,8 @@
 /** @file End-to-end tests for Katherine's Arcade pages. */
 import { expect, test, type Page } from "@playwright/test";
 
+import { gameReducer, newGameState, type GameState } from "../scripts/arcade/yahtzee/game";
+
 /** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
 function filledCell(page: Page, position: string) {
   return page.getByRole("gridcell", { name: new RegExp(`^5, .*${position}$`) });
@@ -171,4 +173,136 @@ test.describe("Yahtzee", () => {
     });
     await expect(page.getByText(/^Robot scored \d+ in /).first()).toBeAttached();
   });
+
+  test("dice don't turn gray when you can't select them", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Play the robot" }).click();
+    const die = page.locator('[data-die="0"]');
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    await page.getByRole("button", { name: /in Chance$/ }).click();
+    // The dice are disabled during the robot's turn
+    await expect(die.locator("svg")).toBeAttached({ timeout: 5000 });
+    await expect(die).toBeDisabled();
+    await expect(die).toHaveCSS("opacity", "1");
+  });
+
+  test("shows the upper sum beside the lower section on a phone", async ({ page }) => {
+    await page.setViewportSize({ height: 800, width: 360 });
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Play the robot" }).click();
+    const upper = page.getByRole("table", { name: "Upper section" });
+    const lower = page.getByRole("table", { name: "Lower section" });
+    await expect(upper.getByRole("row", { name: /^Upper sum \(of 63\) 0/ })).toBeVisible();
+    const [left, right] = [await upper.boundingBox(), await lower.boundingBox()];
+    expect(right?.y).toBe(left?.y);
+    expect(right?.x).toBeGreaterThan((left?.x ?? 0) + (left?.width ?? 0));
+  });
+
+  test("a double tap rolls once and locks the button for a second", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).dblclick();
+    const roll = page.getByRole("button", { name: "Roll (2 left)" });
+    await expect(roll).toBeDisabled();
+    await expect(roll).toBeEnabled({ timeout: 2000 });
+  });
+
+  test("keeps score columns thin by hiding the headings", async ({ page }) => {
+    await page.setViewportSize({ height: 800, width: 360 });
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "4 players" }).click();
+    const upper = page.getByRole("table", { name: "Upper section" });
+    const heading = upper.getByRole("columnheader", { name: "Player 1" });
+    await expect(heading).toBeAttached();
+    expect((await heading.locator("span").boundingBox())?.width).toBeLessThanOrEqual(1);
+    const score = await upper
+      .getByRole("row", { name: /^Upper sum/ })
+      .locator("td")
+      .first()
+      .boundingBox();
+    expect(score?.width).toBeLessThan(40);
+    const lower = await page.getByRole("table", { name: "Lower section" }).boundingBox();
+    expect(lower?.y).toBe((await upper.boundingBox())?.y);
+    expect((lower?.x ?? 0) + (lower?.width ?? 0)).toBeLessThanOrEqual(360);
+  });
+
+  test("uses a custom name", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("textbox", { name: "Player 1 name" }).fill("Katherine");
+    await page.getByRole("button", { name: "2 players" }).click();
+    await expect(page.getByText("Katherine's turn")).toBeVisible();
+  });
+
+  test("vibrates on a roll and colors each die until the third", async ({ page }) => {
+    await page.addInitScript(() => {
+      const buzzes: unknown[] = [];
+      Object.assign(window, { buzzes });
+      navigator.vibrate = (pattern) => buzzes.push(pattern) > 0;
+    });
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    const colors = () =>
+      page
+        .locator("[data-die]")
+        .evaluateAll((dice) => dice.map((die) => getComputedStyle(die).color));
+    const roll = page.getByRole("button", { name: /^Roll/ });
+    await roll.click();
+    expect(new Set(await colors()).size).toBe(5);
+    expect(await page.evaluate("window.buzzes.length")).toBe(1);
+    await roll.click();
+    await roll.click();
+    expect(new Set(await colors()).size).toBe(1);
+  });
+
+  test("Super Yahtzee merges the dice and scores a match", async ({ page }) => {
+    const isMatch = (seed: number) => {
+      const state = gameReducer(almostYahtzee(seed), { type: "roll" });
+      return state.superDie === 3 && state.dice.every((die) => die === 3);
+    };
+    const seed = Array.from({ length: 2000 }, (_, i) => i).find(isMatch)!;
+    await page.addInitScript(
+      (saved) => localStorage.setItem("katherines-arcade/yahtzee/v1", saved),
+      JSON.stringify(almostYahtzee(seed)),
+    );
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    await expect(page.getByText("Super die 3: 150 points!").first()).toBeVisible();
+    await expect(page.getByRole("row", { name: /^Super bonus 150/ })).toBeVisible();
+  });
+
+  test("explains how to play to new players", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.locator("summary", { hasText: "How to play" }).click();
+    await expect(page.getByText(/13 turns/)).toBeVisible();
+  });
+
+  test("spins the dice and banks unused rolls", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("checkbox", { name: /Bank rolls/ }).check();
+    await page.getByRole("button", { name: "Solo" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    await expect(page.locator('[data-die="0"]')).toHaveCSS("animation-name", "yahtzee-spin");
+    await page.getByRole("button", { name: /in Chance$/ }).click();
+    await expect(page.getByRole("button", { name: "Roll (5 left)" })).toBeVisible();
+  });
+
+  test("centers the pips in each die", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    const die = page.locator('[data-die="0"]');
+    await die.evaluate((element) => Promise.all(element.getAnimations().map((a) => a.finished)));
+    const [box, face] = [await die.boundingBox(), await die.locator("svg").boundingBox()];
+    expect(face!.x + face!.width / 2).toBeCloseTo(box!.x + box!.width / 2, 0);
+    expect(face!.y + face!.height / 2).toBeCloseTo(box!.y + box!.height / 2, 0);
+  });
 });
+
+function almostYahtzee(seed: number): GameState {
+  return {
+    ...newGameState("players", 1, seed, { superRule: true }),
+    dice: [3, 3, 3, 3, 3],
+    held: [true, true, true, true, false],
+    rolls: 1,
+  };
+}

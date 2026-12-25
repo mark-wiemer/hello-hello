@@ -8,6 +8,7 @@ import {
   gameReducer,
   isOver,
   isRobotTurn,
+  rollsLeft,
   newGameState,
   type GameAction,
   type GameState,
@@ -16,15 +17,30 @@ import {
 import { playerName, yahtzeeLog } from "../yahtzee/log";
 import { robotAction } from "../yahtzee/robot";
 import { loadGame, saveGame } from "../yahtzee/storage";
-import { LOWER, scoreOptions, totals, UPPER, type Category } from "../yahtzee/yahtzee";
+import {
+  LOWER,
+  scoreOptions,
+  totals,
+  UPPER,
+  UPPER_BONUS_AT,
+  type Category,
+} from "../yahtzee/yahtzee";
 import { requireElement } from "./dom";
 import { createSession, type GameSession } from "./session";
 
 const text = copy.yahtzee;
 const store = browserStore();
-const FACES = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+/** Pip positions for faces 1 to 6, as cells of a 3 by 3 grid numbered row by row */
+const PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
 /** Pause between robot steps, so a person can follow along */
 const ROBOT_DELAY_MS = 600;
+/** How long "roll" stays locked after a roll, so a double tap can't roll twice */
+const ROLL_LOCK_MS = 1000;
+/** Length of one buzz when the dice roll */
+const VIBRATE_MS = 60;
+/** The dice merge and spin, then the result stays up */
+const SUPER_SPIN_MS = 1500;
+const SUPER_SHOW_MS = 1500;
 
 const app = requireElement<HTMLDivElement>("#yahtzee-app");
 const loading = requireElement<HTMLParagraphElement>("[data-arcade-loading]");
@@ -33,14 +49,42 @@ const resumeButton = requireElement<HTMLButtonElement>("#yahtzee-resume");
 const play = requireElement<HTMLElement>("#yahtzee-play");
 const status = requireElement<HTMLParagraphElement>("#yahtzee-status");
 const rollButton = requireElement<HTMLButtonElement>("#yahtzee-roll");
-const table = requireElement<HTMLTableElement>("#yahtzee-card");
+const upperTable = requireElement<HTMLTableElement>("#yahtzee-upper");
+const lowerTable = requireElement<HTMLTableElement>("#yahtzee-lower");
 const newGameButton = requireElement<HTMLButtonElement>("#yahtzee-new");
 const panel = requireElement<HTMLElement>("[data-activity-panel]");
 const diceButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-die]")];
 
 let session: GameSession<GameState, GameAction> | null = null;
 let robotTimer: number | undefined;
+let rollLocked = false;
+/** The score cards to show while the super die spins, so the total doesn't give it away */
+let cardsBeforeSuper: GameState["cards"] | null = null;
+let superTimer: number | undefined;
+let shown: GameState | null = null;
+const superBox = requireElement<HTMLDivElement>("#yahtzee-super");
+const bankRuleBox = requireElement<HTMLInputElement>("#yahtzee-bank-rule");
+const superRuleBox = requireElement<HTMLInputElement>("#yahtzee-super-rule");
+const diceRow = requireElement<HTMLElement>("[data-die]").parentElement!;
+const nameInputs = [...document.querySelectorAll<HTMLInputElement>("[data-name]")];
 const robotResult = requireElement<HTMLParagraphElement>("#yahtzee-robot");
+
+/** A die face drawn as SVG, so the pips sit dead center at any size */
+function faceImage(value: number): SVGSVGElement {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("viewBox", "0 0 30 30");
+  svg.setAttribute("aria-hidden", "true");
+  for (const cell of PIPS[value - 1]) {
+    const pip = document.createElementNS(namespace, "circle");
+    pip.setAttribute("cx", String(5 + (cell % 3) * 10));
+    pip.setAttribute("cy", String(5 + Math.floor(cell / 3) * 10));
+    pip.setAttribute("r", "3");
+    pip.setAttribute("fill", "currentColor");
+    svg.append(pip);
+  }
+  return svg;
+}
 
 function statusText(state: GameState): string {
   if (!isOver(state)) {
@@ -57,9 +101,25 @@ function statusText(state: GameState): string {
 function renderCard(state: GameState) {
   const human = !isRobotTurn(state) && !isOver(state);
   const options = human && state.rolls > 0 ? scoreOptions(state.dice, state.cards[state.turn]) : {};
-  table.replaceChildren();
+  let table = upperTable;
+  /** Empties `target`, heads it with the player names, and sends the next rows to it */
+  const begin = (target: HTMLTableElement, title: string) => {
+    table = target;
+    table.replaceChildren();
+    const head = table.createTHead().insertRow();
+    for (const label of [title, ...state.cards.map((_, i) => playerName(state, i))]) {
+      const header = document.createElement("th");
+      header.scope = "col";
+      // Screen readers hear the heading; hiding it keeps the score columns thin
+      const hidden = document.createElement("span");
+      hidden.className = "visually-hidden";
+      hidden.textContent = label;
+      header.append(hidden);
+      head.append(header);
+    }
+  };
   const addRow = (label: string, fill: (cell: HTMLTableCellElement, player: number) => void) => {
-    const row = table.insertRow();
+    const row = (table.tBodies[0] ?? table.createTBody()).insertRow();
     const header = document.createElement("th");
     header.scope = "row";
     header.textContent = label;
@@ -70,13 +130,6 @@ function renderCard(state: GameState) {
       fill(cell, player);
     });
   };
-  const head = table.createTHead().insertRow();
-  for (const label of [text.scoreCard, ...state.cards.map((_, i) => playerName(state, i))]) {
-    const header = document.createElement("th");
-    header.scope = "col";
-    header.textContent = label;
-    head.append(header);
-  }
   const category = (name: Category) =>
     addRow(text.names[name], (cell, player) => {
       const scored = state.cards[player].scores[name];
@@ -96,34 +149,102 @@ function renderCard(state: GameState) {
     });
   const sum = (label: string, value: (player: number) => number) =>
     addRow(label, (cell, player) => (cell.textContent = String(value(player))));
+  begin(upperTable, text.columns.upper);
   UPPER.forEach(category);
+  sum(text.totals.upper(UPPER_BONUS_AT), (i) => totals(state.cards[i]).upper);
   sum(text.totals.bonus, (i) => totals(state.cards[i]).bonus);
+  begin(lowerTable, text.columns.lower);
   LOWER.forEach(category);
   sum(text.totals.yahtzeeBonus, (i) => state.cards[i].yahtzeeBonus);
+  if (state.bankRule) sum(text.bankedRolls, (i) => state.cards[i].bank);
+  if (state.superRule) sum(text.totals.superBonus, (i) => state.cards[i].superBonus);
   sum(text.totals.total, (i) => totals(state.cards[i]).total);
 }
 
 function render(state: GameState) {
   const robot = isRobotTurn(state);
+  const busy = robot || cardsBeforeSuper !== null;
   status.textContent = statusText(state);
   diceButtons.forEach((die, i) => {
-    die.textContent = state.rolls === 0 ? "" : FACES[state.dice[i] - 1];
+    die.replaceChildren(...(state.rolls === 0 ? [] : [faceImage(state.dice[i])]));
     die.setAttribute(
       "aria-label",
       state.rolls === 0 ? text.dieBlank(i + 1) : text.die(i + 1, state.dice[i]),
     );
     die.setAttribute("aria-pressed", String(state.held[i]));
-    die.disabled = robot || state.rolls === 0 || state.rolls >= 3 || isOver(state);
+    die.dataset.color =
+      state.rolls > 0 && state.rolls < 3 && rollsLeft(state) > 0 ? String(state.colors[i]) : "";
+    die.disabled = busy || state.rolls === 0 || isOver(state);
   });
-  rollButton.textContent = text.roll(3 - state.rolls);
-  rollButton.disabled = robot || isOver(state) || gameReducer(state, { type: "roll" }) === state;
-  renderCard(state);
+  rollButton.textContent = text.roll(isOver(state) ? 0 : rollsLeft(state));
+  rollButton.disabled =
+    rollLocked || busy || isOver(state) || gameReducer(state, { type: "roll" }) === state;
+  renderCard(cardsBeforeSuper ? { ...state, cards: cardsBeforeSuper } : state);
+  if (cardsBeforeSuper) lockScoring();
+}
+
+/** No scoring while the super die spins */
+function lockScoring() {
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".yahtzee-card button")) {
+    button.disabled = true;
+  }
+}
+
+function stopSuper() {
+  window.clearTimeout(superTimer);
+  cardsBeforeSuper = null;
+  superBox.hidden = true;
+  diceRow.classList.remove("yahtzee-merging");
+}
+
+/** Merges the dice into one, spins it, then shows what it landed on. */
+function playSuper(state: GameState, before: GameState) {
+  cardsBeforeSuper = before.cards;
+  superBox.hidden = false;
+  superBox.className = "yahtzee-super yahtzee-spinning";
+  superBox.replaceChildren(faceImage(state.dice[0]));
+  diceRow.classList.add("yahtzee-merging");
+  superTimer = window.setTimeout(() => {
+    superBox.className = "yahtzee-super";
+    superBox.replaceChildren(faceImage(state.superDie!));
+    robotResult.textContent = text.log.superDie(state.superDie!, state.superDie === state.dice[0]);
+    navigator.vibrate?.(VIBRATE_MS);
+    superTimer = window.setTimeout(() => {
+      stopSuper();
+      render(state);
+      scheduleRobot(state);
+    }, SUPER_SHOW_MS);
+  }, SUPER_SPIN_MS);
+}
+
+/** Spins each die that was just rolled. */
+function spin(held: boolean[]) {
+  diceButtons.forEach((die, i) => {
+    die.classList.remove("yahtzee-rolling");
+    if (held[i]) return;
+    void die.offsetWidth; // Restarts the animation on quick rolls
+    die.classList.add("yahtzee-rolling");
+  });
+}
+
+/** Buzzes on a roll, starts the super die when one appears, then draws `state`. */
+function update(state: GameState) {
+  const before = shown;
+  shown = state;
+  stopSuper();
+  if (before && state.rollCount > before.rollCount) {
+    navigator.vibrate?.(VIBRATE_MS);
+    spin(state.held);
+    if (before.superDie === null && state.superDie !== null) playSuper(state, before);
+  }
+  render(state);
+  scheduleRobot(state);
 }
 
 /** Queues the robot's next step. Any change to the game replaces the queued step. */
 function scheduleRobot(state: GameState) {
   window.clearTimeout(robotTimer);
-  if (!isRobotTurn(state) || play.hidden) return;
+  if (!isRobotTurn(state) || play.hidden || cardsBeforeSuper) return;
   robotTimer = window.setTimeout(() => {
     if (!session) return;
     const before = session.state;
@@ -138,6 +259,7 @@ function scheduleRobot(state: GameState) {
 
 function startPlaying(state: GameState) {
   robotResult.textContent = "";
+  shown = null;
   chooser.hidden = true;
   play.hidden = false;
   if (session) session.reset(state);
@@ -148,25 +270,28 @@ function startPlaying(state: GameState) {
       name: "yahtzee",
       onChange: (next) => {
         saveGame(next, store);
-        render(next);
-        scheduleRobot(next);
+        update(next);
       },
       panel,
       reducer: gameReducer,
     });
-    render(state);
-    scheduleRobot(state);
+    update(state);
   }
 }
 
 function start(mode: Mode, players: number) {
-  const state = newGameState(mode, players, crypto.getRandomValues(new Int32Array(1))[0]);
+  const state = newGameState(mode, players, crypto.getRandomValues(new Int32Array(1))[0], {
+    names: nameInputs.slice(0, mode === "robot" ? 1 : players).map((input) => input.value),
+    bankRule: bankRuleBox.checked,
+    superRule: superRuleBox.checked,
+  });
   saveGame(state, store);
   startPlaying(state);
 }
 
 function showChooser() {
   window.clearTimeout(robotTimer);
+  stopSuper();
   const saved = loadGame(store);
   resumeButton.hidden = saved === null || isOver(saved);
   chooser.hidden = false;
@@ -183,7 +308,14 @@ resumeButton.addEventListener("click", () => {
   if (saved) startPlaying(saved);
 });
 newGameButton.addEventListener("click", showChooser);
-rollButton.addEventListener("click", () => session?.dispatch({ type: "roll" }));
+rollButton.addEventListener("click", () => {
+  rollLocked = true;
+  session?.dispatch({ type: "roll" });
+  window.setTimeout(() => {
+    rollLocked = false;
+    if (session) render(session.state);
+  }, ROLL_LOCK_MS);
+});
 diceButtons.forEach((die, index) =>
   die.addEventListener("click", () => session?.dispatch({ index, type: "hold" })),
 );
