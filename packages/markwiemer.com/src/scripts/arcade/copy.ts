@@ -195,8 +195,10 @@ export const copy = {
     title: "Yahtzee",
     totals: {
       bonus: "Upper bonus",
+      bonusNote: (points: number) => `${points} points`,
       total: "Total",
-      upper: (threshold: number) => `Upper sum (of ${threshold})`,
+      upper: "Upper sum",
+      upperNote: (threshold: number) => `${threshold}+ for bonus`,
       superBonus: "Super bonus",
       yahtzeeBonus: "Yahtzee bonus",
     },
