@@ -58,6 +58,12 @@
   border: 0;
 }
 
+.yahtzee-note {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+
 .yahtzee-card th[scope="row"] {
   width: 100%;
   text-align: left;
@@ -76,6 +82,8 @@
   width: 100%;
   min-width: 1.5rem;
   padding: 0;
+  /* Trims the font's extra space, so digits sit in the vertical middle at any button height */
+  text-box: trim-both cap alphabetic;
   color: var(--arcade-player-text);
 }
 
@@ -337,5 +345,72 @@
 
   .yahtzee-merging .yahtzee-die:nth-child(5) {
     transform: translateY(-6.25rem);
+  }
+}
+
+/* While playing on a landscape phone, the whole game fits on screen without scrolling */
+@media (orientation: landscape) and (max-height: 600px) {
+  /* The page introduction makes way for the game; the glossary stays below it */
+  body:has(#yahtzee-play:not([hidden])) :is(h1, .yahtzee-how, #yahtzee-app ~ h1, h1 ~ p) {
+    display: none;
+  }
+
+  #yahtzee-play:not([hidden]) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  /* Undo, redo, activity and "new game" take a third column on the right */
+  #yahtzee-play > .arcade-activity,
+  #yahtzee-play > .yahtzee-new {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+
+  #yahtzee-play > .yahtzee-new {
+    align-self: end;
+    justify-self: stretch;
+  }
+
+  .arcade-activity__buttons {
+    flex-direction: column;
+  }
+
+  #yahtzee-status {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  /* Narrower side columns and unwrapped row names keep every row one line tall */
+  #yahtzee-play {
+    column-gap: 0.5rem;
+  }
+
+  #yahtzee-play .arcade-button:not(.yahtzee-card *) {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .yahtzee-card th[scope="row"] {
+    white-space: nowrap;
+  }
+
+  .yahtzee-card th,
+  .yahtzee-card td {
+    padding-block: 0;
+    line-height: 1.2;
+  }
+
+  /* Shorter score buttons, still at the 24px WCAG minimum target size */
+  .arcade .yahtzee-card .arcade-button {
+    height: 1.5rem;
+    min-height: 1.5rem;
+    padding-block: 0;
+  }
+
+  .yahtzee-super {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.5rem;
   }
 }

@@ -192,7 +192,8 @@ test.describe("Yahtzee", () => {
     await page.getByRole("button", { name: "Play the robot" }).click();
     const upper = page.getByRole("table", { name: "Upper section" });
     const lower = page.getByRole("table", { name: "Lower section" });
-    await expect(upper.getByRole("row", { name: /^Upper sum \(of 63\) 0/ })).toBeVisible();
+    await expect(upper.getByRole("row", { name: /^Upper sum 63\+ for bonus 0/ })).toBeVisible();
+    await expect(upper.getByRole("row", { name: /^Upper bonus 35 points 0/ })).toBeVisible();
     const [left, right] = [await upper.boundingBox(), await lower.boundingBox()];
     expect(right?.y).toBe(left?.y);
     expect(right?.x).toBeGreaterThan((left?.x ?? 0) + (left?.width ?? 0));
@@ -317,6 +318,36 @@ test.describe("Yahtzee", () => {
     expect(card.x).toBeGreaterThan(first.x + first.width);
     // All five dice and "roll" fit on screen together
     expect(roll.y + roll.height - first.y).toBeLessThanOrEqual(360);
+  });
+
+  test("fits the whole game on a landscape phone without scrolling", async ({ page }) => {
+    await page.setViewportSize({ height: 360, width: 740 });
+    await page.goto("/yahtzee-katherine");
+    // Both optional rules and four players make the biggest score card
+    await page.getByRole("checkbox", { name: /Bank rolls/ }).check();
+    await page.getByRole("checkbox", { name: /Super Yahtzee/ }).check();
+    await page.getByRole("button", { name: "4 players" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    for (const part of [
+      page.locator("#yahtzee-status"),
+      page.locator('[data-die="0"]'),
+      page.locator("#yahtzee-roll"),
+      page.locator("#yahtzee-upper"),
+      page.locator("#yahtzee-lower"),
+      page.getByRole("button", { name: "Undo" }),
+      page.getByRole("button", { name: "New game" }),
+    ]) {
+      await expect(part).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+  test("trims the font's extra space so score digits sit in the middle", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    await page.getByRole("button", { name: /^Roll/ }).click();
+    const score = page.getByRole("button", { name: /in Chance$/ });
+    await expect(score).toHaveCSS("text-box-trim", "trim-both");
+    await expect(score).toHaveCSS("text-box-edge", "cap alphabetic");
   });
 });
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25
+
+Yahtzee in Katherine's Arcade:
+
+- A phone held sideways fits the whole game on one screen
+- Score numbers sit in the vertical middle of their buttons
+- "Upper sum" says 63+ earns the bonus, and "upper bonus" says it is worth 35 points
+
 ## 2026-12-24
 
 Yahtzee in Katherine's Arcade:

@@ -22,6 +22,7 @@ import {
   scoreOptions,
   totals,
   UPPER,
+  UPPER_BONUS,
   UPPER_BONUS_AT,
   type Category,
 } from "../yahtzee/yahtzee";
@@ -147,12 +148,24 @@ function renderCard(state: GameState) {
         cell.append(button);
       }
     });
-  const sum = (label: string, value: (player: number) => number) =>
+  /** A row of numbers; `note` is a second line under the row name */
+  const sum = (label: string, value: (player: number) => number, note?: string) => {
     addRow(label, (cell, player) => (cell.textContent = String(value(player))));
+    if (!note) return;
+    const line = document.createElement("span");
+    line.className = "yahtzee-note";
+    line.textContent = note;
+    // The space keeps the two lines apart for screen readers
+    table.tBodies[0].lastElementChild?.firstElementChild?.append(" ", line);
+  };
   begin(upperTable, text.columns.upper);
   UPPER.forEach(category);
-  sum(text.totals.upper(UPPER_BONUS_AT), (i) => totals(state.cards[i]).upper);
-  sum(text.totals.bonus, (i) => totals(state.cards[i]).bonus);
+  sum(
+    text.totals.upper,
+    (i) => totals(state.cards[i]).upper,
+    text.totals.upperNote(UPPER_BONUS_AT),
+  );
+  sum(text.totals.bonus, (i) => totals(state.cards[i]).bonus, text.totals.bonusNote(UPPER_BONUS));
   begin(lowerTable, text.columns.lower);
   LOWER.forEach(category);
   sum(text.totals.yahtzeeBonus, (i) => state.cards[i].yahtzeeBonus);
@@ -262,6 +275,10 @@ function startPlaying(state: GameState) {
   shown = null;
   chooser.hidden = true;
   play.hidden = false;
+  // The chooser may have been scrolled; a landscape phone shows the whole game from the top
+  if (window.matchMedia("(orientation: landscape) and (max-height: 600px)").matches) {
+    window.scrollTo(0, 0);
+  }
   if (session) session.reset(state);
   else {
     session = createSession({
