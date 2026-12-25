@@ -47,13 +47,15 @@ const text = copy.yahtzee;
     <section id="yahtzee-play" aria-label={text.title} hidden>
       <p class="yahtzee-status" id="yahtzee-status" role="status"></p>
       <p class="yahtzee-help" id="yahtzee-robot" role="status"></p>
-      <div class="yahtzee-row" role="group" aria-label={text.dice}>
-        {[0, 1, 2, 3, 4].map((i) => <button type="button" class="yahtzee-die" data-die={i} />)}
+      <div class="yahtzee-tray">
+        <div class="yahtzee-row yahtzee-dice" role="group" aria-label={text.dice}>
+          {[0, 1, 2, 3, 4].map((i) => <button type="button" class="yahtzee-die" data-die={i} />)}
+        </div>
+        <div class="yahtzee-row">
+          <button type="button" class="arcade-button" id="yahtzee-roll"></button>
+        </div>
       </div>
       <div class="yahtzee-super" id="yahtzee-super" aria-hidden="true" hidden></div>
-      <div class="yahtzee-row">
-        <button type="button" class="arcade-button" id="yahtzee-roll"></button>
-      </div>
       <div class="yahtzee-cards" role="group" aria-label={text.scoreCard}>
         <table class="yahtzee-card" id="yahtzee-upper" aria-label={text.sections.upper}></table>
         <table class="yahtzee-card" id="yahtzee-lower" aria-label={text.sections.lower}></table>

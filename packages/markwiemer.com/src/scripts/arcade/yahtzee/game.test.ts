@@ -68,16 +68,10 @@ describe("gameReducer", () => {
   });
 });
 
-describe("custom names and die colors", () => {
+describe("custom names", () => {
   it("keeps trimmed names", () => {
     const state = newGameState("players", 2, 7, { names: ["  Katherine ", ""] });
     expect(state.names).toEqual(["Katherine", ""]);
-  });
-
-  it("keeps each die's color with it when held dice move left", () => {
-    const state = { ...roll(start()), held: [false, false, true, false, true] };
-    const next = roll(state);
-    expect(next.colors).toEqual([2, 4, 0, 1, 3]);
   });
 });
 

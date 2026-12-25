@@ -101,37 +101,34 @@
   opacity: 1;
 }
 
-/* One color per die, which follows it until the third roll */
+/* One color per number, until the third roll */
 :root {
-  --yahtzee-die-0: #b3261e;
-  --yahtzee-die-1: #8a5300;
-  --yahtzee-die-2: #1b6e20;
-  --yahtzee-die-3: #1d4ed8;
-  --yahtzee-die-4: #7b1fa2;
+  --yahtzee-die-1: #b3261e;
+  --yahtzee-die-2: #8a5300;
+  --yahtzee-die-3: #1b6e20;
+  --yahtzee-die-4: #1d4ed8;
+  --yahtzee-die-5: #7b1fa2;
+  --yahtzee-die-6: #00695c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --yahtzee-die-0: #ff8a80;
-    --yahtzee-die-1: #ffb74d;
-    --yahtzee-die-2: #81c784;
-    --yahtzee-die-3: #82b1ff;
-    --yahtzee-die-4: #ea80fc;
+    --yahtzee-die-1: #ff8a80;
+    --yahtzee-die-2: #ffb74d;
+    --yahtzee-die-3: #81c784;
+    --yahtzee-die-4: #82b1ff;
+    --yahtzee-die-5: #ea80fc;
+    --yahtzee-die-6: #4dd0e1;
   }
 }
 
 :root[data-theme="dark"] {
-  --yahtzee-die-0: #ff8a80;
-  --yahtzee-die-1: #ffb74d;
-  --yahtzee-die-2: #81c784;
-  --yahtzee-die-3: #82b1ff;
-  --yahtzee-die-4: #ea80fc;
-}
-
-.yahtzee-die[data-color="0"],
-.yahtzee-die[data-color="0"]:disabled {
-  border-color: var(--yahtzee-die-0);
-  color: var(--yahtzee-die-0);
+  --yahtzee-die-1: #ff8a80;
+  --yahtzee-die-2: #ffb74d;
+  --yahtzee-die-3: #81c784;
+  --yahtzee-die-4: #82b1ff;
+  --yahtzee-die-5: #ea80fc;
+  --yahtzee-die-6: #4dd0e1;
 }
 
 .yahtzee-die[data-color="1"],
@@ -156,6 +153,18 @@
 .yahtzee-die[data-color="4"]:disabled {
   border-color: var(--yahtzee-die-4);
   color: var(--yahtzee-die-4);
+}
+
+.yahtzee-die[data-color="5"],
+.yahtzee-die[data-color="5"]:disabled {
+  border-color: var(--yahtzee-die-5);
+  color: var(--yahtzee-die-5);
+}
+
+.yahtzee-die[data-color="6"],
+.yahtzee-die[data-color="6"]:disabled {
+  border-color: var(--yahtzee-die-6);
+  color: var(--yahtzee-die-6);
 }
 
 .yahtzee-names {
@@ -269,5 +278,64 @@
 @media (prefers-reduced-motion: reduce) {
   .yahtzee-merging .yahtzee-die {
     transition: none;
+  }
+}
+
+/* A phone on its side: dice and "roll" stay in a column on the left while the rest scrolls */
+@media (orientation: landscape) and (max-height: 600px) {
+  #yahtzee-play:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+
+  #yahtzee-play > * {
+    grid-column: 2;
+  }
+
+  #yahtzee-play > .yahtzee-tray {
+    position: sticky;
+    top: 0.5rem;
+    grid-column: 1;
+    grid-row: 1 / span 20;
+  }
+
+  #yahtzee-play > .yahtzee-new {
+    justify-self: start;
+  }
+
+  /* Keep the score card near the top of a short screen */
+  #yahtzee-status,
+  #yahtzee-robot {
+    margin: 0 0 0.5rem;
+  }
+
+  .yahtzee-dice {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .yahtzee-die {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* The dice are stacked, so they merge up and down */
+  .yahtzee-merging .yahtzee-die:nth-child(1) {
+    transform: translateY(6.25rem);
+  }
+
+  .yahtzee-merging .yahtzee-die:nth-child(2) {
+    transform: translateY(3.125rem);
+  }
+
+  .yahtzee-merging .yahtzee-die:nth-child(4) {
+    transform: translateY(-3.125rem);
+  }
+
+  .yahtzee-merging .yahtzee-die:nth-child(5) {
+    transform: translateY(-6.25rem);
   }
 }
