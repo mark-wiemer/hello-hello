@@ -22,8 +22,6 @@ export type GameState = {
   turn: number;
   /** Custom player names; empty means the default name */
   names: string[];
-  /** Which color each die wears, so a die keeps its color as it moves */
-  colors: number[];
   /** Whether this game plays with Super Yahtzee */
   superRule: boolean;
   /** Whether unused rolls carry over to the player's later turns */
@@ -56,7 +54,6 @@ export function newGameState(
   }: { names?: string[]; superRule?: boolean; bankRule?: boolean } = {},
 ): GameState {
   return {
-    colors: [0, 1, 2, 3, 4],
     names: names.map((name) => name.trim().slice(0, MAX_NAME_LENGTH)),
     superDie: null,
     superRule,
@@ -99,10 +96,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       i < kept.length ? kept[i] : face(state.seed, state.rollCount, i),
     );
     const held = dice.map((_, i) => i < kept.length);
-    const colors = [
-      ...state.colors.filter((_, i) => state.held[i]),
-      ...state.colors.filter((_, i) => !state.held[i]),
-    ];
     let { cards, superDie } = state;
     // One super die per turn, decided by the seed like every other die
     if (state.superRule && superDie === null && isYahtzee(dice)) {
@@ -116,7 +109,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     return {
       ...state,
       cards,
-      colors,
       dice,
       held,
       rollCount: state.rollCount + 1,

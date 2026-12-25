@@ -21,10 +21,10 @@ it("rejects missing or tampered data", () => {
   }
 });
 
-it("still opens a game saved before names, colors and Super Yahtzee", () => {
+it("still opens a game saved before names and Super Yahtzee", () => {
   const store = memoryStore();
   const current = newGameState("players", 1, 1);
-  const added = ["colors", "names", "superDie", "superRule", "bankRule"];
+  const added = ["names", "superDie", "superRule", "bankRule"];
   const old = Object.fromEntries(Object.entries(current).filter(([key]) => !added.includes(key)));
   const cards = [{ scores: { chance: 12 }, yahtzeeBonus: 0 }];
   store.setItem(YAHTZEE_KEY, JSON.stringify({ ...old, cards }));

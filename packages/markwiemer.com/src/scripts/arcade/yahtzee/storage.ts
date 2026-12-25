@@ -28,8 +28,6 @@ function isGameState(value: unknown): value is GameState {
     cards.every((card) => isCount(card.superBonus)) &&
     Array.isArray(state.names) &&
     state.names.every((name) => typeof name === "string") &&
-    Array.isArray(state.colors) &&
-    [...state.colors].sort().join() === "0,1,2,3,4" &&
     typeof state.superRule === "boolean" &&
     (state.superDie === null || isCount(state.superDie - 1, 5)) &&
     isCount(state.turn, cards.length - 1) &&
@@ -56,7 +54,6 @@ function upgrade(saved: SavedGame | null) {
   if (!saved || !Array.isArray(saved.cards)) return saved;
   return {
     bankRule: false,
-    colors: [0, 1, 2, 3, 4],
     names: [],
     superDie: null,
     superRule: false,

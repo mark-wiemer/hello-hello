@@ -4,11 +4,12 @@
 
 Yahtzee in Katherine's Arcade:
 
+- On a phone held sideways, the dice and "roll" sit in a column on the left
 - Name each player
 - Optional "bank rolls" rule: unused rolls carry over to your later turns
 - Optional Super Yahtzee rule: a matching super die after a Yahtzee earns 150 points
 - Read "how to play" above the game
-- Each die keeps its own color, turning monochrome from the third roll
+- Dice with the same number share a color, turning monochrome from the third roll
 - Dice spin and the device vibrates on each roll, where the browser supports it
 - Locked dice move to the left on the next roll, and you can lock after the third roll
 - Dice stay centered and no longer turn gray

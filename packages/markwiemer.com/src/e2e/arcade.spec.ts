@@ -233,7 +233,7 @@ test.describe("Yahtzee", () => {
     await expect(page.getByText("Katherine's turn")).toBeVisible();
   });
 
-  test("vibrates on a roll and colors each die until the third", async ({ page }) => {
+  test("vibrates on a roll and colors dice by number until the third", async ({ page }) => {
     await page.addInitScript(() => {
       const buzzes: unknown[] = [];
       Object.assign(window, { buzzes });
@@ -247,7 +247,14 @@ test.describe("Yahtzee", () => {
         .evaluateAll((dice) => dice.map((die) => getComputedStyle(die).color));
     const roll = page.getByRole("button", { name: /^Roll/ });
     await roll.click();
-    expect(new Set(await colors()).size).toBe(5);
+    // Two dice share a color exactly when they show the same number
+    const faces = await page
+      .locator("[data-die] svg")
+      .evaluateAll((all) => all.map((svg) => svg.childElementCount));
+    const shades = await colors();
+    faces.forEach((face, i) => {
+      faces.forEach((other, j) => expect(shades[i] === shades[j]).toBe(face === other));
+    });
     expect(await page.evaluate("window.buzzes.length")).toBe(1);
     await roll.click();
     await roll.click();
@@ -295,6 +302,21 @@ test.describe("Yahtzee", () => {
     const [box, face] = [await die.boundingBox(), await die.locator("svg").boundingBox()];
     expect(face!.x + face!.width / 2).toBeCloseTo(box!.x + box!.width / 2, 0);
     expect(face!.y + face!.height / 2).toBeCloseTo(box!.y + box!.height / 2, 0);
+  });
+
+  test("puts the dice in a column on the left of a landscape phone", async ({ page }) => {
+    await page.setViewportSize({ height: 360, width: 740 });
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+    const [first, last] = [await box('[data-die="0"]'), await box('[data-die="4"]')];
+    const roll = await box("#yahtzee-roll");
+    const card = await box(".yahtzee-cards");
+    expect(last.x).toBe(first.x);
+    expect(last.y).toBeGreaterThan(first.y);
+    expect(card.x).toBeGreaterThan(first.x + first.width);
+    // All five dice and "roll" fit on screen together
+    expect(roll.y + roll.height - first.y).toBeLessThanOrEqual(360);
   });
 });
 
