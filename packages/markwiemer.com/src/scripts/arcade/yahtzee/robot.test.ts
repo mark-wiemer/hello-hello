@@ -43,3 +43,9 @@ describe("robotAction", () => {
     expect(sum / 10).toBeGreaterThan(180);
   }, 30_000);
 });
+
+it("uses banked rolls", () => {
+  const state = rolled([1, 1, 2, 3, 5]);
+  const cards = state.cards.map((card) => ({ ...card, bank: 2 }));
+  expect(robotAction({ ...state, bankRule: true, cards }).type).not.toBe("score");
+});
