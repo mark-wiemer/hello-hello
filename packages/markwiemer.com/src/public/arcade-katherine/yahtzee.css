@@ -113,7 +113,7 @@
   opacity: 1;
 }
 
-/* One color per number, until the third roll */
+/* One color per number */
 :root {
   --yahtzee-die-1: #b3261e;
   --yahtzee-die-2: #8a5300;
@@ -185,14 +185,6 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   border-radius: var(--border-radius-button);
-}
-
-.yahtzee-names input {
-  /* Follows the page, so the field is dark in dark mode */
-  background: transparent;
-  color: inherit;
-  min-height: var(--size-button-target);
-  font: inherit;
 }
 
 .yahtzee-option {

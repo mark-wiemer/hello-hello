@@ -329,6 +329,19 @@ button:disabled {
   opacity: 0.6;
 }
 
+/* The shared look of text fields; components only add layout and size. :where keeps it easy to override */
+input:where(:not([type]), [type="text"], [type="search"], [type="email"], [type="url"]),
+textarea {
+  background: var(--color-body);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--color-text-primary);
+  font: inherit;
+  min-height: var(--size-button-target);
+  padding: 0.25rem 0.5rem;
+}
+
 input[type="file"] {
   background: var(--color-body);
   border: 1px solid var(--color-text-primary);

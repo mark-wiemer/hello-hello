@@ -2,8 +2,13 @@
 
 ## 2026-12-25
 
+Site:
+
+- Player name fields look like the other text fields
+
 Yahtzee in Katherine's Arcade:
 
+- Dice keep their colors on every roll
 - Score rows are shorter and their text bigger
 - A held die is outlined without a fill
 - Player name fields are dark in dark mode

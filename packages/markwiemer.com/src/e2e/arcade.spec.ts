@@ -234,7 +234,7 @@ test.describe("Yahtzee", () => {
     await expect(page.getByText("Katherine's turn")).toBeVisible();
   });
 
-  test("vibrates on a roll and colors dice by number until the third", async ({ page }) => {
+  test("vibrates on a roll and colors dice by number", async ({ page }) => {
     await page.addInitScript(() => {
       const buzzes: unknown[] = [];
       Object.assign(window, { buzzes });
@@ -257,9 +257,6 @@ test.describe("Yahtzee", () => {
       faces.forEach((other, j) => expect(shades[i] === shades[j]).toBe(face === other));
     });
     expect(await page.evaluate("window.buzzes.length")).toBe(1);
-    await roll.click();
-    await roll.click();
-    expect(new Set(await colors()).size).toBe(1);
   });
 
   test("Super Yahtzee merges the dice and scores a match", async ({ page }) => {
@@ -353,6 +350,19 @@ test.describe("Yahtzee", () => {
     expect(width).toBeLessThanOrEqual(360);
   });
 
+  test("keeps dice colored and holdable after the last roll", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    for (const left of [2, 1, 0]) {
+      await page.getByRole("button", { name: /^Roll/ }).click();
+      await expect(page.getByRole("button", { name: `Roll (${left} left)` })).toBeVisible();
+    }
+    const die = page.getByRole("button", { name: /^Die 1/ });
+    await expect(die).toHaveAttribute("data-color", /^[1-6]$/);
+    await die.click();
+    await expect(die).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("outlines a held die without filling it", async ({ page }) => {
     await page.goto("/yahtzee-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
@@ -371,8 +381,10 @@ test.describe("Yahtzee", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/yahtzee-katherine");
     const input = page.getByRole("textbox").first();
-    // Transparent, so the dark page shows through
-    await expect(input).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    // The same look as every text input, set in styles.css
+    await expect(input).toHaveCSS("background-color", "rgb(0, 0, 0)");
+    await expect(input).toHaveCSS("border-top", "1px solid rgb(220, 220, 220)");
+    await expect(input).toHaveCSS("border-radius", "4px");
   });
 
   test("trims the font's extra space so score digits sit in the middle", async ({ page }) => {

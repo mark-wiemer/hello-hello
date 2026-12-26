@@ -185,8 +185,7 @@ function render(state: GameState) {
       state.rolls === 0 ? text.dieBlank(i + 1) : text.die(i + 1, state.dice[i]),
     );
     die.setAttribute("aria-pressed", String(state.held[i]));
-    die.dataset.color =
-      state.rolls > 0 && state.rolls < 3 && rollsLeft(state) > 0 ? String(state.dice[i]) : "";
+    die.dataset.color = state.rolls > 0 ? String(state.dice[i]) : "";
     die.disabled = busy || state.rolls === 0 || isOver(state);
   });
   rollButton.textContent = text.roll(isOver(state) ? 0 : rollsLeft(state));
