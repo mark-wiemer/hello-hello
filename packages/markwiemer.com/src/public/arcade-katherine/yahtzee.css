@@ -113,7 +113,7 @@
   opacity: 1;
 }
 
-/* One color per number, until the third roll */
+/* One color per number */
 :root {
   --yahtzee-die-1: #b3261e;
   --yahtzee-die-2: #8a5300;

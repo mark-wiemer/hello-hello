@@ -234,7 +234,7 @@ test.describe("Yahtzee", () => {
     await expect(page.getByText("Katherine's turn")).toBeVisible();
   });
 
-  test("vibrates on a roll and colors dice by number until the third", async ({ page }) => {
+  test("vibrates on a roll and colors dice by number", async ({ page }) => {
     await page.addInitScript(() => {
       const buzzes: unknown[] = [];
       Object.assign(window, { buzzes });
@@ -257,9 +257,6 @@ test.describe("Yahtzee", () => {
       faces.forEach((other, j) => expect(shades[i] === shades[j]).toBe(face === other));
     });
     expect(await page.evaluate("window.buzzes.length")).toBe(1);
-    await roll.click();
-    await roll.click();
-    expect(new Set(await colors()).size).toBe(1);
   });
 
   test("Super Yahtzee merges the dice and scores a match", async ({ page }) => {
@@ -351,6 +348,19 @@ test.describe("Yahtzee", () => {
     await expect(row.getByRole("button")).toHaveCSS("font-size", "14px");
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(360);
+  });
+
+  test("keeps dice colored and holdable after the last roll", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await page.getByRole("button", { name: "Solo" }).click();
+    for (const left of [2, 1, 0]) {
+      await page.getByRole("button", { name: /^Roll/ }).click();
+      await expect(page.getByRole("button", { name: `Roll (${left} left)` })).toBeVisible();
+    }
+    const die = page.getByRole("button", { name: /^Die 1/ });
+    await expect(die).toHaveAttribute("data-color", /^[1-6]$/);
+    await die.click();
+    await expect(die).toHaveAttribute("aria-pressed", "true");
   });
 
   test("outlines a held die without filling it", async ({ page }) => {
