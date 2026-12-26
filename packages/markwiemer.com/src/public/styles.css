@@ -338,8 +338,16 @@ textarea {
   box-sizing: border-box;
   color: var(--color-text-primary);
   font: inherit;
-  min-height: var(--size-button-target);
+  min-height: 2.5rem;
+  min-width: 0;
   padding: 0.25rem 0.5rem;
+  width: 100%;
+}
+
+input:where(:not([type]), [type="text"], [type="search"], [type="email"], [type="url"]):focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-link-primary);
+  outline-offset: 2px;
 }
 
 input[type="file"] {
