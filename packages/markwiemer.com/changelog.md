@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26
+
+Yahtzee in Katherine's Arcade:
+
+- Player name fields have visible labels instead of placeholder text
+
 ## 2026-12-25
 
 Site:

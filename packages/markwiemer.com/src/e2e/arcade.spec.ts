@@ -399,6 +399,12 @@ test.describe("Yahtzee", () => {
     }
   });
 
+  test("labels name inputs visibly, without placeholders", async ({ page }) => {
+    await page.goto("/yahtzee-katherine");
+    await expect(page.locator(".yahtzee-names label").first()).toHaveText("Player 1 name");
+    await expect(page.locator("[placeholder]")).toHaveCount(0);
+  });
+
   test("gives name inputs a dark background in dark mode", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/yahtzee-katherine");
