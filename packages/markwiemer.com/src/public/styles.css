@@ -61,6 +61,9 @@
   --color-link-visited: var(--color-link-visited-light);
   --color-nav: var(--color-nav-light);
   --color-text-primary: var(--color-text-primary-light);
+
+  /* The same bright blue text cursor in every browser and both themes; inherited by all fields */
+  caret-color: var(--color-link-primary-dark);
 }
 
 /* System dark preference (when user hasn't chosen "light") */

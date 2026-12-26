@@ -4,6 +4,7 @@
 
 Site:
 
+- The text cursor is bright blue in every browser
 - All text fields share the style of the workout timer's time fields
 - Player name fields look like the other text fields
 
