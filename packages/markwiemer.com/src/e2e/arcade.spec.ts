@@ -391,6 +391,14 @@ test.describe("Yahtzee", () => {
     expect(time[0]).toBe("40px");
   });
 
+  test("uses the bright theme blue for the text cursor in both themes", async ({ page }) => {
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/yahtzee-katherine");
+      await expect(page.getByRole("textbox").first()).toHaveCSS("caret-color", "rgb(0, 162, 174)");
+    }
+  });
+
   test("gives name inputs a dark background in dark mode", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/yahtzee-katherine");
