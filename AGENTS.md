@@ -10,3 +10,4 @@
   Write glossary terms in lowercase unless they're proper nouns
 - In docs and guides for end-users, never chain commands with `&&`.
   Suggest a single package script instead, e.g. `npm run e2e:ci`, adding one if needed
+- Never use placeholder text as a label, it's bad for accessibility. Give every field a visible `<label>`

@@ -25,7 +25,10 @@ const text = copy.yahtzee;
         <legend>{text.namesHeading}</legend>
         {
           [1, 2, 3, 4].map((number) => (
-            <input type="text" data-name maxlength="12" autocomplete="off" aria-label={text.nameLabel(number)} placeholder={text.player(number)} />
+            <label>
+              {text.nameLabel(number)}
+              <input type="text" data-name maxlength="12" autocomplete="off" />
+            </label>
           ))
         }
       </fieldset>
