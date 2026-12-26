@@ -187,14 +187,6 @@
   border-radius: var(--border-radius-button);
 }
 
-.yahtzee-names input {
-  /* Follows the page, so the field is dark in dark mode */
-  background: transparent;
-  color: inherit;
-  min-height: var(--size-button-target);
-  font: inherit;
-}
-
 .yahtzee-option {
   display: block;
   margin-bottom: 1rem;

@@ -371,8 +371,10 @@ test.describe("Yahtzee", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/yahtzee-katherine");
     const input = page.getByRole("textbox").first();
-    // Transparent, so the dark page shows through
-    await expect(input).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    // The same look as every text input, set in styles.css
+    await expect(input).toHaveCSS("background-color", "rgb(0, 0, 0)");
+    await expect(input).toHaveCSS("border-top", "1px solid rgb(220, 220, 220)");
+    await expect(input).toHaveCSS("border-radius", "4px");
   });
 
   test("trims the font's extra space so score digits sit in the middle", async ({ page }) => {

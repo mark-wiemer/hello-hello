@@ -2,6 +2,10 @@
 
 ## 2026-12-25
 
+Site:
+
+- Player name fields look like the other text fields
+
 Yahtzee in Katherine's Arcade:
 
 - Score rows are shorter and their text bigger
