@@ -4,6 +4,7 @@
 
 Site:
 
+- All text fields share the style of the workout timer's time fields
 - Player name fields look like the other text fields
 
 Yahtzee in Katherine's Arcade:

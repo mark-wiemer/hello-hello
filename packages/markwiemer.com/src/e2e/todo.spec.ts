@@ -618,7 +618,7 @@ test.describe("todo app", () => {
     const recurrenceUnit = page.getByLabel("Recurrence unit");
     const longTitle = "a".repeat(30);
 
-    await expect(title).toHaveCSS("min-height", "44px");
+    await expect(title).toHaveCSS("min-height", "40px");
     await expect(title).toHaveCSS("border-radius", "4px");
     await expect(counter).toBeHidden();
     await title.fill("a".repeat(29));

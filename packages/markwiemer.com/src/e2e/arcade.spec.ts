@@ -377,6 +377,20 @@ test.describe("Yahtzee", () => {
     expect(await fill()).toBe(unheld);
   });
 
+  test("styles name inputs like the workout timer's time inputs", async ({ page }) => {
+    const properties = ["min-height", "padding", "border-radius", "border-top-width", "font-size"];
+    const styles = (label: string) =>
+      page.getByRole("textbox", { name: label }).evaluate((input, names) => {
+        const style = getComputedStyle(input);
+        return names.map((name) => style.getPropertyValue(name));
+      }, properties);
+    await page.goto("/misc");
+    const time = await styles("Time per rep (MM:SS)");
+    await page.goto("/yahtzee-katherine");
+    expect(await styles("Player 1 name")).toEqual(time);
+    expect(time[0]).toBe("40px");
+  });
+
   test("gives name inputs a dark background in dark mode", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/yahtzee-katherine");
