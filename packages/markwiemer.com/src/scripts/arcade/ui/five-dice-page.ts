@@ -1,6 +1,6 @@
 /**
- * @file Runs the Yahtzee page: mode chooser, dice, score card, robot turns,
- * saved game and activity log. Game rules live in `../yahtzee/`.
+ * @file Runs the Five Dice page: mode chooser, dice, score card, robot turns,
+ * saved game and activity log. Game rules live in `../five-dice/`.
  */
 import { copy } from "../copy";
 import { browserStore } from "../store";
@@ -13,10 +13,10 @@ import {
   type GameAction,
   type GameState,
   type Mode,
-} from "../yahtzee/game";
-import { playerName, yahtzeeLog } from "../yahtzee/log";
-import { robotAction } from "../yahtzee/robot";
-import { loadGame, saveGame } from "../yahtzee/storage";
+} from "../five-dice/game";
+import { playerName, fiveDiceLog } from "../five-dice/log";
+import { robotAction } from "../five-dice/robot";
+import { loadGame, saveGame } from "../five-dice/storage";
 import {
   LOWER,
   scoreOptions,
@@ -25,11 +25,11 @@ import {
   UPPER_BONUS,
   UPPER_BONUS_AT,
   type Category,
-} from "../yahtzee/yahtzee";
+} from "../five-dice/scoring";
 import { requireElement } from "./dom";
 import { createSession, type GameSession } from "./session";
 
-const text = copy.yahtzee;
+const text = copy.fiveDice;
 const store = browserStore();
 /** Pip positions for faces 1 to 6, as cells of a 3 by 3 grid numbered row by row */
 const PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
@@ -43,16 +43,16 @@ const VIBRATE_MS = 60;
 const SUPER_SPIN_MS = 1500;
 const SUPER_SHOW_MS = 1500;
 
-const app = requireElement<HTMLDivElement>("#yahtzee-app");
+const app = requireElement<HTMLDivElement>("#five-dice-app");
 const loading = requireElement<HTMLParagraphElement>("[data-arcade-loading]");
-const chooser = requireElement<HTMLElement>("#yahtzee-chooser");
-const resumeButton = requireElement<HTMLButtonElement>("#yahtzee-resume");
-const play = requireElement<HTMLElement>("#yahtzee-play");
-const status = requireElement<HTMLParagraphElement>("#yahtzee-status");
-const rollButton = requireElement<HTMLButtonElement>("#yahtzee-roll");
-const upperTable = requireElement<HTMLTableElement>("#yahtzee-upper");
-const lowerTable = requireElement<HTMLTableElement>("#yahtzee-lower");
-const newGameButton = requireElement<HTMLButtonElement>("#yahtzee-new");
+const chooser = requireElement<HTMLElement>("#five-dice-chooser");
+const resumeButton = requireElement<HTMLButtonElement>("#five-dice-resume");
+const play = requireElement<HTMLElement>("#five-dice-play");
+const status = requireElement<HTMLParagraphElement>("#five-dice-status");
+const rollButton = requireElement<HTMLButtonElement>("#five-dice-roll");
+const upperTable = requireElement<HTMLTableElement>("#five-dice-upper");
+const lowerTable = requireElement<HTMLTableElement>("#five-dice-lower");
+const newGameButton = requireElement<HTMLButtonElement>("#five-dice-new");
 const panel = requireElement<HTMLElement>("[data-activity-panel]");
 const diceButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-die]")];
 
@@ -63,12 +63,12 @@ let rollLocked = false;
 let cardsBeforeSuper: GameState["cards"] | null = null;
 let superTimer: number | undefined;
 let shown: GameState | null = null;
-const superBox = requireElement<HTMLDivElement>("#yahtzee-super");
-const bankRuleBox = requireElement<HTMLInputElement>("#yahtzee-bank-rule");
-const superRuleBox = requireElement<HTMLInputElement>("#yahtzee-super-rule");
+const superBox = requireElement<HTMLDivElement>("#five-dice-super");
+const bankRuleBox = requireElement<HTMLInputElement>("#five-dice-bank-rule");
+const superRuleBox = requireElement<HTMLInputElement>("#five-dice-super-rule");
 const diceRow = requireElement<HTMLElement>("[data-die]").parentElement!;
 const nameInputs = [...document.querySelectorAll<HTMLInputElement>("[data-name]")];
-const robotResult = requireElement<HTMLParagraphElement>("#yahtzee-robot");
+const robotResult = requireElement<HTMLParagraphElement>("#five-dice-robot");
 
 /** A die face drawn as SVG, so the pips sit dead center at any size */
 function faceImage(value: number): SVGSVGElement {
@@ -127,7 +127,7 @@ function renderCard(state: GameState) {
     row.append(header);
     state.cards.forEach((_, player) => {
       const cell = row.insertCell();
-      if (player === state.turn && !isOver(state)) cell.className = "yahtzee-current";
+      if (player === state.turn && !isOver(state)) cell.className = "five-dice-current";
       fill(cell, player);
     });
   };
@@ -153,7 +153,7 @@ function renderCard(state: GameState) {
     addRow(label, (cell, player) => (cell.textContent = String(value(player))));
     if (!note) return;
     const line = document.createElement("span");
-    line.className = "yahtzee-note";
+    line.className = "five-dice-note";
     line.textContent = note;
     // The space keeps the two lines apart for screen readers
     table.tBodies[0].lastElementChild?.firstElementChild?.append(" ", line);
@@ -168,7 +168,7 @@ function renderCard(state: GameState) {
   sum(text.totals.bonus, (i) => totals(state.cards[i]).bonus, text.totals.bonusNote(UPPER_BONUS));
   begin(lowerTable, text.columns.lower);
   LOWER.forEach(category);
-  sum(text.totals.yahtzeeBonus, (i) => state.cards[i].yahtzeeBonus);
+  sum(text.totals.fiveOfAKindBonus, (i) => state.cards[i].fiveOfAKindBonus);
   if (state.bankRule) sum(text.bankedRolls, (i) => state.cards[i].bank);
   if (state.superRule) sum(text.totals.superBonus, (i) => state.cards[i].superBonus);
   sum(text.totals.total, (i) => totals(state.cards[i]).total);
@@ -197,7 +197,7 @@ function render(state: GameState) {
 
 /** No scoring while the super die spins */
 function lockScoring() {
-  for (const button of document.querySelectorAll<HTMLButtonElement>(".yahtzee-card button")) {
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".five-dice-card button")) {
     button.disabled = true;
   }
 }
@@ -206,18 +206,18 @@ function stopSuper() {
   window.clearTimeout(superTimer);
   cardsBeforeSuper = null;
   superBox.hidden = true;
-  diceRow.classList.remove("yahtzee-merging");
+  diceRow.classList.remove("five-dice-merging");
 }
 
 /** Merges the dice into one, spins it, then shows what it landed on. */
 function playSuper(state: GameState, before: GameState) {
   cardsBeforeSuper = before.cards;
   superBox.hidden = false;
-  superBox.className = "yahtzee-super yahtzee-spinning";
+  superBox.className = "five-dice-super five of a kind-spinning";
   superBox.replaceChildren(faceImage(state.dice[0]));
-  diceRow.classList.add("yahtzee-merging");
+  diceRow.classList.add("five-dice-merging");
   superTimer = window.setTimeout(() => {
-    superBox.className = "yahtzee-super";
+    superBox.className = "five-dice-super";
     superBox.replaceChildren(faceImage(state.superDie!));
     robotResult.textContent = text.log.superDie(state.superDie!, state.superDie === state.dice[0]);
     navigator.vibrate?.(VIBRATE_MS);
@@ -232,10 +232,10 @@ function playSuper(state: GameState, before: GameState) {
 /** Spins each die that was just rolled. */
 function spin(held: boolean[]) {
   diceButtons.forEach((die, i) => {
-    die.classList.remove("yahtzee-rolling");
+    die.classList.remove("five-dice-rolling");
     if (held[i]) return;
     void die.offsetWidth; // Restarts the animation on quick rolls
-    die.classList.add("yahtzee-rolling");
+    die.classList.add("five-dice-rolling");
   });
 }
 
@@ -263,7 +263,7 @@ function scheduleRobot(state: GameState) {
     const action = robotAction(before);
     // Set the message first: dispatch renders the next turn
     if (action.type === "score") {
-      robotResult.textContent = yahtzeeLog.describe(action, before, gameReducer(before, action));
+      robotResult.textContent = fiveDiceLog.describe(action, before, gameReducer(before, action));
     }
     session.dispatch(action);
   }, ROBOT_DELAY_MS);
@@ -282,8 +282,8 @@ function startPlaying(state: GameState) {
   else {
     session = createSession({
       initial: state,
-      log: yahtzeeLog,
-      name: "yahtzee",
+      log: fiveDiceLog,
+      name: "five-dice",
       onChange: (next) => {
         saveGame(next, store);
         update(next);

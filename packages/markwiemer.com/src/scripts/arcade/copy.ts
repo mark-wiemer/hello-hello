@@ -42,8 +42,14 @@ export const copy = {
       heading: "Glossary",
       terms: [
         { definition: "An attack on a piece. It shows both pieces to everyone.", term: "battle" },
-        { definition: "A piece that never moves. Only a miner survives attacking it.", term: "bomb" },
-        { definition: "The piece you protect. You lose when the other side captures it.", term: "flag" },
+        {
+          definition: "A piece that never moves. Only a miner survives attacking it.",
+          term: "bomb",
+        },
+        {
+          definition: "The piece you protect. You lose when the other side captures it.",
+          term: "flag",
+        },
         { definition: "One of the two 2 by 2 areas no piece can enter or cross.", term: "lake" },
         { definition: "A piece's number. The higher rank wins a battle.", term: "rank" },
         { definition: "The computer player.", term: "robot" },
@@ -53,7 +59,7 @@ export const copy = {
       ],
     },
     handoff: (side: string) => `Pass the device to ${side}`,
-    help: 'Select one of your pieces, then a marked square. During setup, select two of your pieces to swap them. Use arrow keys to move around the board.',
+    help: "Select one of your pieces, then a marked square. During setup, select two of your pieces to swap them. Use arrow keys to move around the board.",
     howToPlay: {
       heading: "How to play",
       steps: [
@@ -180,7 +186,7 @@ export const copy = {
     title: "Sudoku",
     won: "You did it!",
   },
-  yahtzee: {
+  fiveDice: {
     againstRobot: "Play the robot",
     backToGame: "Continue last game",
     columns: { lower: "Lower", upper: "Upper" },
@@ -199,7 +205,7 @@ export const copy = {
         { definition: "A die you keep while you roll the others.", term: "held" },
         {
           definition:
-            "An extra Yahtzee after you fill that category. Its upper category comes first; if filled, any open lower category scores in full.",
+            "An extra five of a kind after you fill that category. Its upper category comes first; if filled, any open lower category scores in full.",
           term: "joker",
         },
         { definition: "The seven categories for combinations of dice.", term: "lower section" },
@@ -207,8 +213,8 @@ export const copy = {
         { definition: "A table of each player's points.", term: "score card" },
         {
           definition:
-            "An optional rule. After a Yahtzee, the dice merge into one super die. A match earns 150 points.",
-          term: "super yahtzee",
+            "An optional rule. After a five of a kind, the dice merge into one super die. A match earns 150 points.",
+          term: "super five of a kind",
         },
         {
           definition: "Ones through sixes. Reach 63 points there for a 35 point bonus.",
@@ -243,7 +249,7 @@ export const copy = {
       threeOfAKind: "Three of a kind",
       threes: "Threes",
       twos: "Twos",
-      yahtzee: "Yahtzee",
+      fiveOfAKind: "Five of a kind",
     },
     howToPlay: {
       heading: "How to play",
@@ -252,9 +258,9 @@ export const copy = {
         "Between rolls, select the dice you want to keep. The others roll again.",
         "Then select the points for one row in your score card. You use each row once, even if it scores 0.",
         "Upper rows add up the matching number. Reach 63 there for 35 extra points.",
-        "Lower rows score combinations: three or four of a kind add all dice, full house 25, small straight (four in a row) 30, large straight (five in a row) 40, Yahtzee (all five match) 50, chance adds all dice.",
-        "Optional rules: bank rolls saves the rolls you don't use. Super Yahtzee rolls one bonus die after a Yahtzee, and a match earns 150.",
-        "Each extra Yahtzee after a 50 earns 100 points. The highest total wins.",
+        "Lower rows score combinations: three or four of a kind add all dice, full house 25, small straight (four in a row) 30, large straight (five in a row) 40, five of a kind (all five match) 50, chance adds all dice.",
+        "Optional rules: bank rolls saves the rolls you don't use. Super five of a kind rolls one bonus die after a five of a kind, and a match earns 150.",
+        "Each extra five of a kind after a 50 earns 100 points. The highest total wins.",
       ],
     },
     nameLabel: (number: number) => `Player ${number} name`,
@@ -273,8 +279,8 @@ export const copy = {
       turn: (player: string) => `${player}'s turn`,
       yourTurn: "Your turn",
     },
-    superRule: "Super Yahtzee: a bonus die after each Yahtzee",
-    title: "Yahtzee",
+    superRule: "Super five of a kind: a bonus die after each five of a kind",
+    title: "Five Dice",
     totals: {
       bonus: "Upper bonus",
       bonusNote: (points: number) => `${points} points`,
@@ -282,7 +288,7 @@ export const copy = {
       upper: "Upper sum",
       upperNote: (threshold: number) => `${threshold}+ for bonus`,
       superBonus: "Super bonus",
-      yahtzeeBonus: "Yahtzee bonus",
+      fiveOfAKindBonus: "Five of a kind bonus",
     },
     you: "You",
   },

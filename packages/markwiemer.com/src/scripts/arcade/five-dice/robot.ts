@@ -4,15 +4,15 @@
  */
 import { rollsLeft, type GameAction, type GameState } from "./game";
 import {
-  isYahtzee,
+  isFiveOfAKind,
   scoreOptions,
   UPPER,
   UPPER_BONUS,
   UPPER_BONUS_AT,
-  YAHTZEE_BONUS,
+  FIVE_OF_A_KIND_BONUS,
   type Category,
   type ScoreCard,
-} from "./yahtzee";
+} from "./scoring";
 
 /** Roughly what each category earns in good play; scoring below this wastes the box. */
 const PAR: Record<Category, number> = {
@@ -28,12 +28,12 @@ const PAR: Record<Category, number> = {
   threeOfAKind: 22,
   threes: 9,
   twos: 5,
-  yahtzee: 14,
+  fiveOfAKind: 14,
 };
 
 /** The most valuable category for `dice`, and its value compared with par. */
 function best(dice: number[], card: ScoreCard): { category: Category; value: number } {
-  const extra = isYahtzee(dice) && card.scores.yahtzee === 50 ? YAHTZEE_BONUS : 0;
+  const extra = isFiveOfAKind(dice) && card.scores.fiveOfAKind === 50 ? FIVE_OF_A_KIND_BONUS : 0;
   const upperSoFar = UPPER.reduce((sum, c) => sum + (card.scores[c] ?? 0), 0);
   let result = { category: "chance" as Category, value: -Infinity };
   for (const [name, points] of Object.entries(scoreOptions(dice, card))) {
