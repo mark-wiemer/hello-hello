@@ -1,0 +1,66 @@
+/* Stratego page styles, loaded after /styles.css and arcade.css. */
+
+.stratego-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.stratego-status {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stratego-board {
+  display: grid;
+  gap: 2px;
+  max-width: 32rem;
+  margin: 0 auto 1rem;
+}
+
+.stratego-board[hidden] {
+  display: none;
+}
+
+.stratego-board [role="row"] {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.arcade .stratego-square {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--arcade-cell-line);
+  border-radius: 4px;
+  background: var(--color-body);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 700;
+}
+
+/* White text on these two colors passes WCAG AA contrast in both themes */
+.arcade .stratego-red {
+  background: #a4161a;
+  color: #ffffff;
+}
+
+.arcade .stratego-blue {
+  background: #1c4e80;
+  color: #ffffff;
+}
+
+.arcade .stratego-lake {
+  background: var(--arcade-same-digit);
+}
+
+.arcade .stratego-square[aria-selected="true"] {
+  border: 3px solid var(--color-link-primary);
+}
+
+.arcade .stratego-target {
+  border: 3px dashed var(--color-link-primary);
+}

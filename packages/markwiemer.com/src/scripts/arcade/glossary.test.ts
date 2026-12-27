@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { copy } from "./copy";
 
-describe.each(["sudoku", "yahtzee"] as const)("%s glossary", (game) => {
+describe.each(["stratego", "sudoku", "yahtzee"] as const)("%s glossary", (game) => {
   const terms = copy[game].glossary.terms.map(({ term }) => term);
 
   it("lists glossary terms in alphabetical order", () => {
