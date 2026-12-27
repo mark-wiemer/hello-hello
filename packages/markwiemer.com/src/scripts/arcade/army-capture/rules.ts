@@ -1,4 +1,4 @@
-/** @file Pure Stratego rules: pieces, the board, movement and battles. */
+/** @file Pure Army Capture rules: pieces, the board, movement and battles. */
 
 export type Side = "red" | "blue";
 export type Kind =

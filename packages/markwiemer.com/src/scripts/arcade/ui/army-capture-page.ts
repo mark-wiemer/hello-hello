@@ -1,6 +1,6 @@
 /**
- * @file Runs the Stratego page: mode chooser, board, pass-the-device screen, robot turns,
- * saved game and activity log. Game rules live in `../stratego/`.
+ * @file Runs the Army Capture page: mode chooser, board, pass-the-device screen, robot turns,
+ * saved game and activity log. Game rules live in `../army-capture/`.
  */
 import { copy } from "../copy";
 import { browserStore } from "../store";
@@ -12,34 +12,34 @@ import {
   type GameAction,
   type GameState,
   type Mode,
-} from "../stratego/game";
-import { battleText, squareName, strategoLog } from "../stratego/log";
-import { robotAction } from "../stratego/robot";
-import { loadGame, saveGame } from "../stratego/storage";
-import { LAKES, RANKS, SIZE, type Kind, type Side } from "../stratego/stratego";
+} from "../army-capture/game";
+import { battleText, squareName, armyCaptureLog } from "../army-capture/log";
+import { robotAction } from "../army-capture/robot";
+import { loadGame, saveGame } from "../army-capture/storage";
+import { LAKES, RANKS, SIZE, type Kind, type Side } from "../army-capture/rules";
 import { requireElement } from "./dom";
 import { createSession, type GameSession } from "./session";
 
-const text = copy.stratego;
+const text = copy.armyCapture;
 const store = browserStore();
 /** Pause before the robot moves, so a person can follow along */
 const ROBOT_DELAY_MS = 600;
 /** Short marks that fit on a phone-sized square */
 const MARKS: Partial<Record<Kind, string>> = { bomb: "💣", flag: "🚩", spy: "S" };
 
-const app = requireElement<HTMLDivElement>("#stratego-app");
+const app = requireElement<HTMLDivElement>("#army-capture-app");
 const loading = requireElement<HTMLParagraphElement>("[data-arcade-loading]");
-const chooser = requireElement<HTMLElement>("#stratego-chooser");
-const resumeButton = requireElement<HTMLButtonElement>("#stratego-resume");
-const play = requireElement<HTMLElement>("#stratego-play");
-const status = requireElement<HTMLParagraphElement>("#stratego-status");
-const battleLine = requireElement<HTMLParagraphElement>("#stratego-battle");
-const handoff = requireElement<HTMLElement>("#stratego-handoff");
-const handoffText = requireElement<HTMLParagraphElement>("#stratego-handoff-text");
-const showButton = requireElement<HTMLButtonElement>("#stratego-show");
-const boardElement = requireElement<HTMLDivElement>("#stratego-board");
-const readyButton = requireElement<HTMLButtonElement>("#stratego-ready");
-const newGameButton = requireElement<HTMLButtonElement>("#stratego-new");
+const chooser = requireElement<HTMLElement>("#army-capture-chooser");
+const resumeButton = requireElement<HTMLButtonElement>("#army-capture-resume");
+const play = requireElement<HTMLElement>("#army-capture-play");
+const status = requireElement<HTMLParagraphElement>("#army-capture-status");
+const battleLine = requireElement<HTMLParagraphElement>("#army-capture-battle");
+const handoff = requireElement<HTMLElement>("#army-capture-handoff");
+const handoffText = requireElement<HTMLParagraphElement>("#army-capture-handoff-text");
+const showButton = requireElement<HTMLButtonElement>("#army-capture-show");
+const boardElement = requireElement<HTMLDivElement>("#army-capture-board");
+const readyButton = requireElement<HTMLButtonElement>("#army-capture-ready");
+const newGameButton = requireElement<HTMLButtonElement>("#army-capture-new");
 const panel = requireElement<HTMLElement>("[data-activity-panel]");
 
 let session: GameSession<GameState, GameAction> | null = null;
@@ -113,10 +113,10 @@ function render(state: GameState) {
     cell.setAttribute("aria-label", `${label}, ${squareName(square)}`);
     cell.setAttribute("aria-selected", String(square === selected));
     cell.className = [
-      "stratego-square",
-      lake ? "stratego-lake" : "",
-      piece ? `stratego-${piece.side}` : "",
-      targets.includes(square) ? "stratego-target" : "",
+      "army-capture-square",
+      lake ? "army-capture-lake" : "",
+      piece ? `army-capture-${piece.side}` : "",
+      targets.includes(square) ? "army-capture-target" : "",
     ].join(" ");
     cell.tabIndex = square === focused ? 0 : -1;
   });
@@ -165,8 +165,8 @@ function startPlaying(state: GameState) {
   else {
     session = createSession({
       initial: state,
-      log: strategoLog,
-      name: "stratego",
+      log: armyCaptureLog,
+      name: "army-capture",
       onChange: (next) => {
         saveGame(next, store);
         update(next);
@@ -192,8 +192,8 @@ function showChooser() {
   play.hidden = true;
 }
 
-requireElement("#stratego-two").addEventListener("click", () => start("players"));
-requireElement("#stratego-robot").addEventListener("click", () => start("robot"));
+requireElement("#army-capture-two").addEventListener("click", () => start("players"));
+requireElement("#army-capture-robot").addEventListener("click", () => start("robot"));
 resumeButton.addEventListener("click", () => {
   const saved = loadGame(store);
   if (saved) startPlaying(saved);

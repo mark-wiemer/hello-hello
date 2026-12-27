@@ -1,4 +1,4 @@
-/** @file Stratego game state and reducer: setup, turns, battles and the winner. */
+/** @file Army Capture game state and reducer: setup, turns, battles and the winner. */
 import {
   army,
   battle,
@@ -9,7 +9,7 @@ import {
   type Board,
   type Kind,
   type Side,
-} from "./stratego";
+} from "./rules";
 
 export type Mode = "players" | "robot";
 type Move = { from: number; to: number };

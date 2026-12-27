@@ -1,7 +1,8 @@
-/** @file Tests for the Stratego rules. */
+/** @file Tests for the Army Capture rules. */
 import { describe, expect, it } from "vitest";
 
-import { army, battle, canMove, LAKES, moveTargets, type Board, type Piece } from "./stratego";
+import { copy } from "../copy";
+import { army, battle, canMove, LAKES, moveTargets, RANKS, type Board, type Piece } from "./rules";
 
 const red = (kind: Piece["kind"]): Piece => ({ kind, revealed: false, side: "red" });
 const blue = (kind: Piece["kind"]): Piece => ({ kind, revealed: false, side: "blue" });
@@ -61,5 +62,14 @@ describe("battle", () => {
     ["scout", "flag", "attacker"],
   ] as const)("%s attacking %s: %s survives", (attacker, defender, result) => {
     expect(battle(attacker, defender)).toBe(result);
+  });
+});
+
+describe("miner", () => {
+  it("is explained by its number in the instructions and glossary", () => {
+    const { glossary, howToPlay } = copy.armyCapture;
+    const definition = glossary.terms.find(({ term }) => term === "miner")?.definition;
+    expect(definition).toContain(`number ${RANKS.miner}`);
+    expect(howToPlay.steps.join(" ")).toContain(`miner (number ${RANKS.miner})`);
   });
 });

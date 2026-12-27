@@ -1,10 +1,10 @@
-/** @file Activity log options and square names for Stratego. */
+/** @file Activity log options and square names for Army Capture. */
 import { copy } from "../copy";
 import type { HistoryOptions } from "../history";
 import { isRobotTurn, type GameAction, type GameState } from "./game";
-import { battle, SIZE } from "./stratego";
+import { battle, SIZE } from "./rules";
 
-const text = copy.stratego;
+const text = copy.armyCapture;
 
 /** Columns A to J from the left, rows 1 to 10 from red's side */
 export function squareName(square: number): string {
@@ -23,7 +23,7 @@ export function battleText({ lastBattle }: GameState): string {
   );
 }
 
-export const strategoLog: HistoryOptions<GameState, GameAction> = {
+export const armyCaptureLog: HistoryOptions<GameState, GameAction> = {
   describe: (action, before, after) => {
     const side = text.sides[before.turn];
     if (action.type === "ready") return text.log.ready(side);

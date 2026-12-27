@@ -1,36 +1,36 @@
-/* Stratego page styles, loaded after /styles.css and arcade.css. */
+/* Army Capture page styles, loaded after /styles.css and arcade.css. */
 
-.stratego-row {
+.army-capture-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
-.stratego-status {
+.army-capture-status {
   font-size: 1.25rem;
   font-weight: 700;
   text-align: center;
 }
 
-.stratego-board {
+.army-capture-board {
   display: grid;
   gap: 2px;
   max-width: 32rem;
   margin: 0 auto 1rem;
 }
 
-.stratego-board[hidden] {
+.army-capture-board[hidden] {
   display: none;
 }
 
-.stratego-board [role="row"] {
+.army-capture-board [role="row"] {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 2px;
 }
 
-.arcade .stratego-square {
+.arcade .army-capture-square {
   aspect-ratio: 1;
   min-width: 0;
   padding: 0;
@@ -43,24 +43,24 @@
 }
 
 /* White text on these two colors passes WCAG AA contrast in both themes */
-.arcade .stratego-red {
+.arcade .army-capture-red {
   background: #a4161a;
   color: #ffffff;
 }
 
-.arcade .stratego-blue {
+.arcade .army-capture-blue {
   background: #1c4e80;
   color: #ffffff;
 }
 
-.arcade .stratego-lake {
+.arcade .army-capture-lake {
   background: var(--arcade-same-digit);
 }
 
-.arcade .stratego-square[aria-selected="true"] {
+.arcade .army-capture-square[aria-selected="true"] {
   border: 3px solid var(--color-link-primary);
 }
 
-.arcade .stratego-target {
+.arcade .army-capture-target {
   border: 3px dashed var(--color-link-primary);
 }

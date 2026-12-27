@@ -30,7 +30,7 @@ describe("assetUrls", () => {
 it("covers the arcade home page and every game", () => {
   expect(ARCADE_PAGES).toEqual([
     "/arcade-katherine",
-    "/stratego-katherine",
+    "/army-capture-katherine",
     "/sudoku-katherine",
     "/five-dice-katherine",
   ]);
