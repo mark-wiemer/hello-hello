@@ -1,7 +1,11 @@
 /** @file End-to-end tests for Katherine's Arcade pages. */
 import { expect, test, type Page } from "@playwright/test";
 
+import { copy } from "../scripts/arcade/copy";
 import { gameReducer, newGameState, type GameState } from "../scripts/arcade/five-dice/game";
+import { GAMES } from "../scripts/arcade/games";
+import { ARCADE_PAGES, OFFLINE_READY } from "../scripts/arcade/offline";
+import { startGitHubPagesServer } from "./github-pages-server";
 
 /** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
 function filledCell(page: Page, position: string) {
@@ -128,7 +132,7 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   page,
 }) => {
   const cached = page.waitForEvent("console", {
-    predicate: (message) => message.text().includes("for offline play"),
+    predicate: (message) => message.text().includes(OFFLINE_READY),
     timeout: 5000,
   });
   await page.goto("/arcade-katherine");
@@ -438,4 +442,38 @@ function almostFiveOfAKind(seed: number): GameState {
     held: [true, true, true, true, false],
     rolls: 1,
   };
+}
+
+/** Without a closing slash, so GitHub Pages redirects it */
+const withoutClosingSlash = (path: string) => path.replace(/\/$/, "");
+
+for (const firstPage of ARCADE_PAGES.map(withoutClosingSlash)) {
+  test(`Every arcade URL opens offline on GitHub Pages after one visit to ${firstPage}`, async ({
+    page,
+  }) => {
+    const server = await startGitHubPagesServer();
+    try {
+      const cached = page.waitForEvent("console", {
+        predicate: (message) => message.text().includes(OFFLINE_READY),
+        timeout: 5000,
+      });
+      await page.goto(server.url + firstPage);
+      await cached;
+    } finally {
+      // Stopping the server takes the site offline for the service worker too
+      await server.close();
+    }
+
+    const titles = [copy.app.title, ...GAMES.map((game) => game.title)];
+    for (const [index, title] of titles.entries()) {
+      const path = withoutClosingSlash(ARCADE_PAGES[index]);
+      for (const url of [server.url + path, `${server.url}${path}/`]) {
+        await page.goto(url);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      }
+    }
+    // The installed app opens at the manifest's `start_url`
+    await page.goto(server.url + "/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
 }

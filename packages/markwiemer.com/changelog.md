@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27
+
+Katherine's Arcade:
+
+- Fixed an error that could stop games from opening offline
+
 ## 2026-12-26
 
 Five Dice in Katherine's Arcade:
