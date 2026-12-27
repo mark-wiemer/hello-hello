@@ -55,6 +55,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Run every game reducer through `createSession` so all moves support undo and redo.
 - Keep user-facing arcade text in `src/scripts/arcade/copy.ts`.
 - Use vanilla HTML, CSS and TypeScript. Don't add UI frameworks.
+- At the end of every turn that changes files, commit, push, merge, and deploy.
 
 ## Testing gotchas
 

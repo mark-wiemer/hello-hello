@@ -41,4 +41,9 @@ export const CREDITS: Credit[] = [
     url: "https://instructions.hasbro.com/en-us/instruction/yahtzee-dice-game",
     usedFor: "Yahtzee scoring, bonuses and the joker rule.",
   },
+  {
+    title: "Stratego - Wikipedia",
+    url: "https://en.wikipedia.org/wiki/Stratego",
+    usedFor: "Stratego pieces and movement rules.",
+  },
 ];
