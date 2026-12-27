@@ -23,6 +23,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Keep code out of `<script>` tags in `.astro` files: put it in `src/scripts/` and use `src`.
   A script that must run inline passes a self-contained function to `inlineScript`.
   `npm run check:inline-scripts` enforces this.
+- Style text fields once, in `src/public/styles.css`. Components only add layout and size.
 - Never hardcode a z-index: add it to the z-index table in `src/public/styles.css` and use that variable.
 - Take shared timings, like the loading indicator delay, from CSS variables in `src/public/styles.css`.
 
@@ -54,6 +55,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Run every game reducer through `createSession` so all moves support undo and redo.
 - Keep user-facing arcade text in `src/scripts/arcade/copy.ts`.
 - Use vanilla HTML, CSS and TypeScript. Don't add UI frameworks.
+- At the end of every turn that changes files, commit, push, merge, and deploy.
 
 ## Testing gotchas
 

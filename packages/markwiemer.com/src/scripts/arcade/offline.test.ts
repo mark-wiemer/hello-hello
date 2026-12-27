@@ -28,7 +28,12 @@ describe("assetUrls", () => {
 });
 
 it("covers the arcade home page and every game", () => {
-  expect(ARCADE_PAGES).toEqual(["/arcade-katherine", "/sudoku-katherine"]);
+  expect(ARCADE_PAGES).toEqual([
+    "/arcade-katherine",
+    "/army-capture-katherine",
+    "/sudoku-katherine",
+    "/five-dice-katherine",
+  ]);
 });
 
 it("keeps the page where the installed app opens, plus the arcade", () => {

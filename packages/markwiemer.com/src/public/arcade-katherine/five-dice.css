@@ -1,0 +1,420 @@
+/* Five Dice page styles, loaded after /styles.css and arcade.css. */
+
+.five-dice-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.five-dice-status {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.five-dice-die {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid var(--color-text-primary);
+  border-radius: var(--border-radius-button);
+  background: var(--color-body);
+  color: var(--color-text-primary);
+  display: grid;
+  place-items: center;
+}
+
+.five-dice-die[aria-pressed="true"] {
+  border-color: var(--color-link-primary);
+  box-shadow: 0 0 0 3px var(--color-link-primary);
+}
+
+/* Upper and lower sections sit side by side, even on phones */
+.five-dice-cards {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.five-dice-card {
+  flex: 1;
+  font-size: 0.875rem;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.five-dice-card th,
+.five-dice-card td {
+  padding: 0 0.1rem;
+  line-height: 1.2;
+  border: 1px solid var(--arcade-cell-line);
+}
+
+/* The headings are visually hidden, so their row takes no room */
+.five-dice-card thead th {
+  padding: 0;
+  border: 0;
+}
+
+.five-dice-note {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+
+.five-dice-card th[scope="row"] {
+  width: 100%;
+  text-align: left;
+}
+
+.five-dice-card .five-dice-current {
+  background: var(--arcade-related);
+}
+
+.five-dice-card td {
+  min-width: 1.5rem;
+}
+
+/* Narrower than other arcade buttons so four players fit, still above the 24px WCAG minimum */
+.arcade .five-dice-card .arcade-button {
+  width: 100%;
+  min-width: 1.5rem;
+  /* Shorter than other arcade buttons to keep rows compact, still above the 24px minimum */
+  height: 1.5rem;
+  min-height: 1.5rem;
+  padding: 0;
+  font-size: 0.875rem;
+  /* Trims the font's extra space, so digits sit in the vertical middle at any button height */
+  text-box: trim-both cap alphabetic;
+  color: var(--arcade-player-text);
+}
+
+.five-dice-new {
+  margin-top: 1rem;
+}
+
+.five-dice-help {
+  color: var(--arcade-muted);
+}
+
+.five-dice-glossary dt {
+  font-weight: 700;
+}
+
+.five-dice-glossary dd {
+  margin: 0 0 0.5rem;
+}
+
+/* Dice you can't select still show their value, so don't gray them out */
+.five-dice-die:disabled {
+  color: var(--color-text-primary);
+  opacity: 1;
+}
+
+/* One color per number */
+:root {
+  --five-dice-die-1: #b3261e;
+  --five-dice-die-2: #8a5300;
+  --five-dice-die-3: #1b6e20;
+  --five-dice-die-4: #1d4ed8;
+  --five-dice-die-5: #7b1fa2;
+  --five-dice-die-6: #00695c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --five-dice-die-1: #ff8a80;
+    --five-dice-die-2: #ffb74d;
+    --five-dice-die-3: #81c784;
+    --five-dice-die-4: #82b1ff;
+    --five-dice-die-5: #ea80fc;
+    --five-dice-die-6: #4dd0e1;
+  }
+}
+
+:root[data-theme="dark"] {
+  --five-dice-die-1: #ff8a80;
+  --five-dice-die-2: #ffb74d;
+  --five-dice-die-3: #81c784;
+  --five-dice-die-4: #82b1ff;
+  --five-dice-die-5: #ea80fc;
+  --five-dice-die-6: #4dd0e1;
+}
+
+.five-dice-die[data-color="1"],
+.five-dice-die[data-color="1"]:disabled {
+  border-color: var(--five-dice-die-1);
+  color: var(--five-dice-die-1);
+}
+
+.five-dice-die[data-color="2"],
+.five-dice-die[data-color="2"]:disabled {
+  border-color: var(--five-dice-die-2);
+  color: var(--five-dice-die-2);
+}
+
+.five-dice-die[data-color="3"],
+.five-dice-die[data-color="3"]:disabled {
+  border-color: var(--five-dice-die-3);
+  color: var(--five-dice-die-3);
+}
+
+.five-dice-die[data-color="4"],
+.five-dice-die[data-color="4"]:disabled {
+  border-color: var(--five-dice-die-4);
+  color: var(--five-dice-die-4);
+}
+
+.five-dice-die[data-color="5"],
+.five-dice-die[data-color="5"]:disabled {
+  border-color: var(--five-dice-die-5);
+  color: var(--five-dice-die-5);
+}
+
+.five-dice-die[data-color="6"],
+.five-dice-die[data-color="6"]:disabled {
+  border-color: var(--five-dice-die-6);
+  color: var(--five-dice-die-6);
+}
+
+.five-dice-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius-button);
+}
+
+.five-dice-names label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.five-dice-option {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.five-dice-die svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.five-dice-super[hidden] {
+  display: none;
+}
+
+.five-dice-super {
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--color-text-primary);
+  border-radius: var(--border-radius-button);
+}
+
+.five-dice-super svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.five-dice-die {
+  transition: transform 0.6s ease-in;
+}
+
+/* Slide every die toward the middle one */
+.five-dice-merging .five-dice-die:nth-child(1) {
+  transform: translateX(7rem);
+}
+
+.five-dice-merging .five-dice-die:nth-child(2) {
+  transform: translateX(3.5rem);
+}
+
+.five-dice-merging .five-dice-die:nth-child(4) {
+  transform: translateX(-3.5rem);
+}
+
+.five-dice-merging .five-dice-die:nth-child(5) {
+  transform: translateX(-7rem);
+}
+
+.five-dice-spinning {
+  animation: five-dice-spin 0.5s linear 3;
+}
+
+@keyframes five-dice-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .five-dice-die {
+    transition: none;
+  }
+
+  .five-dice-spinning {
+    animation: none;
+  }
+}
+
+.five-dice-how {
+  margin-bottom: 1rem;
+}
+
+.five-dice-how summary {
+  font-weight: 700;
+}
+
+.five-dice-rolling {
+  animation: five-dice-spin 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .five-dice-rolling {
+    animation: none;
+  }
+}
+
+/* The dice fade out as they meet, leaving only the super die */
+.five-dice-merging .five-dice-die {
+  opacity: 0;
+  transition:
+    transform 0.6s ease-in,
+    opacity 0.3s 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .five-dice-merging .five-dice-die {
+    transition: none;
+  }
+}
+
+/* A phone on its side: dice and "roll" stay in a column on the left while the rest scrolls */
+@media (orientation: landscape) and (max-height: 600px) {
+  #five-dice-play:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+
+  #five-dice-play > * {
+    grid-column: 2;
+  }
+
+  #five-dice-play > .five-dice-tray {
+    position: sticky;
+    top: 0.5rem;
+    grid-column: 1;
+    grid-row: 1 / span 20;
+  }
+
+  #five-dice-play > .five-dice-new {
+    justify-self: start;
+  }
+
+  /* Keep the score card near the top of a short screen */
+  #five-dice-status,
+  #five-dice-robot {
+    margin: 0 0 0.5rem;
+  }
+
+  .five-dice-dice {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .five-dice-die {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* The dice are stacked, so they merge up and down */
+  .five-dice-merging .five-dice-die:nth-child(1) {
+    transform: translateY(6.25rem);
+  }
+
+  .five-dice-merging .five-dice-die:nth-child(2) {
+    transform: translateY(3.125rem);
+  }
+
+  .five-dice-merging .five-dice-die:nth-child(4) {
+    transform: translateY(-3.125rem);
+  }
+
+  .five-dice-merging .five-dice-die:nth-child(5) {
+    transform: translateY(-6.25rem);
+  }
+}
+
+/* While playing on a landscape phone, the whole game fits on screen without scrolling */
+@media (orientation: landscape) and (max-height: 600px) {
+  /* The page introduction makes way for the game; the glossary stays below it */
+  body:has(#five-dice-play:not([hidden])) :is(h1, .five-dice-how, #five-dice-app ~ h1, h1 ~ p) {
+    display: none;
+  }
+
+  #five-dice-play:not([hidden]) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  /* Undo, redo, activity and "new game" take a third column on the right */
+  #five-dice-play > .arcade-activity,
+  #five-dice-play > .five-dice-new {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+
+  #five-dice-play > .five-dice-new {
+    align-self: end;
+    justify-self: stretch;
+  }
+
+  .arcade-activity__buttons {
+    flex-direction: column;
+  }
+
+  #five-dice-status {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  /* Narrower side columns and unwrapped row names keep every row one line tall */
+  #five-dice-play {
+    column-gap: 0.5rem;
+  }
+
+  #five-dice-play .arcade-button:not(.five-dice-card *) {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .five-dice-card th[scope="row"] {
+    white-space: nowrap;
+  }
+
+  .five-dice-card th,
+  .five-dice-card td {
+    padding-block: 0;
+    line-height: 1.2;
+  }
+
+  /* Shorter score buttons, still at the 24px WCAG minimum target size */
+  .arcade .five-dice-card .arcade-button {
+    height: 1.5rem;
+    min-height: 1.5rem;
+    padding-block: 0;
+  }
+
+  .five-dice-super {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.5rem;
+  }
+}

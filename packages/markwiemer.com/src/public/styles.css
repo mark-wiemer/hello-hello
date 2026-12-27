@@ -61,6 +61,9 @@
   --color-link-visited: var(--color-link-visited-light);
   --color-nav: var(--color-nav-light);
   --color-text-primary: var(--color-text-primary-light);
+
+  /* The same bright blue text cursor in every browser and both themes; inherited by all fields */
+  caret-color: var(--color-link-primary-dark);
 }
 
 /* System dark preference (when user hasn't chosen "light") */
@@ -327,6 +330,27 @@ button:focus-visible {
 button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+/* The shared look of text fields; components only add layout and size. :where keeps it easy to override */
+input:where(:not([type]), [type="text"], [type="search"], [type="email"], [type="url"]),
+textarea {
+  background: var(--color-body);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--color-text-primary);
+  font: inherit;
+  min-height: 2.5rem;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  width: 100%;
+}
+
+input:where(:not([type]), [type="text"], [type="search"], [type="email"], [type="url"]):focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-link-primary);
+  outline-offset: 2px;
 }
 
 input[type="file"] {
