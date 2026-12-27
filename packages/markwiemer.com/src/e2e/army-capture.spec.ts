@@ -1,12 +1,12 @@
-/** @file End-to-end tests for Stratego in Katherine's Arcade. */
+/** @file End-to-end tests for Army Capture in Katherine's Arcade. */
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(async ({ page }) => page.goto("/stratego-katherine"));
+test.beforeEach(async ({ page }) => page.goto("/army-capture-katherine"));
 
 test("sets up, moves, and lets the robot reply", async ({ page }) => {
   await page.getByRole("button", { name: "Play the robot" }).click();
   await page.getByRole("button", { name: "Ready" }).click();
-  await expect(page.locator("#stratego-status")).toHaveText("Red's turn");
+  await expect(page.locator("#army-capture-status")).toHaveText("Red's turn");
   // Front row squares next to open ground; skip pieces that can't move
   for (const column of ["A", "B", "E", "F", "I", "J"]) {
     await page.getByRole("gridcell", { name: new RegExp(`, ${column}4$`) }).click();
@@ -16,7 +16,7 @@ test("sets up, moves, and lets the robot reply", async ({ page }) => {
       break;
     }
   }
-  await expect(page.locator("#stratego-status")).toHaveText("Red's turn");
+  await expect(page.locator("#army-capture-status")).toHaveText("Red's turn");
   await expect(page.getByRole("button", { name: "Undo" })).toBeEnabled();
 });
 
@@ -34,7 +34,7 @@ test("hides the board between 2 players", async ({ page }) => {
 test("fits a narrow phone", async ({ page }) => {
   await page.setViewportSize({ height: 640, width: 320 });
   await page.getByRole("button", { name: "Play the robot" }).click();
-  const box = await page.locator(".stratego-square").first().boundingBox();
+  const box = await page.locator(".army-capture-square").first().boundingBox();
   expect(box!.width).toBeGreaterThanOrEqual(24);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,

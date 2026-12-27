@@ -2,9 +2,9 @@
 
 ## 2026-12-26
 
-Stratego in Katherine's Arcade:
+Army Capture in Katherine's Arcade:
 
-- New game: play Stratego with 2 players on one device, or against a robot
+- New game: play Army Capture with 2 players on one device, or against a robot
 
 Yahtzee in Katherine's Arcade:
 

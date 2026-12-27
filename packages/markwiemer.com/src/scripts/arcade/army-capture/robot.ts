@@ -1,6 +1,6 @@
 /** @file The robot opponent. It sees only its own pieces and pieces a battle has revealed. */
 import { legalTargets, random, type GameAction, type GameState } from "./game";
-import { battle, otherSide, RANKS, SIZE, type Piece } from "./stratego";
+import { battle, otherSide, RANKS, SIZE, type Piece } from "./rules";
 
 const distance = (a: number, b: number) =>
   Math.abs(Math.floor(a / SIZE) - Math.floor(b / SIZE)) + Math.abs((a % SIZE) - (b % SIZE));

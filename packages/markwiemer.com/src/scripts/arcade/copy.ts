@@ -32,10 +32,10 @@ export const copy = {
     heading: "Credits",
     intro: "Katherine's Arcade builds on these sources.",
   },
-  stratego: {
+  armyCapture: {
     againstRobot: "Play the robot",
     backToGame: "Continue last game",
-    board: "Stratego board",
+    board: "Army Capture board",
     chooseMode: "Choose how to play",
     description: "Hide your army, then capture the other side's flag.",
     glossary: {
@@ -45,6 +45,10 @@ export const copy = {
         { definition: "A piece that never moves. Only a miner survives attacking it.", term: "bomb" },
         { definition: "The piece you protect. You lose when the other side captures it.", term: "flag" },
         { definition: "One of the two 2 by 2 areas no piece can enter or cross.", term: "lake" },
+        {
+          definition: "Any piece with the number 3. Only a miner can defuse a bomb.",
+          term: "miner",
+        },
         { definition: "A piece's number. The higher rank wins a battle.", term: "rank" },
         { definition: "The computer player.", term: "robot" },
         { definition: "A piece that moves any distance in a straight line.", term: "scout" },
@@ -60,7 +64,7 @@ export const copy = {
         'Each side has 40 pieces. Swap pieces to arrange your army, then use "ready".',
         "Red moves first. On your turn, move one piece one square up, down, left, or right. A scout can go farther.",
         "Move onto an enemy piece to attack. The lower rank leaves the board; equal ranks both leave.",
-        "A miner defuses bombs. A spy that attacks the marshal wins.",
+        "The miner (number 3) is the only piece that can defuse a bomb. A spy that attacks the marshal wins.",
         "You can't move between the same two squares three turns in a row.",
         "Capture the flag, or leave the other side with no move, to win.",
       ],
@@ -111,7 +115,7 @@ export const copy = {
       setup: (side: string) => `${side}: arrange your pieces`,
       turn: (side: string) => `${side}'s turn`,
     },
-    title: "Stratego",
+    title: "Army Capture",
     twoPlayers: "2 players",
   },
   sudoku: {

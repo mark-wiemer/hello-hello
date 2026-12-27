@@ -1,10 +1,10 @@
-/** @file Saves and loads the Stratego game in progress, rejecting corrupt data. */
+/** @file Saves and loads the Army Capture game in progress, rejecting corrupt data. */
 import { STORE_PREFIX, type KeyValueStore } from "../store";
 import type { GameState } from "./game";
-import { KINDS } from "./stratego";
+import { KINDS } from "./rules";
 
-/** Storage key for the Stratego game in progress. */
-export const STRATEGO_KEY = `${STORE_PREFIX}stratego/v1`;
+/** Storage key for the Army Capture game in progress. */
+export const ARMY_CAPTURE_KEY = `${STORE_PREFIX}army-capture/v1`;
 
 const isSide = (value: unknown) => value === "red" || value === "blue";
 
@@ -30,13 +30,13 @@ function isGameState(value: unknown): value is GameState {
 }
 
 export function saveGame(state: GameState, store: KeyValueStore): void {
-  store.setItem(STRATEGO_KEY, JSON.stringify(state));
+  store.setItem(ARMY_CAPTURE_KEY, JSON.stringify(state));
 }
 
 /** Loads the saved game, or null when nothing valid is saved. */
 export function loadGame(store: KeyValueStore): GameState | null {
   try {
-    const parsed: unknown = JSON.parse(store.getItem(STRATEGO_KEY) ?? "null");
+    const parsed: unknown = JSON.parse(store.getItem(ARMY_CAPTURE_KEY) ?? "null");
     return isGameState(parsed) ? parsed : null;
   } catch {
     return null;

@@ -1,12 +1,12 @@
-/** @file Tests for the Stratego game reducer, robot, saved game and activity log. */
+/** @file Tests for the Army Capture game reducer, robot, saved game and activity log. */
 import { describe, expect, it } from "vitest";
 
 import { memoryStore } from "../store";
 import { gameReducer, newGameState, type GameState } from "./game";
-import { squareName, strategoLog } from "./log";
+import { squareName, armyCaptureLog } from "./log";
 import { robotAction } from "./robot";
-import { loadGame, saveGame, STRATEGO_KEY } from "./storage";
-import { LAKES, type Kind, type Piece, type Side } from "./stratego";
+import { loadGame, saveGame, ARMY_CAPTURE_KEY } from "./storage";
+import { LAKES, type Kind, type Piece, type Side } from "./rules";
 
 const piece = (side: Side, kind: Kind): Piece => ({ kind, revealed: false, side });
 function playing(pieces: Record<number, Piece>, extra: Partial<GameState> = {}): GameState {
@@ -106,7 +106,7 @@ describe("saved game", () => {
     const state = newGameState("robot", 9);
     saveGame(state, store);
     expect(loadGame(store)).toEqual(state);
-    store.setItem(STRATEGO_KEY, '{"board":[]}');
+    store.setItem(ARMY_CAPTURE_KEY, '{"board":[]}');
     expect(loadGame(store)).toBeNull();
   });
 });
@@ -119,7 +119,7 @@ describe("activity log", () => {
   it("never names a hidden piece in a quiet move", () => {
     const state = playing({ 0: piece("blue", "scout"), 90: piece("red", "major") });
     const after = move(state, 90, 80);
-    const text = strategoLog.describe({ from: 90, to: 80, type: "move" }, state, after);
+    const text = armyCaptureLog.describe({ from: 90, to: 80, type: "move" }, state, after);
     expect(text).toBe("Red moved A1 to A2");
   });
 });
