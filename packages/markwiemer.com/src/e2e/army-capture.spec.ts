@@ -1,7 +1,9 @@
 /** @file End-to-end tests for Army Capture in Katherine's Arcade. */
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(async ({ page }) => page.goto("/army-capture-katherine"));
+import { PATHS } from "../scripts/paths";
+
+test.beforeEach(async ({ page }) => page.goto(PATHS.armyCapture));
 
 test("sets up, moves, and lets the robot reply", async ({ page }) => {
   await page.getByRole("button", { name: "Play the robot" }).click();

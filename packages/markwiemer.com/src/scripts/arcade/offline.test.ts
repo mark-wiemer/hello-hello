@@ -1,6 +1,7 @@
 /** @file Tests for finding the files an arcade page needs offline. */
 import { describe, expect, it } from "vitest";
 
+import { PATHS } from "../paths";
 import { ARCADE_PAGES, assetUrls, moduleImports, OFFLINE_PAGES } from "./offline";
 
 describe("assetUrls", () => {
@@ -29,15 +30,15 @@ describe("assetUrls", () => {
 
 it("covers the arcade home page and every game", () => {
   expect(ARCADE_PAGES).toEqual([
-    "/arcade-katherine",
-    "/army-capture-katherine",
-    "/sudoku-katherine",
-    "/five-dice-katherine",
+    PATHS.arcade,
+    PATHS.armyCapture,
+    PATHS.sudoku,
+    PATHS.fiveDice,
   ]);
 });
 
 it("keeps the page where the installed app opens, plus the arcade", () => {
-  expect(OFFLINE_PAGES).toEqual(["/", ...ARCADE_PAGES]);
+  expect(OFFLINE_PAGES).toEqual([PATHS.home, ...ARCADE_PAGES]);
 });
 
 describe("moduleImports", () => {

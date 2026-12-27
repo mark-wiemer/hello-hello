@@ -1,8 +1,10 @@
 import { test, expect } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 test.describe("luanti people table", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/software/luanti");
+    await page.goto(PATHS.luanti);
   });
 
   test("table is centered on the page @headed", async ({ page }) => {

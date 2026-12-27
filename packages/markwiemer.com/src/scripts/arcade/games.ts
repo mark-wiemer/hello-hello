@@ -1,4 +1,5 @@
 /** @file Registry of games shown on the Katherine's Arcade home page. */
+import { PATHS } from "../paths";
 import { copy } from "./copy";
 
 /** One game card on the arcade home page. */
@@ -6,7 +7,7 @@ export type ArcadeGame = {
   title: string;
   description: string;
   emoji: string;
-  /** Short canonical URL at the site root */
+  /** Short canonical URL at the site root, with a closing slash */
   href: string;
 };
 
@@ -15,19 +16,19 @@ export const GAMES: ArcadeGame[] = [
   {
     description: copy.armyCapture.description,
     emoji: "🚩",
-    href: "/army-capture-katherine",
+    href: PATHS.armyCapture,
     title: copy.armyCapture.title,
   },
   {
     description: copy.sudoku.description,
     emoji: "🧩",
-    href: "/sudoku-katherine",
+    href: PATHS.sudoku,
     title: copy.sudoku.title,
   },
   {
     description: copy.fiveDice.description,
     emoji: "🎲",
-    href: "/five-dice-katherine",
+    href: PATHS.fiveDice,
     title: copy.fiveDice.title,
   },
 ];

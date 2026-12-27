@@ -5,6 +5,7 @@ import { copy } from "../scripts/arcade/copy";
 import { gameReducer, newGameState, type GameState } from "../scripts/arcade/five-dice/game";
 import { GAMES } from "../scripts/arcade/games";
 import { ARCADE_PAGES, OFFLINE_READY } from "../scripts/arcade/offline";
+import { PATHS } from "../scripts/paths";
 import { startGitHubPagesServer } from "./github-pages-server";
 
 /** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
@@ -14,7 +15,7 @@ function filledCell(page: Page, position: string) {
 
 /** Starts an easy game, types 5 into the first empty cell in box 1, and returns its position. */
 async function placeFiveInEmptyCell(page: Page): Promise<string> {
-  await page.goto("/sudoku-katherine");
+  await page.goto(PATHS.sudoku);
   await page.getByRole("button", { name: "Easy" }).click();
   const empty = page.getByRole("gridcell", { name: /^Empty, box 1/ }).first();
   const position = ((await empty.getAttribute("aria-label")) ?? "").replace("Empty, ", "");
@@ -44,22 +45,22 @@ async function openAlmostSolvedGame(page: Page) {
       won: false,
     }),
   );
-  await page.goto("/sudoku-katherine");
+  await page.goto(PATHS.sudoku);
 }
 
 test.describe("Katherine's Arcade", () => {
   test("games page links to the arcade", async ({ page }) => {
-    await page.goto("/games/");
+    await page.goto(PATHS.games);
     await expect(page.getByRole("link", { name: "Katherine's Arcade" })).toHaveAttribute(
       "href",
-      "/arcade-katherine",
+      PATHS.arcade,
     );
   });
 
   test("arcade home page links to Sudoku", async ({ page }) => {
-    await page.goto("/arcade-katherine");
+    await page.goto(PATHS.arcade);
     await page.getByRole("link", { name: /^Sudoku/ }).click();
-    await expect(page).toHaveURL(/\/sudoku-katherine$/);
+    await expect(page).toHaveURL(PATHS.sudoku);
   });
 
   test("Sudoku places a digit and undoes it", async ({ page }) => {
@@ -77,7 +78,7 @@ test.describe("Katherine's Arcade", () => {
   });
 
   test("Sudoku notes switch keeps its size when toggled", async ({ page }) => {
-    await page.goto("/sudoku-katherine");
+    await page.goto(PATHS.sudoku);
     await page.getByRole("button", { name: "Easy" }).click();
     const notes = page.getByRole("switch", { name: "Notes" });
     const digit = page.locator('[data-digit="1"]');
@@ -93,7 +94,7 @@ test.describe("Katherine's Arcade", () => {
   });
 
   test("Sudoku notes switch shows only its current label", async ({ page }) => {
-    await page.goto("/sudoku-katherine");
+    await page.goto(PATHS.sudoku);
     await page.getByRole("button", { name: "Easy" }).click();
     const notes = page.getByRole("switch", { name: "Notes" });
     await notes.click();
@@ -103,7 +104,7 @@ test.describe("Katherine's Arcade", () => {
   });
 
   test("Sudoku page defines its terms in a glossary", async ({ page }) => {
-    await page.goto("/sudoku-katherine");
+    await page.goto(PATHS.sudoku);
     const glossary = page.getByRole("region", { name: "Glossary" });
     await expect(glossary.getByRole("term").filter({ hasText: "board" })).toBeVisible();
   });
@@ -135,13 +136,13 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
     predicate: (message) => message.text().includes(OFFLINE_READY),
     timeout: 5000,
   });
-  await page.goto("/arcade-katherine");
+  await page.goto(PATHS.arcade);
   await cached;
 
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Katherine's Arcade");
-  await page.goto("/sudoku-katherine");
+  await page.goto(PATHS.sudoku);
   await expect(page.getByRole("button", { name: "Easy" })).toBeVisible();
   await context.setOffline(false);
 });
@@ -149,12 +150,12 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
 test.describe("Five Dice", () => {
   test("redirects the old address", async ({ page }) => {
     await page.goto("/yahtzee-katherine");
-    await expect(page).toHaveURL(/\/five-dice-katherine$/);
+    await expect(page).toHaveURL(PATHS.fiveDice);
     await expect(page.getByRole("heading", { level: 1, name: "Five Dice" })).toBeVisible();
   });
 
   test("solo: roll, score, then undo", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     await page.getByRole("button", { name: /in Chance$/ }).click();
@@ -164,7 +165,7 @@ test.describe("Five Dice", () => {
   });
 
   test("passes the turn between players and survives a reload", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "2 players" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     await page.getByRole("button", { name: /in Chance$/ }).click();
@@ -173,7 +174,7 @@ test.describe("Five Dice", () => {
   });
 
   test("the robot takes its turn", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Play the robot" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     await page.getByRole("button", { name: /in Chance$/ }).click();
@@ -185,7 +186,7 @@ test.describe("Five Dice", () => {
   });
 
   test("dice don't turn gray when you can't select them", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Play the robot" }).click();
     const die = page.locator('[data-die="0"]');
     await page.getByRole("button", { name: /^Roll/ }).click();
@@ -198,7 +199,7 @@ test.describe("Five Dice", () => {
 
   test("shows the upper sum beside the lower section on a phone", async ({ page }) => {
     await page.setViewportSize({ height: 800, width: 360 });
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Play the robot" }).click();
     const upper = page.getByRole("table", { name: "Upper section" });
     const lower = page.getByRole("table", { name: "Lower section" });
@@ -210,7 +211,7 @@ test.describe("Five Dice", () => {
   });
 
   test("a double tap rolls once and locks the button for a second", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).dblclick();
     const roll = page.getByRole("button", { name: "Roll (2 left)" });
@@ -220,7 +221,7 @@ test.describe("Five Dice", () => {
 
   test("keeps score columns thin by hiding the headings", async ({ page }) => {
     await page.setViewportSize({ height: 800, width: 360 });
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "4 players" }).click();
     const upper = page.getByRole("table", { name: "Upper section" });
     const heading = upper.getByRole("columnheader", { name: "Player 1" });
@@ -238,7 +239,7 @@ test.describe("Five Dice", () => {
   });
 
   test("uses a custom name", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("textbox", { name: "Player 1 name" }).fill("Katherine");
     await page.getByRole("button", { name: "2 players" }).click();
     await expect(page.getByText("Katherine's turn")).toBeVisible();
@@ -250,7 +251,7 @@ test.describe("Five Dice", () => {
       Object.assign(window, { buzzes });
       navigator.vibrate = (pattern) => buzzes.push(pattern) > 0;
     });
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     const colors = () =>
       page
@@ -279,20 +280,20 @@ test.describe("Five Dice", () => {
       (saved) => localStorage.setItem("katherines-arcade/five-dice/v1", saved),
       JSON.stringify(almostFiveOfAKind(seed)),
     );
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: /^Roll/ }).click();
     await expect(page.getByText("Super die 3: 150 points!").first()).toBeVisible();
     await expect(page.getByRole("row", { name: /^Super bonus 150/ })).toBeVisible();
   });
 
   test("explains how to play to new players", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.locator("summary", { hasText: "How to play" }).click();
     await expect(page.getByText(/13 turns/)).toBeVisible();
   });
 
   test("spins the dice and banks unused rolls", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("checkbox", { name: /Bank rolls/ }).check();
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
@@ -302,7 +303,7 @@ test.describe("Five Dice", () => {
   });
 
   test("centers the pips in each die", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const die = page.locator('[data-die="0"]');
@@ -314,7 +315,7 @@ test.describe("Five Dice", () => {
 
   test("puts the dice in a column on the left of a landscape phone", async ({ page }) => {
     await page.setViewportSize({ height: 360, width: 740 });
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
     const [first, last] = [await box('[data-die="0"]'), await box('[data-die="4"]')];
@@ -329,7 +330,7 @@ test.describe("Five Dice", () => {
 
   test("fits the whole game on a landscape phone without scrolling", async ({ page }) => {
     await page.setViewportSize({ height: 360, width: 740 });
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     // Both optional rules and four players make the biggest score card
     await page.getByRole("checkbox", { name: /Bank rolls/ }).check();
     await page.getByRole("checkbox", { name: /Super five of a kind/ }).check();
@@ -350,7 +351,7 @@ test.describe("Five Dice", () => {
 
   test("keeps score rows short in portrait", async ({ page }) => {
     await page.setViewportSize({ height: 800, width: 360 });
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "4 players" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const row = page.getByRole("row", { name: /^Chance/ });
@@ -361,7 +362,7 @@ test.describe("Five Dice", () => {
   });
 
   test("keeps dice colored and holdable after the last roll", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     for (const left of [2, 1, 0]) {
       await page.getByRole("button", { name: /^Roll/ }).click();
@@ -374,7 +375,7 @@ test.describe("Five Dice", () => {
   });
 
   test("outlines a held die without filling it", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const die = page.getByRole("button", { name: /^Die 1/ });
@@ -394,9 +395,9 @@ test.describe("Five Dice", () => {
         const style = getComputedStyle(input);
         return names.map((name) => style.getPropertyValue(name));
       }, properties);
-    await page.goto("/misc");
+    await page.goto(PATHS.misc);
     const time = await styles("Time per rep (MM:SS)");
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     expect(await styles("Player 1 name")).toEqual(time);
     expect(time[0]).toBe("40px");
   });
@@ -404,20 +405,20 @@ test.describe("Five Dice", () => {
   test("uses the bright theme blue for the text cursor in both themes", async ({ page }) => {
     for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme });
-      await page.goto("/five-dice-katherine");
+      await page.goto(PATHS.fiveDice);
       await expect(page.getByRole("textbox").first()).toHaveCSS("caret-color", "rgb(0, 162, 174)");
     }
   });
 
   test("labels name inputs visibly, without placeholders", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await expect(page.locator(".five-dice-names label").first()).toHaveText("Player 1 name");
     await expect(page.locator("[placeholder]")).toHaveCount(0);
   });
 
   test("gives name inputs a dark background in dark mode", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     const input = page.getByRole("textbox").first();
     // The same look as every text input, set in styles.css
     await expect(input).toHaveCSS("background-color", "rgb(0, 0, 0)");
@@ -426,7 +427,7 @@ test.describe("Five Dice", () => {
   });
 
   test("trims the font's extra space so score digits sit in the middle", async ({ page }) => {
-    await page.goto("/five-dice-katherine");
+    await page.goto(PATHS.fiveDice);
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const score = page.getByRole("button", { name: /in Chance$/ });
@@ -473,7 +474,7 @@ for (const firstPage of ARCADE_PAGES.map(withoutClosingSlash)) {
       }
     }
     // The installed app opens at the manifest's `start_url`
-    await page.goto(server.url + "/");
+    await page.goto(server.url + PATHS.home);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 }

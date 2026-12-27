@@ -4,14 +4,12 @@ interface Props {
   text: string;
 }
 const { href, text } = Astro.props;
-let currentPath = Astro.url.pathname;
-if (currentPath.endsWith("/")) {
-  currentPath = currentPath.slice(0, -1);
-}
+const { pathname } = Astro.url;
+const currentPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
 ---
 
 {
-  currentPath === href || (currentPath.length < 2 && href === "/") ? (
+  currentPath === href ? (
     <li>{text}</li>
   ) : (
     <li>

@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 const themeAttr = "data-theme";
 const system = "system";
 const light = "light";
@@ -16,7 +18,7 @@ async function openNavAndGetThemeToggle(page: Page) {
 
 test.describe("theme toggle", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+    await page.goto(PATHS.home);
   });
 
   test("theme toggle is not inside nav landmark", async ({ page }) => {

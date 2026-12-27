@@ -1,5 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
+/** A session link that sets three reps */
+const SESSION_LINK = `${PATHS.misc}?reps=3`;
+
 test.describe("workout timer", () => {
   test.describe.configure({ timeout: 10000 });
 
@@ -28,7 +33,7 @@ test.describe("workout timer", () => {
         },
       });
     });
-    await page.goto("/misc/");
+    await page.goto(PATHS.misc);
   });
 
   test("runs prep, work, rest, and work with spoken countdowns", async ({ page }) => {
@@ -354,12 +359,12 @@ test.describe("workout timer", () => {
     const path = (page: Page) => page.evaluate(() => location.pathname + location.search);
 
     test("a plain visit leaves the address alone", async ({ page }) => {
-      expect(await path(page)).toBe("/misc/");
+      expect(await path(page)).toBe(PATHS.misc);
     });
 
     test("changing a setting leaves the address alone", async ({ page }) => {
       await reps(page).fill("6");
-      expect(await path(page)).toBe("/misc/");
+      expect(await path(page)).toBe(PATHS.misc);
     });
 
     test("reloading restores typed settings", async ({ page }) => {
@@ -370,49 +375,49 @@ test.describe("workout timer", () => {
 
     test("returning later restores a stepper change", async ({ page }) => {
       await page.getByRole("button", { name: "Increase reps" }).click();
-      await page.goto("/");
-      await page.goto("/misc/");
+      await page.goto(PATHS.home);
+      await page.goto(PATHS.misc);
       await expect(reps(page)).toHaveValue("19");
     });
 
     test("a session link overrides saved settings", async ({ page }) => {
       await reps(page).fill("6");
-      await page.goto("/misc/?reps=3");
+      await page.goto(SESSION_LINK);
       await expect(reps(page)).toHaveValue("3");
     });
 
     test("a session link stays in the address", async ({ page }) => {
-      await page.goto("/misc/?reps=3");
-      expect(await path(page)).toBe("/misc/?reps=3");
+      await page.goto(SESSION_LINK);
+      expect(await path(page)).toBe(SESSION_LINK);
     });
 
     test("changing a setting resets a session link's address", async ({ page }) => {
-      await page.goto("/misc/?reps=3");
+      await page.goto(SESSION_LINK);
       await reps(page).fill("7");
-      expect(await path(page)).toBe("/misc/");
+      expect(await path(page)).toBe(PATHS.misc);
     });
 
     test("resetting the address keeps other parameters", async ({ page }) => {
-      await page.goto("/misc/?reps=3&other=1");
+      await page.goto(`${PATHS.misc}?reps=3&other=1`);
       await page.getByRole("button", { name: "Increase reps" }).click();
-      expect(await path(page)).toBe("/misc/?other=1");
+      expect(await path(page)).toBe(`${PATHS.misc}?other=1`);
     });
 
     test("opening a session link again replaces later changes", async ({ page }) => {
-      await page.goto("/misc/?reps=3");
+      await page.goto(SESSION_LINK);
       await reps(page).fill("7");
-      await page.goto("/misc/?reps=3");
+      await page.goto(SESSION_LINK);
       await expect(reps(page)).toHaveValue("3");
     });
 
     test("settings from a session link are remembered", async ({ page }) => {
-      await page.goto("/misc/?reps=3");
-      await page.goto("/misc/");
+      await page.goto(SESSION_LINK);
+      await page.goto(PATHS.misc);
       await expect(reps(page)).toHaveValue("3");
     });
 
     test("a change made after opening a session link survives a reload", async ({ page }) => {
-      await page.goto("/misc/?reps=3");
+      await page.goto(SESSION_LINK);
       await reps(page).fill("7");
       await page.reload();
       await expect(reps(page)).toHaveValue("7");

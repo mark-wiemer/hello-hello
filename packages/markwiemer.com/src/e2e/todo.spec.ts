@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 const storageKey = "markwiemer.todo.tasks.v1";
 const sandboxStorageKey = "markwiemer.todo.sandbox.tasks.v1";
 const sandboxDateSessionKey = "markwiemer.todo.sandbox.date.v1";
@@ -17,7 +19,7 @@ test.describe("todo app", () => {
   test.describe.configure({ timeout: 10000 });
 
   test("links to the todo app from the homepage misc widgets item", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(PATHS.home);
     const miscWidgetsItem = page
       .locator("#main-content li")
       .filter({ hasText: "Making" })
@@ -25,7 +27,7 @@ test.describe("todo app", () => {
     await expect(miscWidgetsItem).toContainText("widgets");
     await expect(miscWidgetsItem.getByRole("link", { name: "a todo app" })).toHaveAttribute(
       "href",
-      "/todo",
+      PATHS.todo,
     );
   });
 
@@ -228,7 +230,7 @@ test.describe("todo app", () => {
   test("links back to miscellaneous widgets from the page footer", async ({ page }) => {
     const parentLink = page.getByRole("link", { name: "Miscellaneous - markwiemer.com" });
 
-    await expect(parentLink).toHaveAttribute("href", "/misc");
+    await expect(parentLink).toHaveAttribute("href", PATHS.misc);
     expect(
       await parentLink.evaluate((link) => {
         const paragraph = link.parentElement;
@@ -240,7 +242,7 @@ test.describe("todo app", () => {
   test("delays the loading animation and reserves the empty-state height", async ({ browser }) => {
     const loadingContext = await browser.newContext({ javaScriptEnabled: false });
     const loadingPage = await loadingContext.newPage();
-    await loadingPage.goto("/todo/");
+    await loadingPage.goto(PATHS.todo);
     const loadingIndicator = loadingPage.locator("#todo-active-empty");
     await expect(loadingIndicator).toBeVisible();
     await expect(loadingIndicator).toHaveAttribute("aria-busy", "true");
@@ -274,7 +276,7 @@ test.describe("todo app", () => {
       );
     }, storageKey);
     const appPage = await appContext.newPage();
-    await appPage.goto("/todo/");
+    await appPage.goto(PATHS.todo);
     await appPage.waitForTimeout(150);
     await expect(appPage.locator(".todo-loading-indicator")).toBeHidden();
     await expect(appPage.locator("#todo-new-task")).toBeVisible();
@@ -294,7 +296,7 @@ test.describe("todo app", () => {
 
   test.beforeEach(async ({ page }) => {
     await page.clock.install({ time: new Date("2026-01-31T12:00:00") });
-    await page.goto("/todo/");
+    await page.goto(PATHS.todo);
   });
 
   test("hides the ready tasks table when no tasks are ready", async ({ page }) => {

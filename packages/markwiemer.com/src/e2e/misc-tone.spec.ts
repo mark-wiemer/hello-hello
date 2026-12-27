@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 interface ToneAudioEvent {
   type: string;
   parameter?: string;
@@ -154,7 +156,7 @@ async function getWakeLockEvents(page: Page): Promise<string[]> {
 
 test("plays offline and stops or restarts the selected tone", async ({ page }) => {
   await installAudioContextMock(page);
-  await page.goto("/misc");
+  await page.goto(PATHS.misc);
   await page.context().setOffline(true);
 
   const widget = page.locator("#tone-widget");
@@ -219,7 +221,7 @@ test("plays offline and stops or restarts the selected tone", async ({ page }) =
 test("keeps the screen awake only while playback is active", async ({ page }) => {
   await installAudioContextMock(page);
   await installWakeLockMock(page);
-  await page.goto("/misc");
+  await page.goto(PATHS.misc);
 
   const keepAwakeInput = page.locator("#tone-keep-awake");
   const playStopButton = page.locator("#tone-play-stop");

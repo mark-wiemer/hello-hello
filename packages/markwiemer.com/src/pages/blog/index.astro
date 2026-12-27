@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import BlogPostList from "@/components/BlogPostList.astro";
+import { PATHS } from "@/scripts/paths";
 ---
 
 <Layout pageTitle="Blog">
@@ -12,7 +13,7 @@ import BlogPostList from "@/components/BlogPostList.astro";
     > eventually.
   </p>
   <BlogPostList />
-  <p>See also <a href="/">Home - markwiemer.com</a></p>
+  <p>See also <a href={PATHS.home}>Home - markwiemer.com</a></p>
 </Layout>
 
 {

@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import CustomDate from "@/components/CustomDate.astro";
 import { getCollection, render } from 'astro:content';
+import { PATHS } from "@/scripts/paths";
 
 /**
  * `getStaticPaths` is a magic function used by Astro.
@@ -43,5 +44,5 @@ const notesDisclaimer =
   </p>
   <Content />
   <hr /><hr />
-  <p>See also <a href="/blog">Blog - markwiemer.com</a></p>
+  <p>See also <a href={PATHS.blog}>Blog - markwiemer.com</a></p>
 </Layout>

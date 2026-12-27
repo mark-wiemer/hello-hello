@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 
+import { PATHS } from "../scripts/paths";
+
 test(`external links on home page open in a new tab`, async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PATHS.home);
   const externalLinks = page.locator('a[href^="https://"]');
   const count = await externalLinks.count();
   expect(count).toBeGreaterThan(0);

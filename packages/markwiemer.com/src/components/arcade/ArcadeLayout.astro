@@ -5,6 +5,7 @@
  */
 import Layout from "@/layouts/Layout.astro";
 import { copy } from "@/scripts/arcade/copy";
+import { PATHS } from "@/scripts/paths";
 
 interface Props {
   pageTitle: string;
@@ -25,7 +26,7 @@ const stylesheets = ["/arcade-katherine/arcade.css", ...(stylesheet ? [styleshee
   {
     backLink && (
       <footer class="arcade-footer">
-        <a href="/arcade-katherine">{copy.app.backToArcade}</a>
+        <a href={PATHS.arcade}>{copy.app.backToArcade}</a>
       </footer>
     )
   }
