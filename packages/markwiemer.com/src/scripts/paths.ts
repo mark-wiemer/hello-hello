@@ -13,7 +13,9 @@ export const blogPostPath = (slug: string) => `${blog}${slug}/`;
 export const PATHS = {
   about: blogPostPath("who-am-i"),
   arcade: "/arcade-katherine/",
+  armyCapture: "/army-capture-katherine/",
   blog,
+  fiveDice: "/five-dice-katherine/",
   games: "/games/",
   github: `${software}github/`,
   glossary: "/glossary/",

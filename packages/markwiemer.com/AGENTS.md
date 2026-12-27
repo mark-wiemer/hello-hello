@@ -23,6 +23,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Keep code out of `<script>` tags in `.astro` files: put it in `src/scripts/` and use `src`.
   A script that must run inline passes a self-contained function to `inlineScript`.
   `npm run check:inline-scripts` enforces this.
+- Style text fields once, in `src/public/styles.css`. Components only add layout and size.
 - Never hardcode a z-index: add it to the z-index table in `src/public/styles.css` and use that variable.
 - Take shared timings, like the loading indicator delay, from CSS variables in `src/public/styles.css`.
 - Don't repeat a string literal: save it as a constant and reference it, in tests too.
@@ -39,7 +40,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
   and add redirects in `src/scripts/short-links.ts` only for old or alternate URLs.
 - End every internal link's path with a slash, e.g. `/blog/` or `/glossary/#boxel`,
   because GitHub Pages redirects `/page` to `/page/`.
-  `npm run check:trailing-slashes` enforces this on the built site.
+  `npm run check:internal-links` enforces this on the built site, and that every linked page exists.
 
 ## Copy (user-facing text)
 
@@ -61,6 +62,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Run every game reducer through `createSession` so all moves support undo and redo.
 - Keep user-facing arcade text in `src/scripts/arcade/copy.ts`.
 - Use vanilla HTML, CSS and TypeScript. Don't add UI frameworks.
+- At the end of every turn that changes files, commit, push, merge, and deploy.
 
 ## Testing gotchas
 
@@ -68,6 +70,9 @@ Start each response with `markwiemer.com:` and any other required prefixes.
   A bare name can also match a worktree's folder name and run every spec.
 - If `npm run build` fails with `NoImageMetadata`,
   check whether Git LFS downloaded the images in `src/assets`.
+
+- GitHub Pages redirects `/page` to `/page/`, but `astro preview` doesn't.
+  Test service worker changes with `startGitHubPagesServer` from `src/e2e/github-pages-server.ts`.
 
 ## Workout timer
 

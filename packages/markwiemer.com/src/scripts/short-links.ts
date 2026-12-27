@@ -26,4 +26,5 @@ export const REDIRECTS: Record<string, string> = {
   ...Object.fromEntries(Object.entries(SHORT_LINKS).map(([name, to]) => [`/${name}`, to])),
   ...Object.fromEntries(LEGACY_NAMES.map((name) => [`/s/${name}`, SHORT_LINKS[name]])),
   "/blog/war-in-iran": blogPostPath("2026-war-in-iran"),
+  "/yahtzee-katherine": PATHS.fiveDice,
 };

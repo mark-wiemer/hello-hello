@@ -17,5 +17,6 @@ it("keeps every published redirect", () => {
     "/s/luanti": "/software/luanti/",
     "/s/mocha": "/software/mocha/",
     "/s/mocha12": "/software/mocha/v12/",
+    "/yahtzee-katherine": "/five-dice-katherine/",
   });
 });

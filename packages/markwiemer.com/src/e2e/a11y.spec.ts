@@ -7,6 +7,8 @@ const pages: { name: string; path: string; disableRules?: string[] }[] = [
   { name: "Home page", path: PATHS.home },
   { name: "Katherine's Arcade", path: PATHS.arcade },
   { name: "Sudoku", path: PATHS.sudoku },
+  { name: "Five Dice", path: PATHS.fiveDice },
+  { name: "Army Capture", path: PATHS.armyCapture },
   {
     name: "Snake game",
     path: `${PATHS.games}snake/`,
