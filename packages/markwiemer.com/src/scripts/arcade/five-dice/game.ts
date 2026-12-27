@@ -1,15 +1,15 @@
-/** @file Yahtzee game state and reducer: rolling, holding, scoring and turns. */
+/** @file Five Dice game state and reducer: rolling, holding, scoring and turns. */
 import {
   CATEGORIES,
   DICE_COUNT,
   emptyCard,
-  isYahtzee,
+  isFiveOfAKind,
   scoreOptions,
   SUPER_BONUS,
-  YAHTZEE_BONUS,
+  FIVE_OF_A_KIND_BONUS,
   type Category,
   type ScoreCard,
-} from "./yahtzee";
+} from "./scoring";
 
 /** `players` shares one device; `robot` is one person (player 0) against the robot (player 1). */
 export type Mode = "players" | "robot";
@@ -22,11 +22,11 @@ export type GameState = {
   turn: number;
   /** Custom player names; empty means the default name */
   names: string[];
-  /** Whether this game plays with Super Yahtzee */
+  /** Whether this game plays with Super five of a kind */
   superRule: boolean;
   /** Whether unused rolls carry over to the player's later turns */
   bankRule: boolean;
-  /** This turn's super die, or null before a Yahtzee */
+  /** This turn's super die, or null before a five of a kind */
   superDie: number | null;
   dice: number[];
   held: boolean[];
@@ -39,9 +39,7 @@ export type GameState = {
 };
 
 export type GameAction =
-  | { type: "roll" }
-  | { type: "hold"; index: number }
-  | { type: "score"; category: Category };
+  { type: "roll" } | { type: "hold"; index: number } | { type: "score"; category: Category };
 
 export function newGameState(
   mode: Mode,
@@ -98,7 +96,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     const held = dice.map((_, i) => i < kept.length);
     let { cards, superDie } = state;
     // One super die per turn, decided by the seed like every other die
-    if (state.superRule && superDie === null && isYahtzee(dice)) {
+    if (state.superRule && superDie === null && isFiveOfAKind(dice)) {
       superDie = face(state.seed, state.rollCount, DICE_COUNT);
       if (superDie === dice[0]) {
         cards = cards.map((card, i) =>
@@ -125,14 +123,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   const card = state.cards[state.turn];
   const points = scoreOptions(state.dice, card)[action.category];
   if (points === undefined) return state;
-  const extra = isYahtzee(state.dice) && card.scores.yahtzee === 50 ? YAHTZEE_BONUS : 0;
+  const extra =
+    isFiveOfAKind(state.dice) && card.scores.fiveOfAKind === 50 ? FIVE_OF_A_KIND_BONUS : 0;
   const cards = state.cards.map((other, i) =>
     i === state.turn
       ? {
           ...card,
           bank: state.bankRule ? rollsLeft(state) : 0,
           scores: { ...card.scores, [action.category]: points },
-          yahtzeeBonus: card.yahtzeeBonus + extra,
+          fiveOfAKindBonus: card.fiveOfAKindBonus + extra,
         }
       : other,
   );

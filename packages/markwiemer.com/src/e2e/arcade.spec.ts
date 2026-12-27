@@ -1,7 +1,7 @@
 /** @file End-to-end tests for Katherine's Arcade pages. */
 import { expect, test, type Page } from "@playwright/test";
 
-import { gameReducer, newGameState, type GameState } from "../scripts/arcade/yahtzee/game";
+import { gameReducer, newGameState, type GameState } from "../scripts/arcade/five-dice/game";
 
 /** The cell at `position`, e.g. "box 1, row 1, column 2", once it holds a 5. */
 function filledCell(page: Page, position: string) {
@@ -142,9 +142,15 @@ test("Katherine's Arcade plays offline after one visit to the home page", async 
   await context.setOffline(false);
 });
 
-test.describe("Yahtzee", () => {
-  test("solo: roll, score, then undo", async ({ page }) => {
+test.describe("Five Dice", () => {
+  test("redirects the old address", async ({ page }) => {
     await page.goto("/yahtzee-katherine");
+    await expect(page).toHaveURL(/\/five-dice-katherine$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Five Dice" })).toBeVisible();
+  });
+
+  test("solo: roll, score, then undo", async ({ page }) => {
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     await page.getByRole("button", { name: /in Chance$/ }).click();
@@ -154,7 +160,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("passes the turn between players and survives a reload", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "2 players" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     await page.getByRole("button", { name: /in Chance$/ }).click();
@@ -163,7 +169,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("the robot takes its turn", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Play the robot" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     await page.getByRole("button", { name: /in Chance$/ }).click();
@@ -175,7 +181,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("dice don't turn gray when you can't select them", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Play the robot" }).click();
     const die = page.locator('[data-die="0"]');
     await page.getByRole("button", { name: /^Roll/ }).click();
@@ -188,7 +194,7 @@ test.describe("Yahtzee", () => {
 
   test("shows the upper sum beside the lower section on a phone", async ({ page }) => {
     await page.setViewportSize({ height: 800, width: 360 });
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Play the robot" }).click();
     const upper = page.getByRole("table", { name: "Upper section" });
     const lower = page.getByRole("table", { name: "Lower section" });
@@ -200,7 +206,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("a double tap rolls once and locks the button for a second", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).dblclick();
     const roll = page.getByRole("button", { name: "Roll (2 left)" });
@@ -210,7 +216,7 @@ test.describe("Yahtzee", () => {
 
   test("keeps score columns thin by hiding the headings", async ({ page }) => {
     await page.setViewportSize({ height: 800, width: 360 });
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "4 players" }).click();
     const upper = page.getByRole("table", { name: "Upper section" });
     const heading = upper.getByRole("columnheader", { name: "Player 1" });
@@ -228,7 +234,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("uses a custom name", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("textbox", { name: "Player 1 name" }).fill("Katherine");
     await page.getByRole("button", { name: "2 players" }).click();
     await expect(page.getByText("Katherine's turn")).toBeVisible();
@@ -240,7 +246,7 @@ test.describe("Yahtzee", () => {
       Object.assign(window, { buzzes });
       navigator.vibrate = (pattern) => buzzes.push(pattern) > 0;
     });
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     const colors = () =>
       page
@@ -259,40 +265,40 @@ test.describe("Yahtzee", () => {
     expect(await page.evaluate("window.buzzes.length")).toBe(1);
   });
 
-  test("Super Yahtzee merges the dice and scores a match", async ({ page }) => {
+  test("Super five of a kind merges the dice and scores a match", async ({ page }) => {
     const isMatch = (seed: number) => {
-      const state = gameReducer(almostYahtzee(seed), { type: "roll" });
+      const state = gameReducer(almostFiveOfAKind(seed), { type: "roll" });
       return state.superDie === 3 && state.dice.every((die) => die === 3);
     };
     const seed = Array.from({ length: 2000 }, (_, i) => i).find(isMatch)!;
     await page.addInitScript(
-      (saved) => localStorage.setItem("katherines-arcade/yahtzee/v1", saved),
-      JSON.stringify(almostYahtzee(seed)),
+      (saved) => localStorage.setItem("katherines-arcade/five-dice/v1", saved),
+      JSON.stringify(almostFiveOfAKind(seed)),
     );
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: /^Roll/ }).click();
     await expect(page.getByText("Super die 3: 150 points!").first()).toBeVisible();
     await expect(page.getByRole("row", { name: /^Super bonus 150/ })).toBeVisible();
   });
 
   test("explains how to play to new players", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.locator("summary", { hasText: "How to play" }).click();
     await expect(page.getByText(/13 turns/)).toBeVisible();
   });
 
   test("spins the dice and banks unused rolls", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("checkbox", { name: /Bank rolls/ }).check();
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
-    await expect(page.locator('[data-die="0"]')).toHaveCSS("animation-name", "yahtzee-spin");
+    await expect(page.locator('[data-die="0"]')).toHaveCSS("animation-name", "five-dice-spin");
     await page.getByRole("button", { name: /in Chance$/ }).click();
     await expect(page.getByRole("button", { name: "Roll (5 left)" })).toBeVisible();
   });
 
   test("centers the pips in each die", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const die = page.locator('[data-die="0"]');
@@ -304,12 +310,12 @@ test.describe("Yahtzee", () => {
 
   test("puts the dice in a column on the left of a landscape phone", async ({ page }) => {
     await page.setViewportSize({ height: 360, width: 740 });
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
     const [first, last] = [await box('[data-die="0"]'), await box('[data-die="4"]')];
-    const roll = await box("#yahtzee-roll");
-    const card = await box(".yahtzee-cards");
+    const roll = await box("#five-dice-roll");
+    const card = await box(".five-dice-cards");
     expect(last.x).toBe(first.x);
     expect(last.y).toBeGreaterThan(first.y);
     expect(card.x).toBeGreaterThan(first.x + first.width);
@@ -319,18 +325,18 @@ test.describe("Yahtzee", () => {
 
   test("fits the whole game on a landscape phone without scrolling", async ({ page }) => {
     await page.setViewportSize({ height: 360, width: 740 });
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     // Both optional rules and four players make the biggest score card
     await page.getByRole("checkbox", { name: /Bank rolls/ }).check();
-    await page.getByRole("checkbox", { name: /Super Yahtzee/ }).check();
+    await page.getByRole("checkbox", { name: /Super five of a kind/ }).check();
     await page.getByRole("button", { name: "4 players" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     for (const part of [
-      page.locator("#yahtzee-status"),
+      page.locator("#five-dice-status"),
       page.locator('[data-die="0"]'),
-      page.locator("#yahtzee-roll"),
-      page.locator("#yahtzee-upper"),
-      page.locator("#yahtzee-lower"),
+      page.locator("#five-dice-roll"),
+      page.locator("#five-dice-upper"),
+      page.locator("#five-dice-lower"),
       page.getByRole("button", { name: "Undo" }),
       page.getByRole("button", { name: "New game" }),
     ]) {
@@ -340,7 +346,7 @@ test.describe("Yahtzee", () => {
 
   test("keeps score rows short in portrait", async ({ page }) => {
     await page.setViewportSize({ height: 800, width: 360 });
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "4 players" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const row = page.getByRole("row", { name: /^Chance/ });
@@ -351,7 +357,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("keeps dice colored and holdable after the last roll", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     for (const left of [2, 1, 0]) {
       await page.getByRole("button", { name: /^Roll/ }).click();
@@ -364,7 +370,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("outlines a held die without filling it", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const die = page.getByRole("button", { name: /^Die 1/ });
@@ -386,7 +392,7 @@ test.describe("Yahtzee", () => {
       }, properties);
     await page.goto("/misc");
     const time = await styles("Time per rep (MM:SS)");
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     expect(await styles("Player 1 name")).toEqual(time);
     expect(time[0]).toBe("40px");
   });
@@ -394,20 +400,20 @@ test.describe("Yahtzee", () => {
   test("uses the bright theme blue for the text cursor in both themes", async ({ page }) => {
     for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme });
-      await page.goto("/yahtzee-katherine");
+      await page.goto("/five-dice-katherine");
       await expect(page.getByRole("textbox").first()).toHaveCSS("caret-color", "rgb(0, 162, 174)");
     }
   });
 
   test("labels name inputs visibly, without placeholders", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
-    await expect(page.locator(".yahtzee-names label").first()).toHaveText("Player 1 name");
+    await page.goto("/five-dice-katherine");
+    await expect(page.locator(".five-dice-names label").first()).toHaveText("Player 1 name");
     await expect(page.locator("[placeholder]")).toHaveCount(0);
   });
 
   test("gives name inputs a dark background in dark mode", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     const input = page.getByRole("textbox").first();
     // The same look as every text input, set in styles.css
     await expect(input).toHaveCSS("background-color", "rgb(0, 0, 0)");
@@ -416,7 +422,7 @@ test.describe("Yahtzee", () => {
   });
 
   test("trims the font's extra space so score digits sit in the middle", async ({ page }) => {
-    await page.goto("/yahtzee-katherine");
+    await page.goto("/five-dice-katherine");
     await page.getByRole("button", { name: "Solo" }).click();
     await page.getByRole("button", { name: /^Roll/ }).click();
     const score = page.getByRole("button", { name: /in Chance$/ });
@@ -425,7 +431,7 @@ test.describe("Yahtzee", () => {
   });
 });
 
-function almostYahtzee(seed: number): GameState {
+function almostFiveOfAKind(seed: number): GameState {
   return {
     ...newGameState("players", 1, seed, { superRule: true }),
     dice: [3, 3, 3, 3, 3],

@@ -1,9 +1,9 @@
-/** @file Tests for the Yahtzee robot. */
+/** @file Tests for the Five Dice robot. */
 import { describe, expect, it } from "vitest";
 
 import { gameReducer, isOver, newGameState } from "./game";
 import { robotAction } from "./robot";
-import { totals } from "./yahtzee";
+import { totals } from "./scoring";
 
 const rolled = (dice: number[]) => ({ ...newGameState("robot", 2, 1), dice, rolls: 3, turn: 1 });
 
@@ -12,8 +12,11 @@ describe("robotAction", () => {
     expect(robotAction({ ...newGameState("robot", 2, 1), turn: 1 })).toEqual({ type: "roll" });
   });
 
-  it("takes a Yahtzee", () => {
-    expect(robotAction(rolled([6, 6, 6, 6, 6]))).toEqual({ category: "yahtzee", type: "score" });
+  it("takes a five of a kind", () => {
+    expect(robotAction(rolled([6, 6, 6, 6, 6]))).toEqual({
+      category: "fiveOfAKind",
+      type: "score",
+    });
   });
 
   it("takes a large straight", () => {

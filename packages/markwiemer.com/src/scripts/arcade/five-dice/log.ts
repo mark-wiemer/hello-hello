@@ -1,9 +1,9 @@
-/** @file Activity log options and player names for Yahtzee. */
+/** @file Activity log options and player names for Five Dice. */
 import { copy } from "../copy";
 import type { HistoryOptions } from "../history";
 import { isRobotTurn, type GameAction, type GameState } from "./game";
 
-const text = copy.yahtzee;
+const text = copy.fiveDice;
 
 export function playerName({ cards, mode, names }: GameState, player: number): string {
   if (names[player]) return names[player];
@@ -11,7 +11,7 @@ export function playerName({ cards, mode, names }: GameState, player: number): s
   return cards.length === 1 ? text.you : text.player(player + 1);
 }
 
-export const yahtzeeLog: HistoryOptions<GameState, GameAction> = {
+export const fiveDiceLog: HistoryOptions<GameState, GameAction> = {
   describe: (action, before, after) => {
     const player = playerName(before, before.turn);
     if (action.type === "roll") {

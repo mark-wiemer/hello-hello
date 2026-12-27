@@ -1,4 +1,4 @@
-/** @file Pure Yahtzee scoring: categories, bonuses, the joker rule and totals. */
+/** @file Pure Five Dice scoring: categories, bonuses, the joker rule and totals. */
 
 export const UPPER = ["ones", "twos", "threes", "fours", "fives", "sixes"] as const;
 export const LOWER = [
@@ -7,7 +7,7 @@ export const LOWER = [
   "fullHouse",
   "smallStraight",
   "largeStraight",
-  "yahtzee",
+  "fiveOfAKind",
   "chance",
 ] as const;
 export const CATEGORIES = [...UPPER, ...LOWER];
@@ -16,20 +16,25 @@ export type Category = (typeof CATEGORIES)[number];
 export const DICE_COUNT = 5;
 export const UPPER_BONUS_AT = 63;
 export const UPPER_BONUS = 35;
-export const YAHTZEE_BONUS = 100;
+export const FIVE_OF_A_KIND_BONUS = 100;
 export const SUPER_BONUS = 150;
 
 export type ScoreCard = {
   scores: Partial<Record<Category, number>>;
-  yahtzeeBonus: number;
+  fiveOfAKindBonus: number;
   superBonus: number;
   /** Unused rolls saved for later turns */
   bank: number;
 };
 
-export const emptyCard = (): ScoreCard => ({ bank: 0, scores: {}, superBonus: 0, yahtzeeBonus: 0 });
+export const emptyCard = (): ScoreCard => ({
+  bank: 0,
+  scores: {},
+  superBonus: 0,
+  fiveOfAKindBonus: 0,
+});
 
-export const isYahtzee = (dice: number[]) => dice.every((die) => die === dice[0]);
+export const isFiveOfAKind = (dice: number[]) => dice.every((die) => die === dice[0]);
 
 /** Points `dice` would earn in every category the rules allow right now. */
 export function scoreOptions(
@@ -49,8 +54,8 @@ export function scoreOptions(
     run = counts[face] ? run + 1 : 0;
     longest = Math.max(longest, run);
   }
-  // A Yahtzee rolled after the Yahtzee box is filled is a joker
-  const joker = most === DICE_COUNT && scores.yahtzee !== undefined;
+  // A five of a kind rolled after its box is filled is a joker
+  const joker = most === DICE_COUNT && scores.fiveOfAKind !== undefined;
 
   const value = (category: Category): number => {
     const upper = UPPER.indexOf(category as (typeof UPPER)[number]);
@@ -66,7 +71,7 @@ export function scoreOptions(
         return joker || longest >= 4 ? 30 : 0;
       case "largeStraight":
         return joker || longest >= 5 ? 40 : 0;
-      case "yahtzee":
+      case "fiveOfAKind":
         return most === DICE_COUNT ? 50 : 0;
       default:
         return sum;
@@ -83,11 +88,11 @@ export function scoreOptions(
   return Object.fromEntries(open.map((category) => [category, value(category)]));
 }
 
-export function totals({ scores, superBonus, yahtzeeBonus }: ScoreCard) {
+export function totals({ scores, superBonus, fiveOfAKindBonus }: ScoreCard) {
   const add = (list: readonly Category[]) =>
     list.reduce((total, category) => total + (scores[category] ?? 0), 0);
   const upper = add(UPPER);
   const bonus = upper >= UPPER_BONUS_AT ? UPPER_BONUS : 0;
-  const lower = add(LOWER) + yahtzeeBonus + superBonus;
+  const lower = add(LOWER) + fiveOfAKindBonus + superBonus;
   return { bonus, lower, total: upper + bonus + lower, upper };
 }
