@@ -2,6 +2,11 @@
 
 ## 2026-12-26
 
+Five Dice in Katherine's Arcade:
+
+- The dice game is now called Five Dice, and its old address redirects to the new one
+- Saved games carry over
+
 Army Capture in Katherine's Arcade:
 
 - New game: play Army Capture with 2 players on one device, or against a robot

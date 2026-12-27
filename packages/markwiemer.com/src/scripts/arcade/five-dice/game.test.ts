@@ -1,8 +1,8 @@
-/** @file Tests for the Yahtzee game reducer. */
+/** @file Tests for the Five Dice game reducer. */
 import { describe, expect, it } from "vitest";
 
 import { gameReducer, isOver, newGameState, rollsLeft, type GameState } from "./game";
-import { CATEGORIES } from "./yahtzee";
+import { CATEGORIES } from "./scoring";
 
 const roll = (state: GameState) => gameReducer(state, { type: "roll" });
 const start = () => newGameState("players", 2, 7);
@@ -75,7 +75,7 @@ describe("custom names", () => {
   });
 });
 
-describe("Super Yahtzee", () => {
+describe("Super five of a kind", () => {
   /** A state whose next roll keeps five 3s, found by trying seeds for the super die */
   const allThrees = (seed: number, superRule: boolean): GameState => ({
     ...newGameState("players", 1, seed, { superRule }),

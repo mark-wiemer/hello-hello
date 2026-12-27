@@ -25,9 +25,9 @@ export const GAMES: ArcadeGame[] = [
     title: copy.sudoku.title,
   },
   {
-    description: copy.yahtzee.description,
+    description: copy.fiveDice.description,
     emoji: "🎲",
-    href: "/yahtzee-katherine",
-    title: copy.yahtzee.title,
+    href: "/five-dice-katherine",
+    title: copy.fiveDice.title,
   },
 ];

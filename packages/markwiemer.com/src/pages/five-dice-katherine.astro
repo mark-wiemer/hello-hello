@@ -1,0 +1,87 @@
+---
+/** @file Five Dice for Katherine's Arcade. `src/scripts/arcade/ui/five-dice-page.ts` runs the game. */
+import ActivityPanel from "@/components/arcade/ActivityPanel.astro";
+import ArcadeLayout from "@/components/arcade/ArcadeLayout.astro";
+import { copy } from "@/scripts/arcade/copy";
+
+const text = copy.fiveDice;
+---
+
+<ArcadeLayout pageTitle={text.title} stylesheet="/arcade-katherine/five-dice.css">
+  <p>{text.description}</p>
+  <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
+
+  <details class="five-dice-how">
+    <summary>{text.howToPlay.heading}</summary>
+    <ol>
+      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </details>
+
+  <div id="five-dice-app" hidden>
+    <section id="five-dice-chooser" aria-labelledby="five-dice-chooser-heading" hidden>
+      <h2 id="five-dice-chooser-heading">{text.chooseMode}</h2>
+      <fieldset class="five-dice-names">
+        <legend>{text.namesHeading}</legend>
+        {
+          [1, 2, 3, 4].map((number) => (
+            <label>
+              {text.nameLabel(number)}
+              <input type="text" data-name maxlength="12" autocomplete="off" />
+            </label>
+          ))
+        }
+      </fieldset>
+      <label class="five-dice-option"><input type="checkbox" id="five-dice-bank-rule" /> {text.bankRule}</label>
+      <label class="five-dice-option"><input type="checkbox" id="five-dice-super-rule" /> {text.superRule}</label>
+      <div class="five-dice-row">
+        {
+          [1, 2, 3, 4].map((count) => (
+            <button type="button" class="arcade-button" data-players={count}>
+              {text.players(count)}
+            </button>
+          ))
+        }
+        <button type="button" class="arcade-button" data-robot>{text.againstRobot}</button>
+      </div>
+      <button type="button" class="arcade-button" id="five-dice-resume" hidden>{text.backToGame}</button>
+    </section>
+
+    <section id="five-dice-play" aria-label={text.title} hidden>
+      <p class="five-dice-status" id="five-dice-status" role="status"></p>
+      <p class="five-dice-help" id="five-dice-robot" role="status"></p>
+      <div class="five-dice-tray">
+        <div class="five-dice-row five-dice-dice" role="group" aria-label={text.dice}>
+          {[0, 1, 2, 3, 4].map((i) => <button type="button" class="five-dice-die" data-die={i} />)}
+        </div>
+        <div class="five-dice-row">
+          <button type="button" class="arcade-button" id="five-dice-roll"></button>
+        </div>
+      </div>
+      <div class="five-dice-super" id="five-dice-super" aria-hidden="true" hidden></div>
+      <div class="five-dice-cards" role="group" aria-label={text.scoreCard}>
+        <table class="five-dice-card" id="five-dice-upper" aria-label={text.sections.upper}></table>
+        <table class="five-dice-card" id="five-dice-lower" aria-label={text.sections.lower}></table>
+      </div>
+      <ActivityPanel />
+      <button type="button" class="arcade-button five-dice-new" id="five-dice-new">{text.newGame}</button>
+      <p class="five-dice-help">{text.help}</p>
+    </section>
+  </div>
+
+  <section class="five-dice-glossary" aria-labelledby="five-dice-glossary-heading">
+    <h2 id="five-dice-glossary-heading">{text.glossary.heading}</h2>
+    <dl>
+      {
+        text.glossary.terms.map(({ definition, term }) => (
+          <>
+            <dt>{term}</dt>
+            <dd>{definition}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</ArcadeLayout>
+
+<script src="../scripts/arcade/ui/five-dice-page.ts"></script>
