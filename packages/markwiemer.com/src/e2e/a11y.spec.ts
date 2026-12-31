@@ -3,19 +3,16 @@ import AxeBuilder from "@axe-core/playwright";
 
 import { PATHS } from "../scripts/paths";
 
-const pages: { name: string; path: string; disableRules?: string[] }[] = [
+const pages: { name: string; path: string }[] = [
   { name: "Home page", path: PATHS.home },
   { name: "Katherine's Arcade", path: PATHS.arcade },
   { name: "Sudoku", path: PATHS.sudoku },
   { name: "Five Dice", path: PATHS.fiveDice },
   { name: "Blocked Up", path: PATHS.blockedUp },
   { name: "Army Capture", path: PATHS.armyCapture },
-  {
-    name: "Snake game",
-    path: `${PATHS.games}snake/`,
-    // Standalone game page without standard page landmarks or headings
-    disableRules: ["landmark-one-main", "page-has-heading-one", "region"],
-  },
+  { name: "Games", path: PATHS.games },
+  { name: "Racetrack Tycoon", path: `${PATHS.games}racetrack-tycoon/` },
+  { name: "Snake", path: `${PATHS.games}snake/` },
   { name: "About page", path: PATHS.about },
   { name: "Glossary", path: PATHS.glossary },
   { name: "Miscellaneous", path: PATHS.misc },
@@ -24,12 +21,10 @@ const pages: { name: string; path: string; disableRules?: string[] }[] = [
   { name: "Todo", path: PATHS.todo },
 ];
 
-for (const { name, path, disableRules } of pages) {
+for (const { name, path } of pages) {
   test(`${name} (${path}) has no a11y violations`, async ({ page }) => {
     await page.goto(path);
-    const builder = new AxeBuilder({ page });
-    if (disableRules) builder.disableRules(disableRules);
-    const results = await builder.analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
 }

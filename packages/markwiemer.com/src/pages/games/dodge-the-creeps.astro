@@ -1,0 +1,18 @@
+---
+/** @file Says where to find Dodge the Creeps while it's unavailable on this site. */
+import Layout from "@/layouts/Layout.astro";
+import { PATHS } from "@/scripts/paths";
+---
+
+<Layout pageTitle="Dodge the Creeps">
+  <p>
+    This game is currently unavailable on the web. Check <a
+      href="https://github.com/mark-wiemer/hello-hello/issues/107">issue 107</a
+    > for restoration status. <a href="https://markwiemer.itch.io/dodge-the-creeps-godot-tutorial"
+      >markwiemer.itch.io</a
+    > has downloadable versions for Windows and Linux.
+  </p>
+  <footer>
+    <a href={PATHS.games}>Games</a>
+  </footer>
+</Layout>
