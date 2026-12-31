@@ -47,6 +47,8 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 
 ## Copy (user-facing text)
 
+- Write "résumé" with accents for the document, and "resume" for continuing something.
+  Keep URLs, file names, and code plain, e.g. `/resume/`.
 - When copy refers to an element of the page
   (button, column heading, table, section, dialog, etc), wrap the element name
   in quotes and use sentence case, don't capitalize the first letter of the element name unless it comes at the beginning of a sentence.

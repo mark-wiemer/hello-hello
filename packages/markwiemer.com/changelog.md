@@ -4,6 +4,7 @@
 
 - Fixed links to missing icons on almost every page
 - Every page has the same tab icon, and a title like "Home - markwiemer.com"
+- "Résumé" has its accents everywhere but the address
 - Stopped publishing a bare, untitled copy of each blog post; old addresses open the real post
 
 ## 2026-12-30

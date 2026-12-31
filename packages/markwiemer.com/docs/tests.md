@@ -12,7 +12,7 @@ When moving the site to a different framework, be sure to check the following:
 - Snake game
 - "About" blog post (includes `figure`)
 - Glossary (includes `dl`)
-- Resume
+- Résumé
 - Software (includes `grid`)
 
 ### States
