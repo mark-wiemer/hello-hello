@@ -1,0 +1,183 @@
+/*
+Blocked Up page styles, loaded after /styles.css and arcade.css.
+The tray and blocks look like a wooden toy, so they keep their colors in both themes.
+Every paint passes WCAG AA contrast on the wood.
+*/
+
+:root {
+  --blocked-up-floor: #3d2614;
+  --blocked-up-heart: #a4161a;
+  --blocked-up-heart-edge: #6a0e11;
+  --blocked-up-mark: #ffe08a;
+  --blocked-up-square: calc(100% / 6);
+  --blocked-up-tray: #8a5a30;
+  --blocked-up-wall: 0.75rem;
+  --blocked-up-wood: #f0d2a0;
+  --blocked-up-wood-edge: #b98a4e;
+}
+
+.blocked-up-difficulties {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.arcade .blocked-up-difficulties .arcade-button {
+  display: grid;
+  padding: 0.5rem;
+}
+
+.blocked-up-level-number {
+  color: var(--arcade-muted);
+  font-size: 0.875rem;
+}
+
+.blocked-up-score {
+  display: flex;
+  justify-content: space-between;
+  max-width: 28rem;
+  margin: 0.5rem auto;
+}
+
+.blocked-up-tray {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 28rem;
+  margin: 0 auto;
+  border: var(--blocked-up-wall) solid var(--blocked-up-tray);
+  border-radius: 0.75rem;
+  background: var(--blocked-up-floor);
+}
+
+/* The exit: a gap in the right wall beside the third row */
+.blocked-up-tray::after {
+  position: absolute;
+  top: calc(2 * var(--blocked-up-square));
+  right: calc(-1 * var(--blocked-up-wall));
+  width: var(--blocked-up-wall);
+  height: var(--blocked-up-square);
+  background: var(--blocked-up-mark);
+  content: "";
+}
+
+.blocked-up-board {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.arcade .blocked-up-block,
+.arcade .blocked-up-target {
+  position: absolute;
+  top: calc(var(--row) * var(--blocked-up-square));
+  left: calc(var(--column) * var(--blocked-up-square));
+  box-sizing: border-box;
+  width: calc(var(--columns) * var(--blocked-up-square));
+  height: calc(var(--rows) * var(--blocked-up-square));
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  /* A see-through border leaves a gap between neighbors without shrinking the touch target */
+  border: 2px solid transparent;
+  background: none;
+  font: inherit;
+}
+
+.arcade .blocked-up-block {
+  --edge: var(--blocked-up-wood-edge);
+  --face: var(--blocked-up-wood);
+  color: var(--paint);
+  cursor: grab;
+  /* Let blocks follow a finger instead of scrolling the page */
+  touch-action: none;
+  user-select: none;
+  transition:
+    top 150ms ease-out,
+    left 150ms ease-out;
+}
+
+/* The block itself: a wooden face with a painted frame and a thick lower side */
+.blocked-up-block > span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding-bottom: 5px;
+  border-radius: 6px;
+  outline: 2px solid var(--paint);
+  outline-offset: -9px;
+  background: var(--face);
+  box-shadow:
+    inset 0 -5px 0 var(--edge),
+    inset 0 2px 0 rgb(255 255 255 / 40%);
+  font-size: clamp(1rem, 5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.arcade .blocked-up-block[data-paint="0"] {
+  --paint: #1c4e80;
+}
+
+.arcade .blocked-up-block[data-paint="1"] {
+  --paint: #1f5c2e;
+}
+
+.arcade .blocked-up-block[data-paint="2"] {
+  --paint: #5b2a86;
+}
+
+.arcade .blocked-up-block[data-paint="3"] {
+  --paint: #7a3510;
+}
+
+.arcade .blocked-up-block[data-paint="heart"] {
+  --edge: var(--blocked-up-heart-edge);
+  --face: var(--blocked-up-heart);
+  --paint: #ffffff;
+}
+
+.arcade .blocked-up-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.arcade .blocked-up-block[aria-pressed="true"],
+.arcade .blocked-up-block:focus-visible,
+.arcade .blocked-up-target:focus-visible {
+  z-index: var(--z-index-focused-cell);
+  border-radius: 8px;
+  outline: 3px solid var(--blocked-up-mark);
+  outline-offset: -2px;
+}
+
+.arcade .blocked-up-target::before {
+  display: block;
+  width: 40%;
+  height: 40%;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--blocked-up-mark);
+  content: "";
+}
+
+/* Reserve one line so the buttons don't jump when you win */
+.blocked-up-won {
+  min-height: var(--line-height-default);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.blocked-up-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade .blocked-up-block {
+    transition: none;
+  }
+}

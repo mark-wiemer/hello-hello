@@ -15,6 +15,7 @@ export const PATHS = {
   arcade: "/arcade-katherine/",
   armyCapture: "/army-capture-katherine/",
   blog,
+  blockedUp: "/blocked-up-katherine/",
   fiveDice: "/five-dice-katherine/",
   games: "/games/",
   github: `${software}github/`,

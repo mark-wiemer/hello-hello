@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30
+
+Blocked Up in Katherine's Arcade:
+
+- New game: slide wooden blocks aside to free the heart block, with endless levels in 8 difficulties
+
 ## 2026-12-27
 
 Katherine's Arcade:
