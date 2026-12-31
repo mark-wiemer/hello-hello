@@ -19,8 +19,9 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 - Write or update a failing test before changing production behavior. Update this
   file when user feedback establishes a recurring site-specific instruction.
 - Don't use repeat empty HTML elements to reserve space, instead, style a single element.
-- Give each page a unique `pageTitle`, and give apps and games an `emoji` as their tab icon.
-  Content pages use the site's icon. `npm run check:page-identity` checks the built site.
+- Title every page `Specific name - markwiemer.com`, e.g. `Home - markwiemer.com` or `Sudoku - markwiemer.com`.
+  Only the arcade home page uses "Katherine's Arcade" in its title.
+- Use the site's favicon on every page. `npm run check:page-identity` checks titles and icons on the built site.
 - Put styles in `.css` files, not in `<style>` blocks or generated CSS in `.astro` files.
 - Keep code out of `<script>` tags in `.astro` files: put it in `src/scripts/` and use `src`.
   A script that must run inline passes a self-contained function to `inlineScript`.

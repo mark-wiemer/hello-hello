@@ -1,37 +1,43 @@
-/** @file Tests for the check that every built page has its own title and working icons. */
+/** @file Tests for the check that every built page has a good title and the site's icons. */
 import { describe, expect, it } from "vitest";
 
-import { findIdentityProblems, isRedirect, titleOf } from "./check-page-identity.ts";
+import { findIdentityProblems, isRedirect, SITE_ICONS, titleOf } from "./check-page-identity.ts";
 
-const ICON = "/favicon.ico";
-const isPublished = (pathname: string) => pathname === ICON;
-const page = (title: string, icon = ICON) =>
-  `<title>${title}</title><link rel="icon" href="${icon}">`;
-const check = (html: string) => findIdentityProblems(html, isPublished);
+const icons = SITE_ICONS.map((path) => `<link rel="icon" href="${path}">`).join("");
+const page = (title: string, links = icons) => `<title>${title}</title>${links}`;
+const allPublished = () => true;
+const NO_NAME = "title should look like `Specific name - markwiemer.com`:";
 
 describe("findIdentityProblems", () => {
   const allowed = [
-    page("Blog - markwiemer.com"),
-    page("markwiemer.com"),
-    page("Sudoku - Katherine's Arcade"),
-    page("Sudoku - Katherine&#39;s Arcade"),
-    page("Snake - markwiemer.com", "data:image/svg+xml,%3Csvg%3E"),
+    page("Home - markwiemer.com"),
+    page("Katherine&#39;s Arcade - markwiemer.com"),
+    page("AI - what is it? - markwiemer.com"),
   ];
   it.each(allowed)("allows %s", (html) => {
-    expect(check(html)).toEqual([]);
+    expect(findIdentityProblems(html, allPublished)).toEqual([]);
   });
 
   const rejected = [
-    ["<p>Hi</p>", ["has no title", "has no icon"]],
-    [page("Blog"), ["title doesn't end in the site or arcade name: Blog"]],
-    [page("Blog - markwiemer.com", "/icon.webp"), ["icon doesn't exist: /icon.webp"]],
+    [page(""), ["has no title"]],
+    [page("Blog"), [`${NO_NAME} Blog`]],
+    [page("markwiemer.com"), [`${NO_NAME} markwiemer.com`]],
+    [page("Sudoku - Katherine's Arcade"), [`${NO_NAME} Sudoku - Katherine's Arcade`]],
+    [page("Blog - markwiemer.com", ""), SITE_ICONS.map((path) => `lacks the site icon: ${path}`)],
     [
-      `${page("Blog - markwiemer.com")}<link rel="apple-touch-icon" href="/touch.webp">`,
-      ["icon doesn't exist: /touch.webp"],
+      `${page("Blog - markwiemer.com")}<link rel="icon" href="data:image/svg+xml,x">`,
+      ["has an icon that isn't the site's: data:image/svg+xml,x"],
     ],
   ] as const;
   it.each(rejected)("rejects %s", (html, problems) => {
-    expect(check(html)).toEqual(problems);
+    expect(findIdentityProblems(html, allPublished)).toEqual(problems);
+  });
+
+  it("rejects icons that don't exist", () => {
+    const [missing] = SITE_ICONS;
+    expect(findIdentityProblems(page("Blog - markwiemer.com"), (path) => path !== missing)).toEqual(
+      [`icon doesn't exist: ${missing}`],
+    );
   });
 });
 

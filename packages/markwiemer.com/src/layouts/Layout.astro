@@ -9,10 +9,6 @@ import SiteMenu from "@/components/SiteMenu.astro";
 const style = "/styles.css";
 interface Props {
   pageTitle: string;
-  /** Ends the tab title instead of the site name, e.g. for pages of an app */
-  section?: string;
-  /** Emoji to use as the tab icon, so apps and games stand out from other tabs of this site */
-  emoji?: string;
   /** Optional CSS class to apply to the main container */
   klass?: string;
   /** True to replace the default `h1` with the page's own */
@@ -27,7 +23,7 @@ interface Props {
     <meta name="generator" content={Astro.generator} />
     <meta name="viewport" content="width=device-width" />
     <meta name="author" content="Mark Wiemer" />
-    <PageIdentity pageTitle={Astro.props.pageTitle} section={Astro.props.section} emoji={Astro.props.emoji} />
+    <PageIdentity pageTitle={Astro.props.pageTitle} />
 
     <!-- Values copied from --color-body-X in src/public/styles.css -->
     <!-- These style browser UI around the site -->
