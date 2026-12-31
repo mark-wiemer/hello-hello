@@ -8,15 +8,7 @@ const text = copy.armyCapture;
 ---
 
 <ArcadeLayout pageTitle={text.title} stylesheet="/arcade-katherine/army-capture.css">
-  <p>{text.description}</p>
   <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
-
-  <details>
-    <summary>{text.howToPlay.heading}</summary>
-    <ol>
-      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
-    </ol>
-  </details>
 
   <div id="army-capture-app" hidden>
     <section id="army-capture-chooser" aria-labelledby="army-capture-chooser-heading" hidden>
@@ -29,19 +21,28 @@ const text = copy.armyCapture;
     </section>
 
     <section id="army-capture-play" aria-label={text.title} hidden>
-      <p class="army-capture-status" id="army-capture-status" role="status"></p>
-      <p id="army-capture-battle" role="status"></p>
       <div id="army-capture-handoff" hidden>
         <p id="army-capture-handoff-text"></p>
         <button type="button" class="arcade-button" id="army-capture-show">{text.show}</button>
       </div>
       <div class="army-capture-board" id="army-capture-board" role="grid" aria-label={text.board}></div>
       <button type="button" class="arcade-button" id="army-capture-ready" hidden>{text.ready}</button>
+      <p class="army-capture-status" id="army-capture-status" role="status"></p>
+      <p id="army-capture-battle" role="status"></p>
       <ActivityPanel />
       <button type="button" class="arcade-button" id="army-capture-new">{text.newGame}</button>
       <p>{text.help}</p>
     </section>
   </div>
+
+  <h1>{text.title}</h1>
+  <p>{text.description}</p>
+  <details>
+    <summary>{text.howToPlay.heading}</summary>
+    <ol>
+      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </details>
 
   <section aria-labelledby="army-capture-glossary-heading">
     <h2 id="army-capture-glossary-heading">{text.glossary.heading}</h2>

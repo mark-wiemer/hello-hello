@@ -1,14 +1,31 @@
-/** @file Checks that games sit right below the page title, with everything else below them. */
+/** @file Checks that every game comes first on its page, with everything else below it. */
 import { expect, test } from "@playwright/test";
 
 import { copy } from "../scripts/arcade/copy";
 import { PATHS } from "../scripts/paths";
 
-/** Most space between the title and the game, too little for a line of text and its margins */
-const MAX_GAP_PX = 40;
+/** Farthest a game can start from the top, enough for the menu button but not for a title */
+const MAX_TOP_PX = 64;
+
+const viewports = [
+  { height: 640, width: 320 },
+  { height: 844, width: 390 },
+  { height: 375, width: 667 },
+  { height: 360, width: 740 },
+  { height: 900, width: 700 },
+  { height: 800, width: 1280 },
+];
 
 /** Each game's first and last parts, and what belongs below them */
 const games = [
+  {
+    below: ["#army-capture-status", "[data-activity-panel]", "#army-capture-new"],
+    game: "#army-capture-board",
+    lastPart: "#army-capture-board",
+    path: PATHS.armyCapture,
+    start: copy.armyCapture.againstRobot,
+    text: copy.armyCapture,
+  },
   {
     below: ["#blocked-up-level", "#blocked-up-moves", "#blocked-up-restart"],
     game: ".blocked-up-tray",
@@ -36,20 +53,31 @@ const games = [
 ];
 
 for (const { below, game, lastPart, path, start, text } of games) {
-  test(`${text.title} puts the game right below the title`, async ({ page }) => {
+  test(`${text.title} comes first on its page`, async ({ page }) => {
     await page.setViewportSize({ height: 844, width: 390 });
     await page.goto(path);
     await page.getByRole("button", { name: new RegExp(`^${start}`) }).click();
     await expect(page.locator(game)).toBeVisible();
     const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
-    const title = await box("h1");
-    expect((await box(game)).y - (title.y + title.height)).toBeLessThanOrEqual(MAX_GAP_PX);
+    expect((await box(game)).y).toBeLessThanOrEqual(MAX_TOP_PX);
     const last = await box(lastPart);
     const bottom = last.y + last.height;
-    for (const selector of below) {
+    for (const selector of ["h1", ...below]) {
       expect((await box(selector)).y, selector).toBeGreaterThanOrEqual(bottom);
     }
     const description = await page.getByText(text.description, { exact: true }).boundingBox();
     expect(description!.y).toBeGreaterThanOrEqual(bottom);
+  });
+
+  test(`${text.title} stays clear of the menu button`, async ({ page }) => {
+    await page.goto(path);
+    await page.getByRole("button", { name: new RegExp(`^${start}`) }).click();
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      const menu = (await page.locator("#toggleMenu").boundingBox())!;
+      const board = (await page.locator(game).boundingBox())!;
+      const clear = board.y >= menu.y + menu.height || board.x >= menu.x + menu.width;
+      expect(clear, `${viewport.width}px wide`).toBe(true);
+    }
   });
 }
