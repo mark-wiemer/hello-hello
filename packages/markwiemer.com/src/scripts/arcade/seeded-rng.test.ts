@@ -1,4 +1,4 @@
-/** @file Tests for the test-only seeded random number generator. */
+/** @file Tests for the seeded random number generator. */
 import { expect, it } from "vitest";
 
 import { createRng } from "./seeded-rng";

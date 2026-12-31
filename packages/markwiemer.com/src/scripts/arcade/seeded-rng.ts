@@ -1,9 +1,8 @@
 /**
- * @file Seeded random numbers for tests only.
- * Math.random can't be seeded, so tests use this to get the same puzzles and dice every run.
- * The game itself uses Math.random.
+ * @file Seeded random numbers, which Math.random can't provide.
+ * Blocked Up builds each level from its number with this, and tests use it to repeat puzzles and dice.
  */
-import type { Rng } from "../sudoku/sudoku";
+import type { Rng } from "./sudoku/sudoku";
 
 /** Seeded pseudo-random number generator (mulberry32), returns floats in [0, 1). */
 export function createRng(seed: number): Rng {

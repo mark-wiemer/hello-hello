@@ -15,7 +15,7 @@ import {
   rowOf,
   solve,
 } from "./sudoku";
-import { createRng } from "../test-utils/seeded-rng";
+import { createRng } from "../seeded-rng";
 
 const puzzleText =
   "530070000600195000098000060800060003400803001700020006060000280000419005000080079";

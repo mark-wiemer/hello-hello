@@ -6,7 +6,7 @@ import { memoryStore, type KeyValueStore } from "../store";
 import { newGameState } from "./game";
 import { SUDOKU_KEY, loadGame, saveGame } from "./storage";
 import { generatePuzzle } from "./sudoku";
-import { createRng } from "../test-utils/seeded-rng";
+import { createRng } from "../seeded-rng";
 
 let store: KeyValueStore;
 beforeEach(() => {

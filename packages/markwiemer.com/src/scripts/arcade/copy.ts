@@ -124,6 +124,83 @@ export const copy = {
     title: "Army Capture",
     twoPlayers: "2 players",
   },
+  blockedUp: {
+    backToGame: "Continue last level",
+    /** Names of blocks inside a sentence or label */
+    block: {
+      heart: "heart block",
+      lettered: (letter: string) => `block ${letter}`,
+    },
+    board: "Blocked Up board",
+    chooseDifficulty: "Choose a difficulty",
+    description: "Slide the wooden blocks aside to free the heart block.",
+    difficulties: {
+      beginner: "Beginner",
+      easy: "Easy",
+      expert: "Expert",
+      grandmaster: "Grandmaster",
+      hard: "Hard",
+      master: "Master",
+      medium: "Medium",
+      tricky: "Tricky",
+    },
+    directions: { down: "down", left: "left", right: "right", up: "up" },
+    fewest: (moves: number) => `Fewest possible: ${moves}`,
+    glossary: {
+      heading: "Glossary",
+      terms: [
+        {
+          definition: "A wooden piece that slides along its length, never sideways.",
+          term: "block",
+        },
+        { definition: "The 6 by 6 tray that holds the blocks.", term: "board" },
+        { definition: "The gap in the right side of the board.", term: "exit" },
+        { definition: "The fewest moves that can finish the level.", term: "fewest possible" },
+        { definition: "The red block. Slide it to the exit to win.", term: "heart block" },
+        { definition: "One puzzle. Each difficulty has endless levels.", term: "level" },
+        {
+          definition:
+            "Sliding one block any distance. Sliding the same block again right away is still the same move.",
+          term: "move",
+        },
+      ],
+    },
+    help: "Drag a block, or select it and then select a marked square. With a keyboard, use Tab to pick a block and arrow keys to slide it. Use Ctrl+Z to undo and Ctrl+Y to redo.",
+    howToPlay: {
+      heading: "How to play",
+      steps: [
+        "Slide blocks along their length to clear a path. Blocks can't turn, jump, or leave the board.",
+        "Bring the red heart block to the exit on the right to win.",
+        "Try to match the fewest possible moves. Harder difficulties need more moves.",
+      ],
+    },
+    level: (difficulty: string, level: number) => `${difficulty}, level ${level}`,
+    levelNumber: (level: number) => `Level ${level}`,
+    log: {
+      restarted: "Started over",
+      slid: (block: string, direction: string, distance: number) =>
+        `Moved ${block} ${direction} ${distance}`,
+    },
+    making: "Making your level",
+    moves: (moves: number) => `Moves: ${moves}`,
+    newGame: "New game",
+    nextLevel: "Next level",
+    /** Where a block sits, e.g. "row 3, columns 1 to 2" */
+    place: {
+      horizontal: (row: number, first: number, last: number) =>
+        `row ${row}, columns ${first} to ${last}`,
+      vertical: (column: number, first: number, last: number) =>
+        `column ${column}, rows ${first} to ${last}`,
+    },
+    restart: "Start over",
+    slide: (block: string, direction: string, distance: number) =>
+      `Slide ${block} ${direction} ${distance}`,
+    title: "Blocked Up",
+    won: (moves: number, fewest: number) =>
+      moves <= fewest
+        ? `You did it in ${moves} moves, the fewest possible!`
+        : `You did it in ${moves} moves!`,
+  },
   sudoku: {
     backToGame: "Continue last puzzle",
     board: "Sudoku board",
