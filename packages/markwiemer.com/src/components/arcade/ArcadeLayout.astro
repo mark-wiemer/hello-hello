@@ -6,6 +6,7 @@
  */
 import Layout from "@/layouts/Layout.astro";
 import { copy } from "@/scripts/arcade/copy";
+import { ARCADE_EMOJI, GAMES } from "@/scripts/arcade/games";
 import { PATHS } from "@/scripts/paths";
 
 interface Props {
@@ -17,12 +18,15 @@ interface Props {
 }
 
 const { pageTitle, isHome = false, stylesheet } = Astro.props;
+const emoji = GAMES.find(({ title }) => title === pageTitle)?.emoji ?? ARCADE_EMOJI;
 const stylesheets = ["/arcade-katherine/arcade.css", ...(stylesheet ? [stylesheet] : [])];
 // Stylesheet links in the body are valid HTML and keep the shared layout unchanged
 ---
 
 <Layout
   pageTitle={pageTitle}
+  section={isHome ? undefined : copy.app.title}
+  emoji={emoji}
   klass={isHome ? "arcade" : "arcade arcade-game-page"}
   {...isHome ? {} : { customHeading: true }}
 >

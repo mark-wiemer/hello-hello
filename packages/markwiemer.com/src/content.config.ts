@@ -7,7 +7,8 @@ import { z } from "astro/zod";
 
 const blog = defineCollection({
   loader: glob({
-    base: "./src/pages/blog/content",
+    // The underscore stops Astro from also publishing each file as a bare page
+    base: "./src/pages/blog/_content",
     generateId: ({ entry }) => {
       // e.g. `entry === '2021-11-21-testing-accessibility-reflow.mdx'`
       /** e.g. `testing-accessibility-reflow.mdx` */

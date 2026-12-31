@@ -1,0 +1,29 @@
+---
+/** @file Head tags for a page's browser tab: title and icons. */
+import { emojiIcon, tabTitle } from "@/scripts/page-identity";
+
+interface Props {
+  pageTitle: string;
+  /** Ends the tab title instead of the site name */
+  section?: string;
+  /** Emoji to use as the tab icon instead of the site's */
+  emoji?: string;
+}
+
+const { emoji, pageTitle, section } = Astro.props;
+---
+
+<title>{tabTitle(pageTitle, section)}</title>
+{
+  emoji ? (
+    <link rel="icon" type="image/svg+xml" href={emojiIcon(emoji)} />
+  ) : (
+    <>
+      <link rel="shortcut icon" href="/favicon.ico" />
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+      <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    </>
+  )
+}
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
