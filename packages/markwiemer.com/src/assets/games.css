@@ -1,0 +1,25 @@
+/* Styles for the canvas games, Racetrack Tycoon and Snake */
+
+/* The canvas comes first on the page, so leave room for the menu button above it */
+.game-page main {
+  padding-top: calc(var(--size-button-menu) + 0.75rem);
+}
+
+/* A phone on its side has little height to spare, and the button fits beside the canvas */
+@media (min-aspect-ratio: 4/3) and (max-height: 600px) {
+  .game-page main {
+    padding-top: 0;
+  }
+}
+
+/* The canvas can be wider than the text column, so center it on the screen */
+.gameContainer {
+  display: flex;
+  justify-content: center;
+  padding-top: 1px;
+}
+
+.gameCanvas {
+  flex-shrink: 0;
+  outline: 1px solid white;
+}

@@ -1,0 +1,22 @@
+---
+/** @file Page shell for a canvas game: the game first, then its title. Add the game's script to the page. */
+import "@/assets/games.css";
+import Layout from "@/layouts/Layout.astro";
+import { PATHS } from "@/scripts/paths";
+
+interface Props {
+  pageTitle: string;
+}
+
+const { pageTitle } = Astro.props;
+---
+
+<Layout pageTitle={pageTitle} klass="game-page" customHeading>
+  <div class="gameContainer">
+    <canvas class="gameCanvas"></canvas>
+  </div>
+  <h1>{pageTitle}</h1>
+  <footer>
+    <a href={PATHS.games}>Games</a>
+  </footer>
+</Layout>
