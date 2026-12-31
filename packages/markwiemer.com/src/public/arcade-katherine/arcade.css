@@ -101,6 +101,24 @@ following the site's -light / -dark pattern. src/scripts/arcade/theme.test.ts ch
 }
 
 /*
+ * Games start at the top of the page, so leave room for the menu button
+ * wherever the page is too narrow for the button to fit beside it
+ */
+@media (max-width: 740px) {
+  .arcade-game-page main {
+    padding-top: calc(var(--size-button-menu) + 0.75rem);
+  }
+}
+
+/* A phone on its side has little height to spare, so leave the room on the left instead */
+@media (max-width: 740px) and (max-height: 600px) and (orientation: landscape) {
+  .arcade-game-page main {
+    padding-top: 0;
+    padding-left: var(--size-button-menu);
+  }
+}
+
+/*
  * Reserve the loading message's height and keep it hidden until the site's loading delay passes.
  * This is a delayed visibility switch, not a fade.
  */

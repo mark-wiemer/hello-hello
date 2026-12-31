@@ -354,11 +354,6 @@
 
 /* While playing on a landscape phone, the whole game fits on screen without scrolling */
 @media (orientation: landscape) and (max-height: 600px) {
-  /* The page introduction makes way for the game; the glossary stays below it */
-  body:has(#five-dice-play:not([hidden])) :is(h1, .five-dice-how, #five-dice-app ~ h1, h1 ~ p) {
-    display: none;
-  }
-
   #five-dice-play:not([hidden]) {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
