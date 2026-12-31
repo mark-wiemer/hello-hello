@@ -1,5 +1,6 @@
 /**
- * @file Fails when a built page has no title, shares one with another page, or links to an icon that doesn't exist.
+ * @file Fails when a built page's title isn't unique or doesn't look like `Specific name - markwiemer.com`,
+ * or when its icons aren't the site's or don't exist.
  * Browsers ignore missing icons silently, so nothing else would point them out.
  */
 import { globSync, readFileSync } from "node:fs";
@@ -7,14 +8,18 @@ import { join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-import { copy } from "../src/scripts/arcade/copy.ts";
 import { SITE_NAME } from "../src/scripts/page-identity.ts";
 
-/** What every tab title ends with */
-const SECTIONS = [SITE_NAME, copy.app.title];
+/** Icons every page links to, all the same emoji */
+export const SITE_ICONS = [
+  "/favicon.ico",
+  "/favicon-32x32.png",
+  "/favicon-16x16.png",
+  "/apple-touch-icon.png",
+];
+const TITLE_END = ` - ${SITE_NAME}`;
 const LINK_TAG = /<link\b[^>]*>/gi;
-/** Matches `rel` values that name a file a browser shows for the page: icons and the manifest */
-const ICON_REL = /\srel="?(?:(?:shortcut |apple-touch-)?icon|manifest)\b/i;
+const ICON_REL = /\srel="?(?:shortcut |apple-touch-)?icon\b/i;
 
 const unescape = (text: string) =>
   text
@@ -37,16 +42,18 @@ export function findIdentityProblems(
   const problems: string[] = [];
   const title = titleOf(html);
   if (!title) problems.push("has no title");
-  else if (!SECTIONS.some((name) => title === name || title.endsWith(` - ${name}`))) {
-    problems.push(`title doesn't end in the site or arcade name: ${title}`);
+  else if (!title.endsWith(TITLE_END)) {
+    problems.push(`title should look like \`Specific name${TITLE_END}\`: ${title}`);
   }
   const icons = (html.match(LINK_TAG) ?? [])
     .filter((tag) => ICON_REL.test(tag))
     .map((tag) => /\shref="?([^"\s>]+)/i.exec(tag)?.[1] ?? "");
-  if (icons.length === 0) problems.push("has no icon");
+  for (const icon of SITE_ICONS) {
+    if (!icons.includes(icon)) problems.push(`lacks the site icon: ${icon}`);
+    else if (!isPublished(icon)) problems.push(`icon doesn't exist: ${icon}`);
+  }
   for (const icon of icons) {
-    if (!icon.startsWith("data:") && !isPublished(icon))
-      problems.push(`icon doesn't exist: ${icon}`);
+    if (!SITE_ICONS.includes(icon)) problems.push(`has an icon that isn't the site's: ${icon}`);
   }
   return problems;
 }
@@ -77,7 +84,7 @@ function main() {
     if (problems.length > 0) process.exitCode = 1;
   }
   if (process.exitCode) return;
-  console.log(`All ${pages.length} built pages have their own title and working icons.`);
+  console.log(`All ${pages.length} built pages have their own title and the site's icons.`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main();
