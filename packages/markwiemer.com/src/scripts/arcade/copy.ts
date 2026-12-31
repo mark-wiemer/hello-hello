@@ -145,7 +145,6 @@ export const copy = {
       tricky: "Tricky",
     },
     directions: { down: "down", left: "left", right: "right", up: "up" },
-    fewest: (moves: number) => `Fewest possible: ${moves}`,
     glossary: {
       heading: "Glossary",
       terms: [
@@ -155,7 +154,6 @@ export const copy = {
         },
         { definition: "The 6 by 6 tray that holds the blocks.", term: "board" },
         { definition: "The gap in the right side of the board.", term: "exit" },
-        { definition: "The fewest moves that can finish the level.", term: "fewest possible" },
         { definition: "The red block. Slide it to the exit to win.", term: "heart block" },
         { definition: "One puzzle. Each difficulty has endless levels.", term: "level" },
         {
@@ -171,7 +169,7 @@ export const copy = {
       steps: [
         "Slide blocks along their length to clear a path. Blocks can't turn, jump, or leave the board.",
         "Bring the red heart block to the exit on the right to win.",
-        "Try to match the fewest possible moves. Harder difficulties need more moves.",
+        "Harder difficulties need more moves.",
       ],
     },
     level: (difficulty: string, level: number) => `${difficulty}, level ${level}`,
@@ -196,10 +194,7 @@ export const copy = {
     slide: (block: string, direction: string, distance: number) =>
       `Slide ${block} ${direction} ${distance}`,
     title: "Blocked Up",
-    won: (moves: number, fewest: number) =>
-      moves <= fewest
-        ? `You did it in ${moves} moves, the fewest possible!`
-        : `You did it in ${moves} moves!`,
+    won: (moves: number) => `You did it in ${moves} moves!`,
   },
   sudoku: {
     backToGame: "Continue last puzzle",

@@ -36,8 +36,7 @@ const resumeButton = requireElement<HTMLButtonElement>("#blocked-up-resume");
 const making = requireElement<HTMLParagraphElement>("#blocked-up-making");
 const play = requireElement<HTMLElement>("#blocked-up-play");
 const levelHeading = requireElement<HTMLHeadingElement>("#blocked-up-level");
-const movesLine = requireElement<HTMLSpanElement>("#blocked-up-moves");
-const fewestLine = requireElement<HTMLSpanElement>("#blocked-up-fewest");
+const movesLine = requireElement<HTMLParagraphElement>("#blocked-up-moves");
 const board = requireElement<HTMLDivElement>("#blocked-up-board");
 const announcer = requireElement<HTMLParagraphElement>("#blocked-up-announcer");
 const wonLine = requireElement<HTMLParagraphElement>("#blocked-up-won");
@@ -158,8 +157,7 @@ function render(state: GameState) {
   const won = isWon(state);
   levelHeading.textContent = text.level(text.difficulties[state.difficulty], state.level);
   movesLine.textContent = text.moves(state.moves);
-  fewestLine.textContent = text.fewest(state.fewest);
-  wonLine.textContent = won ? text.won(state.moves, state.fewest) : "";
+  wonLine.textContent = won ? text.won(state.moves) : "";
   nextButton.hidden = !won;
   restartButton.disabled = state.moves === 0;
   state.blocks.forEach((block, index) => {
@@ -280,10 +278,12 @@ async function start(difficulty: Difficulty, level: number) {
   making.textContent = text.making;
   making.hidden = false;
   try {
-    const state = newGameState(difficulty, level, await requestLevel(difficulty, level));
+    const { blocks } = await requestLevel(difficulty, level);
+    const state = newGameState(difficulty, level, blocks);
     saveGame(state, store);
     startPlaying(state);
-    levelHeading.focus();
+    // The heading is below the board, so don't scroll the board away
+    levelHeading.focus({ preventScroll: true });
   } catch (error) {
     latest = null;
     showChooser();

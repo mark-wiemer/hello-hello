@@ -100,7 +100,7 @@
   justify-content: center;
   gap: 1rem;
   max-width: 480px;
-  margin: 0 auto;
+  margin: 0.5rem auto 0;
 }
 
 .sudoku-column {

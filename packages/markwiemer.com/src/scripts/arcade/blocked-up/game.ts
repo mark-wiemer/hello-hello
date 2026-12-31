@@ -1,5 +1,5 @@
 /** @file Blocked Up game state and reducer: sliding blocks, counting moves, and winning. */
-import type { Difficulty, Puzzle } from "./levels";
+import type { Difficulty } from "./levels";
 import { isSolved, slideRange, type Block } from "./rules";
 
 export type GameState = {
@@ -9,8 +9,6 @@ export type GameState = {
   blocks: Block[];
   /** Each block's position when the level began */
   start: number[];
-  /** Fewest moves that solve the level */
-  fewest: number;
   moves: number;
   /** The block that slid last, since sliding it again is still the same move */
   lastMoved: number | null;
@@ -18,15 +16,10 @@ export type GameState = {
 
 export type GameAction = { type: "slide"; block: number; to: number } | { type: "restart" };
 
-export function newGameState(
-  difficulty: Difficulty,
-  level: number,
-  { blocks, fewest }: Puzzle,
-): GameState {
+export function newGameState(difficulty: Difficulty, level: number, blocks: Block[]): GameState {
   return {
     blocks,
     difficulty,
-    fewest,
     lastMoved: null,
     level,
     moves: 0,

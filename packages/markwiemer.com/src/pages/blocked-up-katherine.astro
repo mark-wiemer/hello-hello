@@ -9,15 +9,7 @@ const text = copy.blockedUp;
 ---
 
 <ArcadeLayout pageTitle={text.title} stylesheet="/arcade-katherine/blocked-up.css">
-  <p>{text.description}</p>
   <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
-
-  <details>
-    <summary>{text.howToPlay.heading}</summary>
-    <ol>
-      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
-    </ol>
-  </details>
 
   <div id="blocked-up-app" hidden>
     <section id="blocked-up-chooser" aria-labelledby="blocked-up-chooser-heading" hidden>
@@ -38,14 +30,11 @@ const text = copy.blockedUp;
     <p class="arcade-loading" id="blocked-up-making" role="status" hidden></p>
 
     <section id="blocked-up-play" aria-label={text.title} hidden>
-      <h2 id="blocked-up-level" tabindex="-1">{text.levelNumber(1)}</h2>
-      <p class="blocked-up-score">
-        <span id="blocked-up-moves"></span>
-        <span id="blocked-up-fewest"></span>
-      </p>
       <div class="blocked-up-tray">
         <div class="blocked-up-board" id="blocked-up-board" role="group" aria-label={text.board}></div>
       </div>
+      <h2 id="blocked-up-level" tabindex="-1">{text.levelNumber(1)}</h2>
+      <p id="blocked-up-moves"></p>
       <p class="visually-hidden" id="blocked-up-announcer" role="status"></p>
       <p class="blocked-up-won" id="blocked-up-won" role="status"></p>
       <div class="blocked-up-row">
@@ -57,6 +46,14 @@ const text = copy.blockedUp;
       <p>{text.help}</p>
     </section>
   </div>
+
+  <p>{text.description}</p>
+  <details>
+    <summary>{text.howToPlay.heading}</summary>
+    <ol>
+      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </details>
 
   <section aria-labelledby="blocked-up-glossary-heading">
     <h2 id="blocked-up-glossary-heading">{text.glossary.heading}</h2>

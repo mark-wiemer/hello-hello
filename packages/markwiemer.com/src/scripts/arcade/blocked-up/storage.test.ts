@@ -12,10 +12,7 @@ import {
   saveGame,
 } from "./storage";
 
-const state = newGameState("easy", 3, {
-  blocks: [{ axis: "horizontal", lane: 2, length: 2, position: 1 }],
-  fewest: 1,
-});
+const state = newGameState("easy", 3, [{ axis: "horizontal", lane: 2, length: 2, position: 1 }]);
 let store: KeyValueStore;
 beforeEach(() => {
   store = memoryStore();

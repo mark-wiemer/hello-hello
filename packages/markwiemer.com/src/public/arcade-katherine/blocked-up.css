@@ -33,13 +33,6 @@ Every paint passes WCAG AA contrast on the wood.
   font-size: 0.875rem;
 }
 
-.blocked-up-score {
-  display: flex;
-  justify-content: space-between;
-  max-width: 28rem;
-  margin: 0.5rem auto;
-}
-
 .blocked-up-tray {
   position: relative;
   box-sizing: border-box;

@@ -6,6 +6,10 @@ Blocked Up in Katherine's Arcade:
 
 - New game: slide wooden blocks aside to free the heart block, with endless levels in 8 difficulties
 
+Blocked Up, Sudoku, and Five Dice in Katherine's Arcade:
+
+- The game sits right below the page title, and everything else moved below it
+
 ## 2026-12-27
 
 Katherine's Arcade:

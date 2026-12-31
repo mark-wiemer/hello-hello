@@ -9,7 +9,6 @@ const difficulties = ["easy", "medium", "hard"] as const;
 ---
 
 <ArcadeLayout pageTitle={text.title} stylesheet="/arcade-katherine/sudoku.css">
-  <p>{text.description}</p>
   <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
 
   <div id="sudoku-app" hidden>
@@ -31,8 +30,6 @@ const difficulties = ["easy", "medium", "hard"] as const;
 
     <section id="sudoku-play" aria-label={text.title} hidden>
       <div id="sudoku-board" class="sudoku-board" role="grid" aria-label={text.board}></div>
-
-      <div id="sudoku-won" class="sudoku-won" role="status" aria-live="polite"></div>
 
       <div class="sudoku-controls">
         <div class="sudoku-column">
@@ -60,6 +57,8 @@ const difficulties = ["easy", "medium", "hard"] as const;
         </div>
       </div>
 
+      <div id="sudoku-won" class="sudoku-won" role="status" aria-live="polite"></div>
+
       <ActivityPanel />
 
       <button type="button" class="arcade-button sudoku-new" id="sudoku-new">
@@ -75,6 +74,8 @@ const difficulties = ["easy", "medium", "hard"] as const;
       <p class="sudoku-help">{text.help}</p>
     </section>
   </div>
+
+  <p>{text.description}</p>
 
   <section class="sudoku-glossary" aria-labelledby="sudoku-glossary-heading">
     <h2 id="sudoku-glossary-heading">{text.glossary.heading}</h2>

@@ -61,6 +61,8 @@ Start each response with `markwiemer.com:` and any other required prefixes.
   and keep page scripts in `src/scripts/arcade/ui/` thin.
 - Run every game reducer through `createSession` so all moves support undo and redo.
 - Keep user-facing arcade text in `src/scripts/arcade/copy.ts`.
+- Put the game right below the page title.
+  Everything else (description, how to play, status, level, activity, help) goes below the game.
 - Use vanilla HTML, CSS and TypeScript. Don't add UI frameworks.
 - At the end of every turn that changes files, commit, push, merge, and deploy.
 
