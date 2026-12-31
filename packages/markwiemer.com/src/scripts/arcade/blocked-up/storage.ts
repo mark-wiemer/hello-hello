@@ -17,7 +17,6 @@ function isGameState(value: unknown): value is GameState {
   return (
     DIFFICULTIES.includes(state.difficulty) &&
     isCount(state.level, 1) &&
-    isCount(state.fewest, 1) &&
     isCount(state.moves, 0) &&
     isValidBoard(blocks) &&
     (lastMoved === null || (isCount(lastMoved, 0) && lastMoved < blocks.length)) &&

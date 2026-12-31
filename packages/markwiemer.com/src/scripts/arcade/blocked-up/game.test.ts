@@ -6,7 +6,7 @@ import type { Block } from "./rules";
 
 const heart: Block = { axis: "horizontal", lane: 2, length: 2, position: 0 };
 const wall: Block = { axis: "vertical", lane: 4, length: 3, position: 0 };
-const start = newGameState("easy", 1, { blocks: [heart, wall], fewest: 2 });
+const start = newGameState("easy", 1, [heart, wall]);
 
 const slide = (state: GameState, block: number, to: number) =>
   gameReducer(state, { block, to, type: "slide" });

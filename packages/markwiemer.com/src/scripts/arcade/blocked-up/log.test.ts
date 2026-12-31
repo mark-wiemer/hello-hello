@@ -4,13 +4,10 @@ import { expect, it } from "vitest";
 import { gameReducer, newGameState, type GameAction } from "./game";
 import { blockedUpLog } from "./log";
 
-const start = newGameState("easy", 1, {
-  blocks: [
-    { axis: "horizontal", lane: 2, length: 2, position: 0 },
-    { axis: "vertical", lane: 4, length: 3, position: 0 },
-  ],
-  fewest: 2,
-});
+const start = newGameState("easy", 1, [
+  { axis: "horizontal", lane: 2, length: 2, position: 0 },
+  { axis: "vertical", lane: 4, length: 3, position: 0 },
+]);
 const describeAction = (action: GameAction) =>
   blockedUpLog.describe(action, start, gameReducer(start, action));
 

@@ -12,13 +12,10 @@ const text = copy.blockedUp;
 
 /** Opens a saved level where block A must drop 3 before the heart block can reach the exit. */
 async function openTwoMoveLevel(page: Page) {
-  const state = newGameState("easy", 1, {
-    blocks: [
-      { axis: "horizontal", lane: 2, length: 2, position: 0 },
-      { axis: "vertical", lane: 4, length: 3, position: 0 },
-    ],
-    fewest: 2,
-  });
+  const state = newGameState("easy", 1, [
+    { axis: "horizontal", lane: 2, length: 2, position: 0 },
+    { axis: "vertical", lane: 4, length: 3, position: 0 },
+  ]);
   await page.goto(PATHS.blockedUp);
   await page.evaluate(([key, saved]) => localStorage.setItem(key, saved), [
     BLOCKED_UP_KEY,
@@ -61,7 +58,7 @@ test("drag blocks to win, then play the next level", async ({ page }) => {
   await expect(blockA(page)).toHaveAccessibleName("Block A, column 5, rows 4 to 6");
   // Dragging too far stops at the wall
   await drag(page, "heart", 5, 0);
-  await expect(page.getByText(text.won(2, 2))).toBeVisible();
+  await expect(page.getByText(text.won(2))).toBeVisible();
   await page.getByRole("button", { name: text.nextLevel }).click();
   await expect(page.getByRole("heading", { name: "Easy, level 2" })).toBeVisible();
   await page.getByRole("button", { name: text.newGame }).click();

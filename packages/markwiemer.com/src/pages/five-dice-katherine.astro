@@ -8,15 +8,7 @@ const text = copy.fiveDice;
 ---
 
 <ArcadeLayout pageTitle={text.title} stylesheet="/arcade-katherine/five-dice.css">
-  <p>{text.description}</p>
   <p class="arcade-loading" data-arcade-loading>{copy.app.loading}</p>
-
-  <details class="five-dice-how">
-    <summary>{text.howToPlay.heading}</summary>
-    <ol>
-      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
-    </ol>
-  </details>
 
   <div id="five-dice-app" hidden>
     <section id="five-dice-chooser" aria-labelledby="five-dice-chooser-heading" hidden>
@@ -48,8 +40,6 @@ const text = copy.fiveDice;
     </section>
 
     <section id="five-dice-play" aria-label={text.title} hidden>
-      <p class="five-dice-status" id="five-dice-status" role="status"></p>
-      <p class="five-dice-help" id="five-dice-robot" role="status"></p>
       <div class="five-dice-tray">
         <div class="five-dice-row five-dice-dice" role="group" aria-label={text.dice}>
           {[0, 1, 2, 3, 4].map((i) => <button type="button" class="five-dice-die" data-die={i} />)}
@@ -63,11 +53,21 @@ const text = copy.fiveDice;
         <table class="five-dice-card" id="five-dice-upper" aria-label={text.sections.upper}></table>
         <table class="five-dice-card" id="five-dice-lower" aria-label={text.sections.lower}></table>
       </div>
+      <p class="five-dice-status" id="five-dice-status" role="status"></p>
+      <p class="five-dice-help" id="five-dice-robot" role="status"></p>
       <ActivityPanel />
       <button type="button" class="arcade-button five-dice-new" id="five-dice-new">{text.newGame}</button>
       <p class="five-dice-help">{text.help}</p>
     </section>
   </div>
+
+  <p>{text.description}</p>
+  <details class="five-dice-how">
+    <summary>{text.howToPlay.heading}</summary>
+    <ol>
+      {text.howToPlay.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </details>
 
   <section class="five-dice-glossary" aria-labelledby="five-dice-glossary-heading">
     <h2 id="five-dice-glossary-heading">{text.glossary.heading}</h2>
