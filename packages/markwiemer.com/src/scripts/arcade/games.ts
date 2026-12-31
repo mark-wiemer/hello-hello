@@ -6,10 +6,14 @@ import { copy } from "./copy";
 export type ArcadeGame = {
   title: string;
   description: string;
+  /** Shown on the game's card and as its tab icon */
   emoji: string;
   /** Short canonical URL at the site root, with a closing slash */
   href: string;
 };
+
+/** Tab icon of the arcade home page */
+export const ARCADE_EMOJI = "🕹️";
 
 /** Games in display order. */
 export const GAMES: ArcadeGame[] = [

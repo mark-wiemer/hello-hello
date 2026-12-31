@@ -10,6 +10,7 @@ export const tasks: Task[] = [
   { name: "build" },
   // Reads the built pages in `dist`
   { name: "check:internal-links", needs: ["build"] },
+  { name: "check:page-identity", needs: ["build"] },
   { name: "e2e:install" },
   { name: "e2e", needs: ["build", "e2e:install"] },
 ];

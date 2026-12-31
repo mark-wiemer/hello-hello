@@ -9,14 +9,14 @@ describe("assetUrls", () => {
     const html = `
       <link rel="stylesheet" href="/styles.css">
       <link rel="manifest" href="/site.webmanifest">
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp">
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
       <script type="module" src="/_astro/sudoku.abc123.js"></script>
       <script src="https://example.com/tracker.js"></script>
       <a href="/blog">Blog</a>`;
     expect(assetUrls(html)).toEqual([
       "/styles.css",
       "/site.webmanifest",
-      "/apple-touch-icon.webp",
+      "/apple-touch-icon.png",
       "/_astro/sudoku.abc123.js",
     ]);
   });

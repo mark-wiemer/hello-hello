@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31
+
+- Fixed links to missing icons on almost every page
+- Games and the todo app have their own tab icons
+- Clearer tab titles for the home page, resume, missing pages, and Katherine's Arcade games
+- Stopped publishing a bare, untitled copy of each blog post; old addresses open the real post
+
 ## 2026-12-30
 
 Blocked Up in Katherine's Arcade:

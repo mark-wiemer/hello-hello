@@ -1,4 +1,6 @@
 ---
+import PageIdentity from "@/components/PageIdentity.astro";
+
 // Client-side redirects for static hosting.
 // This file builds to /404.html.
 ---
@@ -8,7 +10,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Not found</title>
+    <PageIdentity pageTitle="Page not found" />
     <meta name="robots" content="noindex" />
   </head>
   <body>
