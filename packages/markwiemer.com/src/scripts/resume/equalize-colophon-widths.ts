@@ -1,4 +1,4 @@
-/** @file Makes both halves of the resume's colophon the same width. */
+/** @file Makes both halves of the résumé's colophon the same width. */
 /** Sizes the elements `<id>-left` and `<id>-right` to the wider of the two */
 export function equalizeColophonWidths(id: string) {
   function equalize() {

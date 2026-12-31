@@ -18,6 +18,14 @@ for (const { href, name } of pages) {
   });
 }
 
+test("the résumé is spelled with accents, at a plain address", async ({ page }) => {
+  await page.goto(PATHS.home);
+  await expect(page.locator(`#siteMenu a[href="${PATHS.resume}"]`)).toHaveText("Résumé");
+  await page.getByRole("link", { exact: true, name: "my résumé" }).click();
+  await expect(page).toHaveURL("/resume/");
+  await expect(page).toHaveTitle("Mark Wiemer's résumé - markwiemer.com");
+});
+
 test("old addresses of blog post files open the post", async ({ page }) => {
   await page.goto(`${PATHS.blog}content/2023-04-17-who-am-i/`);
   await expect(page).toHaveURL(blogPostPath("who-am-i"));
