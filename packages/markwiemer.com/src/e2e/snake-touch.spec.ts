@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 
 const boardSize = 32;
 const snakeColor: [number, number, number] = [100, 149, 237]; // cornflowerblue
+/** Time between moves, the same as the interval in `snake.js` */
+const tickMs = Math.floor(1000 / 16);
 
 test.use({
   viewport: { width: 390, height: 844 },
@@ -75,8 +77,14 @@ async function getCellRgb(
 }
 
 test("swiping right queues a right turn on mobile", async ({ page }) => {
-  test.setTimeout(10_000);
+  // Stop the clock so the snake only moves when the test says so, however slow the machine is
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
   await page.goto("/games/snake/index.html");
+
+  // The head starts at (0,2) going down. Swiping has to work mid-game, not just before the first move.
+  await page.clock.runFor(3 * tickMs);
+  expect(await getCellRgb(page, { x: 0, y: 5 })).toEqual(snakeColor);
 
   const canvasRect = await page.locator("canvas.gameCanvas").boundingBox();
   expect(canvasRect).not.toBeNull();
@@ -94,13 +102,9 @@ test("swiping right queues a right turn on mobile", async ({ page }) => {
 
   await swipeOnCanvas(page, start, end);
 
-  // The game ticks every ~62.5ms; after one tick, right swipe should move head to (1,2).
-  await expect
-    .poll(async () => getCellRgb(page, { x: 1, y: 2 }), { timeout: 10_000 })
-    .toEqual(snakeColor);
-
-  // Old tail at (0,0) should have moved away after the tick.
-  await expect
-    .poll(async () => getCellRgb(page, { x: 0, y: 0 }), { timeout: 10_000 })
-    .not.toEqual(snakeColor);
+  // The turn is only queued until the next move
+  expect(await getCellRgb(page, { x: 1, y: 5 })).not.toEqual(snakeColor);
+  await page.clock.runFor(tickMs);
+  expect(await getCellRgb(page, { x: 1, y: 5 })).toEqual(snakeColor);
+  expect(await getCellRgb(page, { x: 0, y: 6 })).not.toEqual(snakeColor);
 });
