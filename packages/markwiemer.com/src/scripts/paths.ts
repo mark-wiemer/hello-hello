@@ -25,6 +25,7 @@ export const PATHS = {
   misc: "/misc/",
   mocha,
   mocha12: `${mocha}v12/`,
+  packingParadise: "/packing-paradise-katherine/",
   resume: "/resume/",
   software,
   sudoku: "/sudoku-katherine/",

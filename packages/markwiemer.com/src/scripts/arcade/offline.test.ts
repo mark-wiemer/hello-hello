@@ -31,6 +31,7 @@ describe("assetUrls", () => {
 it("covers the arcade home page and every game", () => {
   expect(ARCADE_PAGES).toEqual([
     PATHS.arcade,
+    PATHS.packingParadise,
     PATHS.blockedUp,
     PATHS.armyCapture,
     PATHS.sudoku,

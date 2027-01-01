@@ -8,6 +8,7 @@ const pages: { name: string; path: string }[] = [
   { name: "Katherine's Arcade", path: PATHS.arcade },
   { name: "Sudoku", path: PATHS.sudoku },
   { name: "Five Dice", path: PATHS.fiveDice },
+  { name: "Packing Paradise", path: PATHS.packingParadise },
   { name: "Blocked Up", path: PATHS.blockedUp },
   { name: "Army Capture", path: PATHS.armyCapture },
   { name: "Games", path: PATHS.games },

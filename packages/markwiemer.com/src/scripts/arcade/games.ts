@@ -14,6 +14,12 @@ export type ArcadeGame = {
 /** Games in display order. */
 export const GAMES: ArcadeGame[] = [
   {
+    description: copy.packingParadise.description,
+    emoji: "🪨",
+    href: PATHS.packingParadise,
+    title: copy.packingParadise.title,
+  },
+  {
     description: copy.blockedUp.description,
     emoji: "🧱",
     href: PATHS.blockedUp,
