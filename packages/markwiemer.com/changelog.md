@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01
+
+- New tagline for Katherine's Arcade, also on "Games"
+
 ## 2026-12-31
 
 Packing Paradise in Katherine's Arcade:

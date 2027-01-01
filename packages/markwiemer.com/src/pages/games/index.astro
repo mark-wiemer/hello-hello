@@ -1,6 +1,7 @@
 ---
 /** @file Lists the games on this site and elsewhere. */
 import Layout from "@/layouts/Layout.astro";
+import { copy } from "@/scripts/arcade/copy";
 import { PATHS } from "@/scripts/paths";
 ---
 
@@ -13,9 +14,7 @@ import { PATHS } from "@/scripts/paths";
   <p>Most games only work with a keyboard right now, mobile support coming... eventually!</p>
   <ul aria-label="Games">
     <li>
-      <a href={PATHS.arcade}>Katherine's Arcade</a>: Sudoku and Five Dice, more coming
-      soon 💘 available offline and ad-free, with design input from the coolest woman I've ever
-      met!
+      <a href={PATHS.arcade}>{copy.app.title}</a>: {copy.app.tagline}
     </li>
     <li>
       <a href={`${PATHS.games}racetrack-tycoon/`}>Racetrack Tycoon</a>: Customize your racetracks, host a
