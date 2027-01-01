@@ -142,7 +142,18 @@
 
 /* Keeps menu text on one line at small widths, including while the menu slides open.
    Set on each item so the buttons themselves can still wrap onto separate lines. */
+#siteMenu .deploy-info {
+  padding-top: 16px;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+
+  & p {
+    margin: 0;
+  }
+}
+
 #siteMenu li,
+#siteMenu p,
 #siteMenu button {
   white-space: nowrap;
 }
@@ -348,7 +359,13 @@ textarea {
   width: 100%;
 }
 
-input:where(:not([type]), [type="text"], [type="search"], [type="email"], [type="url"]):focus-visible,
+input:where(
+    :not([type]),
+    [type="text"],
+    [type="search"],
+    [type="email"],
+    [type="url"]
+  ):focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--color-link-primary);
   outline-offset: 2px;

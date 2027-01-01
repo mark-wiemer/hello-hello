@@ -81,7 +81,7 @@ test.describe("site menu text", () => {
 
   // The closed menu has no width, so any text that can wrap does
   test("never wraps", async ({ page }) => {
-    for (const item of await page.locator("#siteMenu li, #siteMenu button").all()) {
+    for (const item of await page.locator("#siteMenu li, #siteMenu button, #siteMenu p").all()) {
       const lines = await item.evaluate((element) => {
         const range = document.createRange();
         range.selectNodeContents(element);
@@ -97,5 +97,48 @@ test.describe("site menu text", () => {
     await expect
       .poll(() => menu.evaluate((element) => element.scrollWidth - element.clientWidth))
       .toBeLessThanOrEqual(0);
+  });
+});
+
+test.describe("deployment footnote", () => {
+  test.use({ locale: "en-US", timezoneId: "America/Los_Angeles" });
+
+  test("ends the menu with the deployment time, in the chosen date format", async ({ page }) => {
+    await page.goto(PATHS.home);
+    await page.locator("#toggleMenu").click();
+    const time = page.locator("#siteMenu > :last-child time");
+    const deployedAt = new Date((await time.getAttribute("datetime"))!);
+
+    const system = deployedAt.toLocaleString("en-US", {
+      dateStyle: "short",
+      timeStyle: "short",
+      timeZone: "America/Los_Angeles",
+    });
+    // Browsers and Node can put different kinds of spaces before "AM" and "PM"
+    const plainSpaces = (text: string | null) => text?.replace(/\s/g, " ");
+    expect(plainSpaces(await time.textContent())).toBe(plainSpaces(system));
+
+    await page.getByRole("button", { name: "Dates: System" }).click();
+    // Sweden writes local dates and times the ISO way
+    const iso = deployedAt.toLocaleString("sv-SE", {
+      dateStyle: "short",
+      timeStyle: "short",
+      timeZone: "America/Los_Angeles",
+    });
+    await expect(time).toHaveText(iso);
+  });
+
+  test("links to the GitHub Actions run and commit", async ({ page }) => {
+    test.skip(!process.env.GITHUB_ACTIONS, "Only builds in GitHub Actions have a run to link to");
+    await page.goto(PATHS.home);
+    await page.locator("#toggleMenu").click();
+    const links = page.locator("#siteMenu > :last-child a");
+    const repo = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}`;
+    await expect(links).toHaveCount(2);
+    await expect(links.first()).toHaveAttribute(
+      "href",
+      `${repo}/actions/runs/${process.env.GITHUB_RUN_ID}`,
+    );
+    await expect(links.last()).toHaveAttribute("href", `${repo}/commit/${process.env.GITHUB_SHA}`);
   });
 });

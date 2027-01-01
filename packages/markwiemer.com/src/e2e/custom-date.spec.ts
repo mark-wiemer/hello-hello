@@ -5,8 +5,9 @@ import { blogPostPath, PATHS } from "../scripts/paths";
 /** A post that shows dates */
 const POST_PATH = blogPostPath("testing-accessibility-reflow");
 
+/** Dates in the page itself, leaving out the deployment time in the site menu */
 function getTimes(page: Page) {
-  return page.locator("time.custom-date");
+  return page.locator("main time.custom-date");
 }
 
 /** Opens the nav and returns the theme toggle button */

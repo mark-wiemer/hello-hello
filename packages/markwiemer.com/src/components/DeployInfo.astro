@@ -1,0 +1,34 @@
+---
+/** @file Footnote saying when and from which commit the site was deployed. */
+import process from "node:process";
+
+import CustomDate from "@/components/CustomDate.astro";
+import { BUILT_AT, deployInfo } from "@/scripts/deploy-info";
+
+const info = deployInfo(process.env);
+---
+
+<div class="deploy-info">
+  {
+    info ? (
+      <>
+        <p>Deployed at</p>
+        <p>
+          <a href={info.runUrl}>
+            <CustomDate date={BUILT_AT} />
+          </a>
+        </p>
+        <p>
+          Commit <a href={info.commitUrl}>{info.shortCommit}</a>
+        </p>
+      </>
+    ) : (
+      <>
+        <p>Built locally at</p>
+        <p>
+          <CustomDate date={BUILT_AT} />
+        </p>
+      </>
+    )
+  }
+</div>

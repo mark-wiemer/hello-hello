@@ -3,6 +3,7 @@ import { handleDateFormatToggle } from "@/scripts/site-menu/handle-date-format-t
 import { handleThemeToggle } from "@/scripts/site-menu/handle-theme-toggle";
 import { inlineScript } from "@/scripts/inline";
 import { handleNavToggle } from "@/scripts/site-menu/handle-nav-toggle";
+import DeployInfo from "@/components/DeployInfo.astro";
 import NavEntry from "@/components/NavEntry.astro";
 import { PATHS } from "@/scripts/paths";
 ---
@@ -52,4 +53,5 @@ import { PATHS } from "@/scripts/paths";
   <button id="datetimeFormatToggle" class="toggle" aria-live="polite">Error</button>
   <!-- RE de-duping: https://github.com/mark-wiemer/hello-hello/issues/113 -->
   <script is:inline data-notes="handle date format toggle" set:html={inlineScript(handleDateFormatToggle)} />
+  <DeployInfo />
 </div>
