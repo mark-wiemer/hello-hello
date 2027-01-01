@@ -48,3 +48,13 @@ for (const { name, path } of canvasGames) {
     });
   }
 }
+
+test("lists games alphabetically", async ({ page }) => {
+  await page.goto(PATHS.games);
+  const entries = page.getByRole("list", { exact: true, name: "Games" }).getByRole("listitem");
+  const titles = await entries.evaluateAll((items) =>
+    items.map((item) => item.querySelector("a")?.textContent ?? ""),
+  );
+  expect(titles.length).toBeGreaterThan(1);
+  expect(titles).toEqual(titles.toSorted((a, b) => a.localeCompare(b)));
+});

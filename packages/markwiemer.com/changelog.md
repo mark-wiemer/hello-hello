@@ -3,6 +3,7 @@
 ## 2027-01-01
 
 - New tagline for Katherine's Arcade, also on "Games"
+- Games are in alphabetical order
 
 ## 2026-12-31
 

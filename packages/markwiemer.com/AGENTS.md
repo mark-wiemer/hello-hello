@@ -62,6 +62,7 @@ Start each response with `markwiemer.com:` and any other required prefixes.
 
 - Pages live at `/arcade-katherine` and `/<game>-katherine`; register each game in
   `src/scripts/arcade/games.ts`.
+- List games alphabetically, here and on the "Games" page.
 - Keep game rules in pure TypeScript under `src/scripts/arcade/<game>/` with Vitest tests,
   and keep page scripts in `src/scripts/arcade/ui/` thin.
 - Run every game reducer through `createSession` so all moves support undo and redo.
