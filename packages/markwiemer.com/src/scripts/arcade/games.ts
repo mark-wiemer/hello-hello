@@ -11,13 +11,13 @@ export type ArcadeGame = {
   href: string;
 };
 
-/** Games in display order. */
+/** Games in display order, alphabetical by title. */
 export const GAMES: ArcadeGame[] = [
   {
-    description: copy.packingParadise.description,
-    emoji: "🪨",
-    href: PATHS.packingParadise,
-    title: copy.packingParadise.title,
+    description: copy.armyCapture.description,
+    emoji: "🚩",
+    href: PATHS.armyCapture,
+    title: copy.armyCapture.title,
   },
   {
     description: copy.blockedUp.description,
@@ -26,21 +26,21 @@ export const GAMES: ArcadeGame[] = [
     title: copy.blockedUp.title,
   },
   {
-    description: copy.armyCapture.description,
-    emoji: "🚩",
-    href: PATHS.armyCapture,
-    title: copy.armyCapture.title,
+    description: copy.fiveDice.description,
+    emoji: "🎲",
+    href: PATHS.fiveDice,
+    title: copy.fiveDice.title,
+  },
+  {
+    description: copy.packingParadise.description,
+    emoji: "🪨",
+    href: PATHS.packingParadise,
+    title: copy.packingParadise.title,
   },
   {
     description: copy.sudoku.description,
     emoji: "🧩",
     href: PATHS.sudoku,
     title: copy.sudoku.title,
-  },
-  {
-    description: copy.fiveDice.description,
-    emoji: "🎲",
-    href: PATHS.fiveDice,
-    title: copy.fiveDice.title,
   },
 ];
