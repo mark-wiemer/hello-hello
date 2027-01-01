@@ -48,6 +48,17 @@ async function openAlmostSolvedGame(page: Page) {
   await page.goto(PATHS.sudoku);
 }
 
+test("the arcade page and the games page describe the arcade with the same tagline", async ({
+  page,
+}) => {
+  const tagline = "Quick games without any strings attached!";
+  await page.goto(PATHS.arcade);
+  await expect(page.locator("h1 ~ p")).toHaveText(tagline);
+  await page.goto(PATHS.games);
+  const entry = page.getByRole("listitem").filter({ hasText: copy.app.title });
+  await expect(entry).toHaveText(`${copy.app.title}: ${tagline}`);
+});
+
 test.describe("Katherine's Arcade", () => {
   test("games page links to the arcade", async ({ page }) => {
     await page.goto(PATHS.games);

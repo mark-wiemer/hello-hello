@@ -18,7 +18,6 @@ export const copy = {
     backToSiteGames: "Games - markwiemer.com",
     errorPrefix: "Something went wrong: ",
     gamesHeading: "Games",
-    homeSubtitle: "Pick a game 💖",
     installBody:
       'Add this site to your home screen to play offline. On Android, open the browser menu and use "add to home screen" (or similar). On iPhone, use "share," then "add to Home Screen."',
     installHeading: "Play offline",
@@ -26,6 +25,8 @@ export const copy = {
     noGames: "No games available right now, check again later.",
     prototypeBody: "Katherine's Arcade may have bugs. A feedback form is coming soon!",
     prototypeTitle: "Early prototype",
+    /** The only description of the arcade, here and on the "games" page */
+    tagline: "Quick games without any strings attached!",
     title: "Katherine's Arcade",
   },
   credits: {
