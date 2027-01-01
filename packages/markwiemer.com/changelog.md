@@ -2,6 +2,12 @@
 
 ## 2026-12-31
 
+Packing Paradise in Katherine's Arcade:
+
+- New game: pack rocks into tide pools, and fill a row or column for the tide to carry them away
+
+Site:
+
 - "Games" and the pages it lists have the site navigation, and use your saved theme
 - Fixed links to missing icons on almost every page
 - Every page has the same tab icon, and a title like "Home - markwiemer.com"

@@ -196,6 +196,77 @@ export const copy = {
     title: "Blocked Up",
     won: (moves: number) => `You did it in ${moves} moves!`,
   },
+  packingParadise: {
+    best: (best: number) => `Best: ${best}`,
+    board: "Packing Paradise pool",
+    description: "Pack rocks into tide pools and let the tide carry them away.",
+    glossary: {
+      heading: "Glossary",
+      terms: [
+        { definition: "The three rocks you can pack next.", term: "hand" },
+        {
+          definition: "What a rock is made of: sandstone, slate, or quartz.",
+          term: "mineral",
+        },
+        { definition: "Put a rock from your hand into the pool.", term: "pack" },
+        { definition: "The board. Each pool has its own shape.", term: "pool" },
+        { definition: "A piece that covers 1 to 5 spaces. Rocks never break.", term: "rock" },
+        {
+          definition: "Carries away every rock that touches a full row or column.",
+          term: "tide",
+        },
+        { definition: "Swap a rock in your hand for a new one.", term: "toss" },
+      ],
+    },
+    hand: "Your hand",
+    handRock: (rock: string, spaces: number) =>
+      `${rock}, ${spaces === 1 ? "1 space" : `${spaces} spaces`}`,
+    help: "Drag a rock into the pool, or select it and then select a space. Select it again to turn it. With a keyboard, use arrow keys to move around the pool, Enter to pack, and R to turn. Use Ctrl+Z to undo and Ctrl+Y to redo.",
+    howToPlay: {
+      heading: "How to play",
+      steps: [
+        "Pack any of the three rocks in your hand. A new rock takes its place right away.",
+        "Fill a whole row or column of the pool to bring in the tide. It carries away every rock that touches that line, even the parts outside it.",
+        "Carry away enough rocks to move on to the next pool and earn a toss.",
+        "Touch a rock of the same mineral for 5 extra points.",
+        "The game ends when none of your rocks fit and you have no tosses left.",
+      ],
+    },
+    level: (pool: number, carried: number, goal: number) =>
+      `Pool ${pool}: ${carried} of ${goal} rocks carried away`,
+    log: {
+      finishedPool: (packed: string, pool: number) => `${packed}. On to pool ${pool}!`,
+      packed: (rock: string, row: number, column: number) =>
+        `Packed ${rock} at row ${row}, column ${column}`,
+      tide: (packed: string, rocks: number) =>
+        `${packed}. The tide carried away ${rocks === 1 ? "1 rock" : `${rocks} rocks`}`,
+      tossed: (rock: string) => `Tossed ${rock}`,
+      turned: (rock: string) => `Turned ${rock}`,
+    },
+    minerals: { quartz: "quartz", sandstone: "sandstone", slate: "slate" },
+    newGame: "New game",
+    noFit: "That rock doesn't fit there",
+    over: (score: number) => `Game over. You scored ${score}`,
+    rock: (mineral: string, shape: string) => `${mineral} ${shape}`,
+    score: (score: number) => `Score: ${score}`,
+    shapes: {
+      boulder: "boulder",
+      corner: "corner",
+      crag: "crag",
+      hook: "hook",
+      ledge: "ledge",
+      pebble: "pebble",
+      ridge: "ridge",
+      slab: "slab",
+      step: "step",
+    },
+    space: (row: number, column: number, rock: string | null) =>
+      `Row ${row}, column ${column}, ${rock ?? "empty"}`,
+    stuck: 'None of your rocks fit. Select one and use "toss".',
+    title: "Packing Paradise",
+    toss: (left: number) => `Toss (${left} left)`,
+    turn: "Turn",
+  },
   sudoku: {
     backToGame: "Continue last puzzle",
     board: "Sudoku board",

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { copy } from "./copy";
 
-describe.each(["armyCapture", "blockedUp", "sudoku", "fiveDice"] as const)(
+describe.each(["armyCapture", "blockedUp", "packingParadise", "sudoku", "fiveDice"] as const)(
   "%s glossary",
   (game) => {
     const terms = copy[game].glossary.terms.map(({ term }) => term);

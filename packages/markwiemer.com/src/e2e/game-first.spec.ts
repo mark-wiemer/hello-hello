@@ -35,6 +35,15 @@ const games = [
     text: copy.blockedUp,
   },
   {
+    below: ["#packing-paradise-status", "#packing-paradise-level", "#packing-paradise-new"],
+    game: ".packing-paradise-pool",
+    lastPart: ".packing-paradise-controls",
+    path: PATHS.packingParadise,
+    // Starts right away, without a chooser
+    start: null,
+    text: copy.packingParadise,
+  },
+  {
     below: ["#sudoku-won", "[data-activity-panel]", "#sudoku-new"],
     game: "#sudoku-board",
     lastPart: ".sudoku-controls",
@@ -56,7 +65,7 @@ for (const { below, game, lastPart, path, start, text } of games) {
   test(`${text.title} comes first on its page`, async ({ page }) => {
     await page.setViewportSize({ height: 844, width: 390 });
     await page.goto(path);
-    await page.getByRole("button", { name: new RegExp(`^${start}`) }).click();
+    if (start) await page.getByRole("button", { name: new RegExp(`^${start}`) }).click();
     await expect(page.locator(game)).toBeVisible();
     const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
     expect((await box(game)).y).toBeLessThanOrEqual(MAX_TOP_PX);
@@ -71,7 +80,8 @@ for (const { below, game, lastPart, path, start, text } of games) {
 
   test(`${text.title} stays clear of the menu button`, async ({ page }) => {
     await page.goto(path);
-    await page.getByRole("button", { name: new RegExp(`^${start}`) }).click();
+    if (start) await page.getByRole("button", { name: new RegExp(`^${start}`) }).click();
+    await expect(page.locator(game)).toBeVisible();
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
       const menu = (await page.locator("#toggleMenu").boundingBox())!;

@@ -1,0 +1,196 @@
+/*
+Packing Paradise page styles, loaded after /styles.css and arcade.css.
+The tide pool keeps its colors in both themes, like a photo of a beach.
+*/
+
+:root {
+  --packing-paradise-deep: #0b3f49;
+  --packing-paradise-foam: #e9fbf7;
+  --packing-paradise-outline: #1d1a26;
+  --packing-paradise-sand: #e8cf9f;
+  --packing-paradise-shore: #6b5a52;
+  --packing-paradise-water: #1b7f88;
+}
+
+.packing-paradise-game {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.packing-paradise-pool {
+  padding: 0.6rem;
+  border-radius: 2.2rem 1.4rem 2.6rem 1.6rem;
+  background: var(--packing-paradise-sand);
+}
+
+/* Every pool gets the same width; packing-paradise-page.ts sets its columns and rows */
+.packing-paradise-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  aspect-ratio: var(--columns) / var(--rows);
+}
+
+.packing-paradise-board svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.arcade .packing-paradise-space {
+  grid-column: var(--column);
+  grid-row: var(--row);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.arcade .packing-paradise-space:focus-visible {
+  z-index: var(--z-index-focused-cell);
+  border-radius: 30%;
+  outline: 3px solid var(--packing-paradise-foam);
+  outline-offset: -3px;
+  box-shadow: 0 0 0 2px var(--packing-paradise-outline);
+}
+
+/* Basalt around the water, drawn by widening every space */
+.packing-paradise-shore {
+  fill: var(--packing-paradise-shore);
+  stroke: var(--packing-paradise-shore);
+  stroke-linejoin: round;
+  stroke-width: 0.34;
+}
+
+.packing-paradise-deep {
+  fill: var(--packing-paradise-deep);
+  stroke: var(--packing-paradise-deep);
+  stroke-linejoin: round;
+  stroke-width: 0.1;
+}
+
+.packing-paradise-water {
+  fill: var(--packing-paradise-water);
+}
+
+.packing-paradise-rock__edge {
+  fill: var(--packing-paradise-outline);
+  stroke: var(--packing-paradise-outline);
+  stroke-linejoin: round;
+  stroke-width: 0.1;
+}
+
+.packing-paradise-rock__face {
+  fill: var(--face);
+}
+
+.packing-paradise-rock__marks {
+  fill: none;
+  stroke: var(--mark);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 0.06;
+}
+
+.packing-paradise-rock[data-mineral="sandstone"] {
+  --face: #e3a857;
+  --mark: #96571a;
+}
+
+.packing-paradise-rock[data-mineral="slate"] {
+  --face: #8b9bb0;
+  --mark: #3a475a;
+}
+
+.packing-paradise-rock[data-mineral="quartz"] {
+  --face: #f0bccb;
+  --mark: #a33f63;
+}
+
+.packing-paradise-preview {
+  opacity: 0.55;
+}
+
+.packing-paradise-leaving {
+  animation: packing-paradise-tide 450ms ease-in both;
+}
+
+@keyframes packing-paradise-tide {
+  to {
+    opacity: 0;
+    transform: translateY(1.5px) scale(0.95);
+  }
+}
+
+.packing-paradise-hand {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.arcade .packing-paradise-hand-rock {
+  height: clamp(4.5rem, 14vh, 6.5rem);
+  margin: 0;
+  padding: 0.25rem;
+  border: 3px solid var(--packing-paradise-shore);
+  border-radius: 1.2rem 0.8rem 1.4rem 0.9rem;
+  background: var(--packing-paradise-sand);
+  cursor: grab;
+  /* Let rocks follow a finger instead of scrolling the page */
+  touch-action: none;
+  user-select: none;
+}
+
+.arcade .packing-paradise-hand-rock[aria-pressed="true"] {
+  border-color: var(--color-link-primary);
+  background: var(--packing-paradise-foam);
+}
+
+.packing-paradise-hand-rock svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.arcade .packing-paradise-dragging svg {
+  opacity: 0.3;
+}
+
+/* The rock under your finger */
+.packing-paradise-dragged {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-index-dragged-rock);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.packing-paradise-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.packing-paradise-controls .arcade-button {
+  flex: 1;
+}
+
+/* Reserve two lines so the page doesn't jump as messages change */
+.packing-paradise-status {
+  min-height: calc(2 * var(--line-height-default));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packing-paradise-leaving {
+    display: none;
+  }
+}
