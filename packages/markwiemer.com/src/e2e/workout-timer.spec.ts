@@ -231,7 +231,7 @@ test.describe("workout timer", () => {
     await page.getByLabel("Time per rep (MM:SS)", { exact: true }).fill("01:15");
     await page.getByLabel("Prep time (MM:SS)", { exact: true }).fill("00:05");
     await page.getByLabel("Rest between reps (MM:SS)", { exact: true }).fill("00:08");
-    await page.getByLabel("Speak countdown and work/rest cues").uncheck();
+    await page.getByLabel("Audio cues").uncheck();
 
     const savedUrl = new URL(await page.locator("#workout-settings-url").inputValue());
     expect(savedUrl.searchParams.get("reps")).toBe("4");
@@ -253,7 +253,7 @@ test.describe("workout timer", () => {
     await expect(page.getByLabel("Rest between reps (MM:SS)", { exact: true })).toHaveValue(
       "00:08",
     );
-    await expect(page.getByLabel("Speak countdown and work/rest cues")).not.toBeChecked();
+    await expect(page.getByLabel("Audio cues")).not.toBeChecked();
   });
 
   test.describe("display layout", () => {

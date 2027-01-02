@@ -5,6 +5,7 @@
 - New tagline for Katherine's Arcade, also on "Games"
 - Games are in alphabetical order
 - The site menu ends with when the site was deployed, with links to the deployment and commit
+- The workout timer's sound setting is now just "Audio cues"
 
 ## 2026-12-31
 
