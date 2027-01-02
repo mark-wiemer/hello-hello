@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-02
+
+- The workout timer keeps the screen awake while it runs
+
 ## 2027-01-01
 
 - New tagline for Katherine's Arcade, also on "Games"
