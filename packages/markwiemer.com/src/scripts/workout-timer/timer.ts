@@ -1,4 +1,5 @@
 /** @file Runs the workout timer on the misc page. */
+import { createScreenWakeLock } from "@/scripts/screen-wake-lock";
 import {
   loadSavedQuery,
   parseSettings,
@@ -62,6 +63,14 @@ let phaseEndsAt = 0;
 let pausedRemainingMilliseconds = 0;
 let lastCountdown: number | null = null;
 let animationFrameId: number | null = null;
+const screenWakeLock = createScreenWakeLock("workout timer");
+
+/** Changes what the timer is doing, keeping the screen awake only while it runs */
+function setState(next: TimerState) {
+  state = next;
+  if (next === "running") screenWakeLock.hold();
+  else screenWakeLock.release();
+}
 
 function formatTime(totalSeconds: number) {
   const minutes = Math.floor(totalSeconds / 60);
@@ -227,7 +236,7 @@ function stopSpeech() {
 
 function completeWorkout(reps: number) {
   stopAnimation();
-  state = "complete";
+  setState("complete");
   settings.disabled = false;
   startButton.hidden = false;
   pauseButton.hidden = true;
@@ -307,7 +316,7 @@ function runAnimationFrame(reps: number) {
 function resetTimer() {
   stopAnimation();
   stopSpeech();
-  state = "ready";
+  setState("ready");
   phases = [];
   phaseIndex = 0;
   phaseEndsAt = 0;
@@ -340,7 +349,7 @@ form.addEventListener("submit", (event) => {
   phaseIndex = 0;
   pausedRemainingMilliseconds = 0;
   lastCountdown = null;
-  state = "running";
+  setState("running");
   settings.disabled = true;
   startButton.hidden = true;
   pauseButton.hidden = false;
@@ -361,7 +370,7 @@ pauseButton.addEventListener("click", () => {
   if (state !== "running") return;
 
   pausedRemainingMilliseconds = Math.max(0, phaseEndsAt - Date.now());
-  state = "paused";
+  setState("paused");
   stopAnimation();
   stopSpeech();
   pauseButton.hidden = true;
@@ -370,7 +379,7 @@ pauseButton.addEventListener("click", () => {
 });
 
 resumeButton.addEventListener("click", () => {
-  state = "running";
+  setState("running");
   phaseEndsAt = Date.now() + pausedRemainingMilliseconds;
   pauseButton.hidden = false;
   resumeButton.hidden = true;
